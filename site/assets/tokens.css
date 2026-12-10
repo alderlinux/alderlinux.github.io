@@ -326,9 +326,10 @@
 }
 :root { --font-ui: "Inter", system-ui, sans-serif; --font-brand: "Fraunces", Georgia, serif; --font-display: var(--font-ui); --font-mono: "JetBrains Mono", ui-monospace, monospace; }
 
-/* Added by tools/sync-design.py: follow the visitor's preference. */
+/* Added by tools/sync-design.py: follow the visitor's preference, unless the
+   theme switch has chosen one (html[data-theme]). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #201E1C;
     --paper-raised: #2A2826;
     --paper-sunken: #181715;
@@ -368,4 +369,44 @@
     --scrim: #0A090873;
     --shadow: #000000;
   }
+}
+:root[data-theme="dark"] {
+  --paper: #201E1C;
+  --paper-raised: #2A2826;
+  --paper-sunken: #181715;
+  --paper-side: #1C1A18;
+  --ink: #EFEBE3;
+  --ink-2: #ADA79E;
+  --ink-3: #7B766E;
+  --hairline: #F6EEDF16;
+  --hairline-strong: #F6EEDF26;
+  --fill-1: #F6EEDF0B;
+  --fill-2: #F6EEDF14;
+  --fill-3: #F6EEDF24;
+  --accent: #E08A52;
+  --accent-hover: #EA9A66;
+  --accent-ink: #1F130B;
+  --accent-soft: #E08A5229;
+  --accent-text: #EDA06E;
+  --brand: #9CC3AC;
+  --brand-2: #6FA088;
+  --brand-soft: #6FA08829;
+  --ok: #6DB58C;
+  --warn: #E0B04E;
+  --danger: #E0736A;
+  --info: #74A9CC;
+  --ok-soft: #6DB58C29;
+  --ok-text: #8CCBA6;
+  --warn-soft: #E0B04E29;
+  --warn-text: #E8C272;
+  --danger-soft: #E0736A29;
+  --danger-text: #EB958D;
+  --frost-bar: #1C1A18CC;
+  --frost-panel: #262422E0;
+  --frost-edge: #FFFFFF1C;
+  --solid-bar: #1B1A18;
+  --solid-panel: #262422;
+  --shell-ink: #EFEBE3;
+  --scrim: #0A090873;
+  --shadow: #000000;
 }

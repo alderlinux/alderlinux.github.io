@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture · Alder Linux</title>
+<meta name="description" content="The stack layer by layer. What is reused, what Alder writes, and where each decision is recorded.">
+<link rel="canonical" href="https://alderlinux.dev/docs/architecture/">
+<meta property="og:title" content="Architecture · Alder Linux">
+<meta property="og:description" content="The stack layer by layer. What is reused, what Alder writes, and where each decision is recorded.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alderlinux.dev/docs/architecture/">
+<meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
+      Alder Linux
+    </a>
+    <nav aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/docs/groves/">Groves</a>
+      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/design/">Design</a>
+      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap docs">
+<input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
+<label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
+<aside class="sidebar">
+<form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
+<nav class="side" id="docnav" aria-label="Documentation">
+<h2 class="side-title">Start</h2><ul>
+<li><a href="/docs/">Alder Linux documentation</a></li>
+<li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+</ul>
+<h2 class="side-title">Understand</h2><ul>
+<li><a href="/docs/why/">Why Alder</a></li>
+<li><a href="/docs/architecture/" aria-current="page">Architecture</a></li>
+<li><a href="/docs/updates/">Updates and rollback</a></li>
+<li><a href="/docs/groves/">Groves</a></li>
+<li><a href="/docs/design/">Design language</a></li>
+</ul>
+<h2 class="side-title">Plan</h2><ul>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
+</ul>
+<h2 class="side-title">Take part</h2><ul>
+<li><a href="/docs/contributing/">Contributing</a></li>
+<li><a href="/docs/licences/">Licences and trademarks</a></li>
+</ul>
+</nav>
+</aside>
+<main id="main" class="doc" tabindex="-1">
+<p class="crumbs"><a href="/docs/">Docs</a> / Understand</p>
+<h1>Architecture</h1>
+<p class="summary">The stack layer by layer. What is reused, what Alder writes, and where each decision is recorded.</p>
+<p>The rule that shapes everything: <strong>Alder owns what the user sees, touches and feels, and nothing underneath that it does not have to.</strong> Each layer below names what is reused and what Alder writes. The decisions are recorded as <a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/README.md">RFCs</a>; the long form, including the alternatives that lost, is <a href="https://github.com/alderlinux/alder/blob/main/docs/architecture.md">architecture.md</a>.</p>
+<aside class="callout"><p><strong>Nothing here has been run on real hardware or in a real Wayland session yet.</strong> The <a href="/docs/roadmap/">roadmap</a> says what proves each part.</p></aside>
+<h2 id="the-layers">The layers <a class="anchor" href="#the-layers" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Layer</th><th scope="col">Choice</th><th scope="col">Alder writes</th><th scope="col">Decision</th></tr></thead><tbody><tr><td>Base</td><td>A Fedora bootc image. Fedora carries the kernel, the security updates and the signed boot chain.</td><td>A recipe, a package list, defaults, branding</td><td><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-base-image-and-updates.md">Base image and updates</a></td></tr><tr><td>Updates</td><td>bootc A/B deployments from a registry, signed with cosign</td><td><code>alder-update</code>, a small service with a state machine</td><td><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-releases-and-signing.md">Releases and signing</a></td></tr><tr><td>Compositor</td><td>KWin, unmodified, run without Plasma's shell and extended through its own extension points</td><td>Window effects, scripts, the overview, a window decoration</td><td><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-kwin-platform.md">KWin as the platform</a></td></tr><tr><td>Session services</td><td>Plasma's, without <code>plasmashell</code>: power, displays, portals, polkit, locker, login; PipeWire, NetworkManager</td><td>Lock and login themes, a notification service</td><td><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-notification-model.md">Notification model</a></td></tr><tr><td>Shell</td><td>GTK 4 on layer-shell, in Rust</td><td>Taskbar, launcher, notifications, quick settings, wallpaper</td><td><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-gtk-shell.md">GTK shell</a></td></tr><tr><td>Alder's apps</td><td>GTK 4 and libadwaita, in Rust</td><td>Groves, Settings, Welcome, the update interface</td><td><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-gtk-shell.md">GTK shell</a></td></tr><tr><td>Look across toolkits</td><td>One generator and one writer; colours, fonts, icons and cursors for other people's apps</td><td>The theme bridges and the appearance service</td><td><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-theming-tiers.md">Theming tiers</a></td></tr><tr><td>Apps</td><td>Flatpaks from Flathub; Bazaar as the store; Ghostty as the terminal; GNOME's everyday apps</td><td>Curation and defaults</td><td><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-default-apps.md">Default apps</a></td></tr><tr><td>Development</td><td>Groves, on rootless Podman</td><td>The Groves app</td><td><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-groves.md">Groves</a></td></tr><tr><td>Finish</td><td>Named reference machines, budgets, golden samples</td><td>The polish programme</td><td><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-polish-programme.md">Polish programme</a></td></tr></tbody></table></div>
+<h2 id="base-derive-do-not-build">Base: derive, do not build <a class="anchor" href="#base-derive-do-not-build" aria-label="Link to this section">#</a></h2>
+<p>Alder starts <code>FROM quay.io/fedora/fedora-bootc</code>, adds the desktop packages and its own binaries. That buys a kernel that tracks upstream, Mesa and firmware updates, SELinux policy, a security team, and a boot chain a firmware already trusts. It costs two rebases a year and the removal of Fedora's branding, both small next to maintaining a distribution.</p>
+<p>The alternatives that were weighed and rejected for now (BuildStream and Freedesktop SDK, an imported kernel, Arch with mkosi, NixOS, Debian or Ubuntu, from scratch) are in the <a href="https://github.com/alderlinux/alder/blob/main/docs/architecture.md#base-os-derive-do-not-build">architecture document</a> with the reasons.</p>
+<h2 id="compositor-kwin-extended">Compositor: KWin, extended <a class="anchor" href="#compositor-kwin-extended" aria-label="Link to this section">#</a></h2>
+<p>Sorting what a user feels by the component that produces it shows why the compositor matters more than the shell. Window open, close and snap, the workspace switch, the overview, latency and frame pacing, colour management, HDR, fractional scaling and screen locking are all the compositor's. A shell on a compositor it cannot change controls one row of that list.</p>
+<p>KWin is complete, and it is the one complete compositor that is open to an outside shell (layer-shell) and to outside effects, scripts and decorations without a fork. Alder commits to it; there is no second compositor. The earlier plan, cosmic-comp, was dropped because it lacks HDR, colour management and night light and cannot be extended without a fork: see the <a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-cosmic-platform.md">rejected COSMIC RFC</a>.</p>
+<h2 id="shell-and-toolkit">Shell and toolkit <a class="anchor" href="#shell-and-toolkit" aria-label="Link to this section">#</a></h2>
+<p>The shell is Alder's own: GTK 4 on gtk4-layer-shell, written in Rust. It draws the taskbar, launcher, notifications and quick settings. Other people's apps keep their own frames, in Alder's colours where they take them.</p>
+<h2 id="engineering">Engineering <a class="anchor" href="#engineering" aria-label="Link to this section">#</a></h2>
+<p>Decisions in the shell are small pure functions with claims that are proved, modelled or property-tested, and effects live at the edge. The <a href="https://github.com/alderlinux/alder/blob/main/docs/engineering.md">engineering notes</a> give the tiers and the crate map, and <a href="https://github.com/alderlinux/alder/blob/main/docs/verification.md">verification</a> says what is proved, what is only tested, and what proofs do not reach.</p>
+<h2 id="where-to-read-more">Where to read more <a class="anchor" href="#where-to-read-more" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="https://github.com/alderlinux/alder/blob/main/docs/landscape.md">Landscape, December 2026</a>: the state of KWin, GTK as a shell toolkit, Distrobox and Podman, COSMIC, bootc and Fedora Atomic, with sources.</li><li><a href="https://github.com/alderlinux/alder/blob/main/docs/scope-and-risks.md">Scope, effort and risks</a>: why this shape, how big it is, what is deliberately out.</li><li><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/README.md">All RFCs</a> and the <a href="https://github.com/alderlinux/alder/issues">open issues</a>.</li></ul>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/why/" rel="prev"><span>Previous</span>Why Alder</a><a class="next" href="/docs/updates/" rel="next"><span>Next</span>Updates and rollback</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/architecture.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+</main>
+<nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#the-layers">The layers</a></li><li class="l2"><a href="#base-derive-do-not-build">Base: derive, do not build</a></li><li class="l2"><a href="#compositor-kwin-extended">Compositor: KWin, extended</a></li><li class="l2"><a href="#shell-and-toolkit">Shell and toolkit</a></li><li class="l2"><a href="#engineering">Engineering</a></li><li class="l2"><a href="#where-to-read-more">Where to read more</a></li></ul></nav>
+</div>
+<div class="wrap">
+  <footer>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
+    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
+  </footer>
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/search.js" defer></script>
+</body>
+</html>

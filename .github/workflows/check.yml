@@ -1,0 +1,20 @@
+name: check
+
+# Builds nothing and deploys nothing: it fails a pull request whose generated pages are stale or whose
+# links, anchors, images or budgets are broken. Pages deploys only from main, so a pull request has no
+# preview; render it locally with `python3 -m http.server --directory site 8000`.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 tools/check.py

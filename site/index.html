@@ -5,172 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alder Linux: a calm, coherent Linux desktop</title>
 <meta name="description" content="Alder Linux is a desktop operating system for people who build things: one signed image that updates atomically and rolls back with one click, one design finished on named hardware, and development environments as first-class objects. Pre-alpha: the pictures are design mockups.">
-<meta property="og:title" content="Alder Linux">
-<meta property="og:description" content="A calm, coherent Linux desktop: one considered design, on foundations other people maintain. Pre-alpha.">
+<link rel="canonical" href="https://alderlinux.dev/">
+<meta property="og:title" content="Alder Linux: a calm, coherent Linux desktop">
+<meta property="og:description" content="Alder Linux is a desktop operating system for people who build things: one signed image that updates atomically and rolls back with one click, one design finished on named hardware, and development environments as first-class objects. Pre-alpha: the pictures are design mockups.">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/alder-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/tokens.css">
-<link rel="stylesheet" href="assets/site.css">
+<meta property="og:url" content="https://alderlinux.dev/">
+<meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to the content</a>
 <div class="wrap">
   <header class="top">
-    <a class="name" href="./">
-      <img class="mark-light" src="assets/alder-mark.svg" width="30" height="30" alt="">
-      <img class="mark-dark" src="assets/alder-mark-light.svg" width="30" height="30" alt="">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
       Alder Linux
     </a>
     <nav aria-label="Site">
-      <a href="#groves">Groves</a>
-      <a href="#design">Design</a>
-      <a href="#how">How it is built</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="https://github.com/alderlinux/alder">GitHub</a>
+      <a href="/docs/">Docs</a>
+      <a href="/docs/groves/">Groves</a>
+      <a href="/docs/roadmap/">Roadmap</a>
+      <a href="/docs/design/">Design</a>
+      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
     </nav>
   </header>
 </div>
-
-<main>
+<main id="main" tabindex="-1">
 <div class="wrap">
   <div class="hero">
     <h1>A calm, coherent Linux desktop.</h1>
-    <p class="lede">Alder is a desktop operating system for people who build things. One signed image updates in the background and rolls back with one click. The shell, the motion and the look from power button to desktop are Alder's own, finished on named hardware. The kernel, the compositor and the toolkit come from projects that are good at them.</p>
+    <p class="lede">One considered design, from power button to desktop, on foundations other people maintain. Updates apply in the background and roll back with one click.</p>
     <div class="actions">
-      <a class="button" href="https://github.com/alderlinux/alder">Read the plan on GitHub</a>
-      <a class="button quiet" href="https://github.com/alderlinux/alder/blob/main/docs/roadmap.md">Roadmap</a>
+      <a class="button" href="/docs/">Read the docs</a>
+      <a class="button quiet" href="https://github.com/alderlinux/alder">Follow on GitHub</a>
+      <a class="textlink" href="/docs/roadmap/">The roadmap</a>
     </div>
-    <p class="status"><strong>Pre-alpha. There is nothing to install yet.</strong> The pictures of the desktop on this page are design mockups, not screenshots: the desktop they show has not been built. The project is in Phase 0: proving on real hardware that the plan holds. What exists today is listed <a href="https://github.com/alderlinux/alder#what-is-real-today">in the repository</a>.</p>
+    <p class="status"><strong>Pre-alpha: there is nothing to install yet.</strong> The pictures are design mockups, not screenshots. <a href="/docs/status/">What is real today</a></p>
   </div>
 
-  <figure>
-    <a href="assets/mockups/02-desk.png"><img src="assets/mockups/02-desk.png" width="3456" height="2160" alt="Design mockup of the Alder desk in the light style: a browser, a file manager and a terminal over a wallpaper of hills at dawn, with one taskbar along the bottom edge holding the Alder mark, the workspaces, the app icons, the status icons and the clock."></a>
-    <figcaption><span class="tag">Design mockup</span> The desk, in the light style. Nothing in this picture runs yet; it is what the first public release is built to match.</figcaption>
-  </figure>
+  <section class="slider" data-slider role="region" aria-roledescription="carousel" aria-label="Design mockups of the Alder desktop">
+<div class="slides" id="slider-track" data-slides tabindex="0" aria-label="Mockups. Scroll sideways, or use the arrow keys.">
+<figure class="slide" id="slide-1" role="group" aria-roledescription="slide" aria-label="1 of 10: The desk"><picture><source type="image/avif" srcset="/assets/shots/02-desk-480.avif 480w, /assets/shots/02-desk-960.avif 960w, /assets/shots/02-desk-1440.avif 1440w, /assets/shots/02-desk-1920.avif 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><source type="image/webp" srcset="/assets/shots/02-desk-480.webp 480w, /assets/shots/02-desk-960.webp 960w, /assets/shots/02-desk-1440.webp 1440w, /assets/shots/02-desk-1920.webp 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><img src="/assets/shots/02-desk-1440.webp" width="1920" height="1200" alt="Design mockup of the Alder desk in the light style: a browser, a file manager and a terminal over a wallpaper of hills at dawn, with one taskbar along the bottom edge holding the Alder mark, the workspaces, the app icons, the status icons and the clock." decoding="async" fetchpriority="high"></picture><figcaption><span class="tag">Design mockup</span> The desk, in the light style: one taskbar along the bottom edge and Alder&#x27;s own wallpaper.</figcaption></figure>
+<figure class="slide" id="slide-2" role="group" aria-roledescription="slide" aria-label="2 of 10: The taskbar"><picture><source type="image/avif" srcset="/assets/shots/03-taskbar-480.avif 480w, /assets/shots/03-taskbar-960.avif 960w, /assets/shots/03-taskbar-1440.avif 1440w, /assets/shots/03-taskbar-1920.avif 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><source type="image/webp" srcset="/assets/shots/03-taskbar-480.webp 480w, /assets/shots/03-taskbar-960.webp 960w, /assets/shots/03-taskbar-1440.webp 1440w, /assets/shots/03-taskbar-1920.webp 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><img src="/assets/shots/03-taskbar-1440.webp" width="1920" height="1200" alt="Design mockup of the taskbar in detail: the left and right groups, the states of an app icon, and the preview that opens above an icon on hover." decoding="async" loading="lazy"></picture><figcaption><span class="tag">Design mockup</span> The taskbar in detail: launcher and workspaces on the left, apps in the middle, status and the clock on the right, with a preview on hover.</figcaption></figure>
+<figure class="slide" id="slide-3" role="group" aria-roledescription="slide" aria-label="3 of 10: The launcher"><picture><source type="image/avif" srcset="/assets/shots/04-launcher-480.avif 480w, /assets/shots/04-launcher-960.avif 960w, /assets/shots/04-launcher-1440.avif 1440w, /assets/shots/04-launcher-1920.avif 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><source type="image/webp" srcset="/assets/shots/04-launcher-480.webp 480w, /assets/shots/04-launcher-960.webp 960w, /assets/shots/04-launcher-1440.webp 1440w, /assets/shots/04-launcher-1920.webp 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><img src="/assets/shots/04-launcher-1440.webp" width="1920" height="1200" alt="Design mockup of the launcher: a search field and a panel of apps in the middle of the screen, over a blurred desk." decoding="async" loading="lazy"></picture><figcaption><span class="tag">Design mockup</span> The launcher: a search field and a panel of apps in the middle of the screen, over a blurred desk.</figcaption></figure>
+<figure class="slide" id="slide-4" role="group" aria-roledescription="slide" aria-label="4 of 10: The full-screen app grid"><picture><source type="image/avif" srcset="/assets/shots/04b-launcher-fullscreen-480.avif 480w, /assets/shots/04b-launcher-fullscreen-960.avif 960w, /assets/shots/04b-launcher-fullscreen-1440.avif 1440w, /assets/shots/04b-launcher-fullscreen-1920.avif 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><source type="image/webp" srcset="/assets/shots/04b-launcher-fullscreen-480.webp 480w, /assets/shots/04b-launcher-fullscreen-960.webp 960w, /assets/shots/04b-launcher-fullscreen-1440.webp 1440w, /assets/shots/04b-launcher-fullscreen-1920.webp 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><img src="/assets/shots/04b-launcher-fullscreen-1440.webp" width="1920" height="1200" alt="Design mockup of the full-screen app grid: every installed app as an icon in pages, with a search field above." decoding="async" loading="lazy"></picture><figcaption><span class="tag">Design mockup</span> The full-screen app grid, opened from the grid button beside the Alder mark.</figcaption></figure>
+<figure class="slide" id="slide-5" role="group" aria-roledescription="slide" aria-label="5 of 10: Quick settings"><picture><source type="image/avif" srcset="/assets/shots/05-quick-settings-480.avif 480w, /assets/shots/05-quick-settings-960.avif 960w, /assets/shots/05-quick-settings-1440.avif 1440w, /assets/shots/05-quick-settings-1920.avif 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><source type="image/webp" srcset="/assets/shots/05-quick-settings-480.webp 480w, /assets/shots/05-quick-settings-960.webp 960w, /assets/shots/05-quick-settings-1440.webp 1440w, /assets/shots/05-quick-settings-1920.webp 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><img src="/assets/shots/05-quick-settings-1440.webp" width="1920" height="1200" alt="Design mockup of quick settings: a panel above the status icons with Wi-Fi, Bluetooth, do not disturb, night light, dark style and the power mode, sliders for brightness and volume, the battery, and a card for the music that is playing." decoding="async" loading="lazy"></picture><figcaption><span class="tag">Design mockup</span> Quick settings, above the status icons: Wi-Fi, Bluetooth, night light, dark style, power mode, brightness, volume and the music that is playing.</figcaption></figure>
+<figure class="slide" id="slide-6" role="group" aria-roledescription="slide" aria-label="6 of 10: Notifications and calendar"><picture><source type="image/avif" srcset="/assets/shots/06-notifications-480.avif 480w, /assets/shots/06-notifications-960.avif 960w, /assets/shots/06-notifications-1440.avif 1440w, /assets/shots/06-notifications-1920.avif 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><source type="image/webp" srcset="/assets/shots/06-notifications-480.webp 480w, /assets/shots/06-notifications-960.webp 960w, /assets/shots/06-notifications-1440.webp 1440w, /assets/shots/06-notifications-1920.webp 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><img src="/assets/shots/06-notifications-1440.webp" width="1920" height="1200" alt="Design mockup of the notification centre and the calendar: a panel above the clock with the day&#x27;s notifications grouped by app and a month calendar." decoding="async" loading="lazy"></picture><figcaption><span class="tag">Design mockup</span> The notification centre and the calendar, above the clock.</figcaption></figure>
+<figure class="slide" id="slide-7" role="group" aria-roledescription="slide" aria-label="7 of 10: The overview"><picture><source type="image/avif" srcset="/assets/shots/07-overview-480.avif 480w, /assets/shots/07-overview-960.avif 960w, /assets/shots/07-overview-1440.avif 1440w, /assets/shots/07-overview-1920.avif 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><source type="image/webp" srcset="/assets/shots/07-overview-480.webp 480w, /assets/shots/07-overview-960.webp 960w, /assets/shots/07-overview-1440.webp 1440w, /assets/shots/07-overview-1920.webp 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><img src="/assets/shots/07-overview-1440.webp" width="1920" height="1200" alt="Design mockup of the overview: the workspaces in a strip along the top and the current workspace&#x27;s windows laid out below." decoding="async" loading="lazy"></picture><figcaption><span class="tag">Design mockup</span> The overview: the workspaces in a strip along the top and the current workspace&#x27;s windows laid out below.</figcaption></figure>
+<figure class="slide" id="slide-8" role="group" aria-roledescription="slide" aria-label="8 of 10: Groves"><picture><source type="image/avif" srcset="/assets/shots/08-groves-480.avif 480w, /assets/shots/08-groves-960.avif 960w, /assets/shots/08-groves-1440.avif 1440w, /assets/shots/08-groves-1920.avif 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><source type="image/webp" srcset="/assets/shots/08-groves-480.webp 480w, /assets/shots/08-groves-960.webp 960w, /assets/shots/08-groves-1440.webp 1440w, /assets/shots/08-groves-1920.webp 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><img src="/assets/shots/08-groves-1440.webp" width="1920" height="1200" alt="Design mockup of Groves: four groves as cards, each with its distribution, its state in a word, disk, processor, memory and updates, and the buttons Open terminal and Open VS Code." decoding="async" loading="lazy"></picture><figcaption><span class="tag">Design mockup</span> Groves, the app for development environments: four groves as cards, with a terminal opened from one of them.</figcaption></figure>
+<figure class="slide" id="slide-9" role="group" aria-roledescription="slide" aria-label="9 of 10: Four dark palettes"><picture><source type="image/avif" srcset="/assets/shots/09-dark-options-480.avif 480w, /assets/shots/09-dark-options-960.avif 960w, /assets/shots/09-dark-options-1440.avif 1440w, /assets/shots/09-dark-options-1920.avif 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><source type="image/webp" srcset="/assets/shots/09-dark-options-480.webp 480w, /assets/shots/09-dark-options-960.webp 960w, /assets/shots/09-dark-options-1440.webp 1440w, /assets/shots/09-dark-options-1920.webp 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><img src="/assets/shots/09-dark-options-1440.webp" width="1920" height="1200" alt="Design mockup showing the same desk and taskbar in four dark palettes side by side: warm charcoal, graphite, blue-black and true dark." decoding="async" loading="lazy"></picture><figcaption><span class="tag">Design mockup</span> The four dark palettes on the same desk: warm charcoal, graphite, blue-black and true dark.</figcaption></figure>
+<figure class="slide" id="slide-10" role="group" aria-roledescription="slide" aria-label="10 of 10: The desk in dark"><picture><source type="image/avif" srcset="/assets/shots/10-desk-dark-480.avif 480w, /assets/shots/10-desk-dark-960.avif 960w, /assets/shots/10-desk-dark-1440.avif 1440w, /assets/shots/10-desk-dark-1920.avif 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><source type="image/webp" srcset="/assets/shots/10-desk-dark-480.webp 480w, /assets/shots/10-desk-dark-960.webp 960w, /assets/shots/10-desk-dark-1440.webp 1440w, /assets/shots/10-desk-dark-1920.webp 1920w" sizes="(min-width: 1130px) 1032px, 100vw"><img src="/assets/shots/10-desk-dark-1440.webp" width="1920" height="1200" alt="Design mockup of the Alder desk in the default dark palette, warm charcoal, over the wallpaper at dusk." decoding="async" loading="lazy"></picture><figcaption><span class="tag">Design mockup</span> The desk in dark: warm charcoal, the default of four, over the wallpaper at dusk.</figcaption></figure>
+</div>
+</section>
 </div>
 
-<section id="what">
+<section class="why" aria-labelledby="why-title">
   <div class="wrap">
-    <h2>What Alder is for</h2>
-    <p class="intro">A desktop you do not have to maintain, and a place to work that you can break and rebuild without touching it.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Updates you can undo</h3>
-        <p>The system is one signed image. A new one is downloaded and verified in the background and applies when you restart. The previous one stays on disk, and going back is one click.</p>
-      </div>
-      <div class="card">
-        <h3>Groves</h3>
-        <p>Development happens in groves: Ubuntu, Fedora, Arch or Debian environments, each a card with a terminal, an editor, an update button and a way to rebuild it without losing your work.</p>
-      </div>
-      <div class="card">
-        <h3>One design, end to end</h3>
-        <p>One look from the firmware logo to the desktop: the same type, colour and motion in the login screen, the shell, the windows and the settings. Every value comes from one file, and the mockups are the contract for what ships.</p>
-      </div>
-      <div class="card">
-        <h3>A host with nothing to break</h3>
-        <p>The system is read-only and has no package manager. Apps are Flatpaks. Compilers and command-line tools live in groves.</p>
-      </div>
-      <div class="card">
-        <h3>Finished on named hardware</h3>
-        <p>Two or three reference machines are tuned and measured: text, colour, latency, motion, sound and the touchpad. A release that misses a budget on them does not ship.</p>
-      </div>
-    </div>
+    <h2 id="why-title">Why Alder</h2>
+    <ul class="points">
+      <li><h3><a href="/docs/updates/">Updates you can undo</a></h3><p>One signed image, staged in the background. The previous one stays, and going back is one click.</p></li>
+      <li><h3><a href="/docs/groves/">Groves</a></h3><p>Ubuntu, Fedora, Arch or Debian environments as cards, with a terminal in each. Ships first, for any distribution.</p></li>
+      <li><h3><a href="/docs/design/">One design, end to end</a></h3><p>The same type, colour and motion from the login screen to the settings. The mockups are the contract.</p></li>
+      <li><h3><a href="/docs/architecture/">Reuse what is good</a></h3><p>Fedora's bootc image, KDE's compositor, GTK 4. Alder writes the layer that makes them feel like one product.</p></li>
+      <li><h3><a href="/docs/roadmap/">Finished on named hardware</a></h3><p>Reference machines, measured budgets. A release that misses one does not ship.</p></li>
+    </ul>
   </div>
 </section>
 
-<section id="groves">
+<section class="more" aria-labelledby="more-title">
   <div class="wrap">
-    <h2>Groves comes first</h2>
-    <p class="intro">Groves is the app for development environments, and it does not need Alder. It will be on Flathub for any distribution, before the operating system exists.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>A real application</h3>
-        <p>Groves talks to Podman directly, so a grove's card changes the moment its state does, and creating one shows real progress. A terminal is built in.</p>
-      </div>
-      <div class="card">
-        <h3>Your boxes, untouched</h3>
-        <p>Environments you already made with Distrobox appear as cards. Groves opens, updates and deletes them and never changes how they are set up.</p>
-      </div>
-      <div class="card">
-        <h3>Reset without loss</h3>
-        <p>Rebuilding a grove keeps its home and your projects. That is a stated claim about the code, to be proved, not a hope.</p>
-      </div>
-    </div>
-    <figure>
-      <a href="assets/mockups/08-groves.png"><img loading="lazy" src="assets/mockups/08-groves.png" width="3456" height="2160" alt="Design mockup of Groves: four groves as cards, each with its distribution, its state in a word, disk, processor, memory and updates, and the buttons Open terminal and Open VS Code."></a>
-      <figcaption><span class="tag">Design mockup</span> Groves on Alder's desk. The app follows the desktop it runs on; elsewhere the taskbar under it is your own.</figcaption>
-    </figure>
-    <p style="margin-top:26px"><strong>In development, not released.</strong> <a href="https://github.com/alderlinux/groves">The source, the design specification and what runs so far</a></p>
+    <h2 id="more-title">Go deeper</h2>
+    <ul class="tiles">
+      <li><a href="/docs/architecture/"><b>Architecture</b><span>The stack, layer by layer, and what lost.</span></a></li>
+      <li><a href="/docs/roadmap/"><b>Roadmap</b><span>Groves first, then four phases, each ending in a test.</span></a></li>
+      <li><a href="/docs/design/"><b>Design language</b><span>Every mockup, and the rules behind them.</span></a></li>
+      <li><a href="/docs/faq/"><b>FAQ</b><span>Why KWin, why Fedora, can I install it.</span></a></li>
+      <li><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/README.md"><b>RFCs</b><span>The decisions that are costly to reverse.</span></a></li>
+      <li><a href="/docs/contributing/"><b>Contributing</b><span>Issues, RFCs and pull requests.</span></a></li>
+    </ul>
   </div>
 </section>
 
-<section id="design">
-  <div class="wrap">
-    <h2>Quiet by default</h2>
-    <p class="intro">Nothing moves, badges or glows unless it carries information you asked for. The accent means "you are here".</p>
-    <p>One taskbar along the bottom edge, in the order people know: the launcher and the workspaces, then the apps, then status and the clock. A launcher in the middle of the screen. Quick settings above the status icons, and the notifications and calendar behind the clock. Set in Inter, light by default, with four dark palettes and seven accents to choose from.</p>
-    <div class="shots">
-      <figure>
-        <a href="assets/mockups/04-launcher.png"><img loading="lazy" src="assets/mockups/04-launcher.png" width="3456" height="2160" alt="Design mockup of the launcher: a search field and a panel of apps in the middle of the screen, over a blurred desk."></a>
-        <figcaption><span class="tag">Design mockup</span> The launcher.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/mockups/05-quick-settings.png"><img loading="lazy" src="assets/mockups/05-quick-settings.png" width="3456" height="2160" alt="Design mockup of quick settings: a panel above the status icons with Wi-Fi, Bluetooth, do not disturb, night light, dark style and the power mode, sliders for brightness and volume, the battery, and a card for the music that is playing."></a>
-        <figcaption><span class="tag">Design mockup</span> Quick settings.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/mockups/07-overview.png"><img loading="lazy" src="assets/mockups/07-overview.png" width="3456" height="2160" alt="Design mockup of the overview: the workspaces in a strip along the top and the current workspace's windows laid out below."></a>
-        <figcaption><span class="tag">Design mockup</span> The overview of workspaces.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/mockups/10-desk-dark.png"><img loading="lazy" src="assets/mockups/10-desk-dark.png" width="3456" height="2160" alt="Design mockup of the Alder desk in the default dark palette, warm charcoal, over the wallpaper at dusk."></a>
-        <figcaption><span class="tag">Design mockup</span> The desk in dark: warm charcoal, the default of four.</figcaption>
-      </figure>
-    </div>
-    <p style="margin-top:26px">The mockups are the contract: what they show is what gets built, and each milestone has its own pictures and a list of points to pass. The browser and the editor in them are other projects' apps, drawn as stand-ins. <a href="https://github.com/alderlinux/alder/blob/main/design/v3.md">The design language</a> · <a href="https://github.com/alderlinux/alder/blob/main/design/milestones.md">The milestones in pictures</a> · <a href="https://github.com/alderlinux/alder/tree/main/design/mockups">All the mockups</a></p>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <h2>How it is built</h2>
-    <p class="intro">Alder writes the layer that makes a desktop feel like one product, and reuses everything underneath it.</p>
-    <table>
-      <thead><tr><th>Layer</th><th>What it is</th></tr></thead>
-      <tbody>
-        <tr><td>Base</td><td>A Fedora bootc image. Alder maintains a recipe, a package list and its defaults; Fedora carries the kernel, the security updates and the signed boot chain.</td></tr>
-        <tr><td>Compositor</td><td>KWin, unmodified, run without Plasma's shell and extended through its own extension points. It brings colour management, HDR, fractional scaling, gestures and screen sharing.</td></tr>
-        <tr><td>Toolkit</td><td>GTK 4 and libadwaita, from Rust.</td></tr>
-        <tr><td>Alder</td><td>The shell (taskbar, launcher, notifications, quick settings); window motion, title bars and the lock and login screens, as effects and themes inside KWin; the bridges that carry its colours and fonts into other apps; the update service, Settings, Welcome and Groves. Rust, except the small pieces that live inside KWin.</td></tr>
-        <tr><td>Apps</td><td>Flatpaks from Flathub. Ghostty is the terminal, Bazaar is the app store, and GNOME's everyday apps fill the rest of the desk.</td></tr>
-      </tbody>
-    </table>
-    <p style="margin-top:26px">The decisions behind this, with what was checked and what was not, are written down as <a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/README.md">RFCs</a>. The shell's decisions are small pure functions with claims that are to be proved or property-tested; the <a href="https://github.com/alderlinux/alder/blob/main/docs/engineering.md">engineering notes</a> say how.</p>
-  </div>
-</section>
-
-<section id="roadmap">
-  <div class="wrap">
-    <h2>Roadmap</h2>
-    <p class="intro">Groves first, then four phases. Each ends with a test, not a date.</p>
-    <ol class="phases">
-      <li class="now"><b>Groves 0.1, now</b><span>Groves on Flathub, for any distribution: create a grove, open it, update it, delete it; existing Distrobox boxes adopted.</span></li>
-      <li class="now"><b>Phase 0, now</b><span>Prove it on one reference laptop: the image boots stock KDE Plasma, updates and rolls back; then a KWin session without Plasma's shell; a first taskbar on it, surviving being killed; apps in Alder's colours; a first window animation; the first photographs of text.</span></li>
-      <li><b>M1, alpha</b><span>The author uses it as their only desktop: the taskbar, the launcher, toasts and quick settings in a first form, in the light style; window motion; the lock and login screens; Groves preinstalled; signed images and an installer.</span></li>
-      <li><b>M2, public beta</b><span>A stranger installs it and is still using it a week later: the whole design shown above, dark included; Alder's own Settings, with updates and rollback; Welcome; and every budget met on two reference machines.</span></li>
-      <li><b>1.0</b><span>Polish: every gesture and motion, accessibility, input methods, translations, a third machine.</span></li>
-    </ol>
-    <p style="margin-top:26px"><a href="https://github.com/alderlinux/alder/milestones">Milestones and open work</a> · <a href="https://github.com/alderlinux/alder/blob/main/docs/scope-and-risks.md">Scope and risks</a></p>
-  </div>
-</section>
 </main>
-
 <div class="wrap">
   <footer>
-    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
     <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
   </footer>
 </div>
-
+<script src="/assets/site.js" defer></script>
+<script src="/assets/slider.js" defer></script>
 </body>
 </html>

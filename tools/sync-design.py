@@ -4,9 +4,9 @@
     python3 tools/sync-design.py ../alder
 
 The tokens are the single source of the site's colours, radii and type, and the
-mockups are the approved pictures of design v3, copied as they are. The
-site follows the visitor's light or dark preference, so the generated
-`.theme-dark` block is repeated inside a `prefers-color-scheme` media query.
+mockups are the approved pictures of design v3, optimised by make-images.py. The
+site follows the visitor's light or dark preference (and a switch that can
+override it), so the generated `.theme-dark` block is repeated for both.
 The commit the files came from is recorded in site/assets/DESIGN_COMMIT.
 """
 import pathlib
@@ -26,17 +26,6 @@ FILES = {
     "design/fonts/Fraunces-OFL.txt": "fonts/Fraunces-OFL.txt",
 }
 
-# The mockups the site shows, in design/mockups/. The first is the hero.
-MOCKUPS = [
-    "02-desk",
-    "04-launcher",
-    "05-quick-settings",
-    "07-overview",
-    "10-desk-dark",
-    "08-groves",
-]
-
-
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__, file=sys.stderr)
@@ -48,23 +37,29 @@ def main() -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / src, target)
 
-    mockups = assets / "mockups"
-    mockups.mkdir(exist_ok=True)
-    for old in mockups.glob("*.png"):
-        old.unlink()
-    for name in MOCKUPS:
-        shutil.copyfile(source / "design/mockups" / f"{name}.png", mockups / f"{name}.png")
+    # The pictures: content/shots.json lists them; make-images.py optimises them.
+    subprocess.run(
+        [sys.executable, str(pathlib.Path(__file__).resolve().parent / "make-images.py"),
+         str(source / "design" / "mockups")],
+        check=True,
+    )
+
+    subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "make-fonts.py")], check=True)
 
     css = (source / "design/mockups/src/tokens.css").read_text(encoding="utf-8")
     dark = re.search(r"\.theme-dark \{(.*?)\n\}", css, re.S)
     if dark is None:
         print("tokens.css has no .theme-dark block", file=sys.stderr)
         return 1
+    body = dark.group(1)
     css += (
-        "\n/* Added by tools/sync-design.py: follow the visitor's preference. */\n"
-        "@media (prefers-color-scheme: dark) {\n  :root {"
-        + dark.group(1).replace("\n", "\n  ")
-        + "\n  }\n}\n"
+        "\n/* Added by tools/sync-design.py: follow the visitor's preference, unless the\n"
+        "   theme switch has chosen one (html[data-theme]). */\n"
+        "@media (prefers-color-scheme: dark) {\n  :root:not([data-theme=\"light\"]) {"
+        + body.replace("\n", "\n  ")
+        + "\n  }\n}\n:root[data-theme=\"dark\"] {"
+        + body
+        + "\n}\n"
     )
     (assets / "tokens.css").write_text(css, encoding="utf-8")
 

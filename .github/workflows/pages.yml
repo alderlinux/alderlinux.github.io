@@ -1,6 +1,7 @@
 name: pages
 
-# Publishes site/ to GitHub Pages. The site is static: there is no build step.
+# Publishes site/ to GitHub Pages. The generated pages are committed, so there is no build step here;
+# tools/check.py (also run on pull requests by check.yml) verifies they are current.
 on:
   push:
     branches: [main]
@@ -30,7 +31,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Require the entry points
-        run: test -f site/index.html && test -f site/404.html && test -f site/assets/tokens.css
+        run: test -f site/index.html && test -f site/404.html && test -f site/docs/index.html && test -f site/assets/tokens.css
+      - name: Check the site
+        run: python3 tools/check.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
