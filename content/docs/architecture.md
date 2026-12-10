@@ -5,7 +5,7 @@ summary: The stack layer by layer. What is reused, what Alder writes, and where 
 
 The rule that shapes everything: **Alder owns what the user sees, touches and feels, and nothing underneath that it does not have to.** Each layer below names what is reused and what Alder writes. The decisions are recorded as [RFCs]({{rfcs}}/README.md); the long form, including the alternatives that lost, is [architecture.md]({{docsrc}}/architecture.md).
 
-> **Nothing here has been run on real hardware or in a real Wayland session yet.** The [roadmap](/docs/roadmap/) says what proves each part.
+> **Partly run, in a virtual machine only.** A Fedora bootc image has booted, updated and rolled back, and a KWin 6.8.4 session without `plasmashell` has run with an unstyled Rust GTK 4 taskbar on KWin's window list. Nothing has run on real hardware, and the rest of the stack is still a plan. See [status](/docs/status/); the [roadmap](/docs/roadmap/) says what proves each part.
 
 ## The layers
 

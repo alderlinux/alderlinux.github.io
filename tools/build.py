@@ -192,9 +192,10 @@ def markdown(src: str, shots: dict[str, dict]) -> tuple[str, list[tuple[int, str
                 i += 1
             t = ["<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Table\"><table><thead><tr>"]
             t += [f"<th scope=\"col\">{inline(c)}</th>" for c in head]
+            labels = [re.sub(r"<[^>]+>", "", inline(c)) for c in head]
             t.append("</tr></thead><tbody>")
             for r in rows:
-                t.append("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>")
+                t.append("<tr>" + "".join(f'<td data-label="{attr(html.unescape(labels[k]) if k < len(labels) else "")}">{inline(c)}</td>' for k, c in enumerate(r)) + "</tr>")
             t.append("</tbody></table></div>")
             out.append("".join(t))
         elif line.startswith(">"):
@@ -287,9 +288,9 @@ def header(current: str) -> str:
     </a>
     <nav aria-label="Site">
       {link("/docs/", "Docs", "docs")}
-      {link("/docs/groves/", "Groves", "groves")}
-      {link("/docs/roadmap/", "Roadmap", "roadmap")}
-      {link("/docs/design/", "Design", "design")}
+      {link("/docs/groves/", "Groves", "groves").replace("<a ", '<a class="opt" ')}
+      {link("/docs/roadmap/", "Roadmap", "roadmap").replace("<a ", '<a class="opt" ')}
+      {link("/docs/design/", "Design", "design").replace("<a ", '<a class="opt" ')}
       <a href="{REPO}">GitHub<span class="sr"> (opens the repository)</span></a>
       <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
     </nav>

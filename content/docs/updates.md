@@ -31,7 +31,7 @@ The flow is: build a candidate, sign its digest, qualify that exact digest in a 
 
 ## What has been tried
 
-A development image on the same base has been booted in a virtual machine and passed an A to B to A drill: a file created under A was intact after updating to B and rolling back. The drill found, and the recipe now fixes, a way for a staged update to be lost silently. The [image notes]({{repo}}/blob/main/image/README.md) say what was and was not run.
+A development image on the same base (Fedora bootc 45) was installed with `bootc install`, booted under QEMU/KVM and passed an A to B to A drill: a file created under A was intact after updating to B and rolling back. The drill found, and the recipe now fixes, a way for a staged update to be lost silently. This was a virtual machine, not real hardware. The [image notes]({{repo}}/blob/main/image/README.md) say what was and was not run.
 
 ## Boot chain
 

@@ -25,7 +25,7 @@ Groves, the app for development environments, needs no compositor, shell or imag
 
 ## Phase 0: prove it
 
-Answer, as cheaply as possible, the questions that could invalidate the plan. Nothing built here needs to be finished; it needs to be real, on a reference laptop and not in a nested window. This is where the project is now.
+Answer, as cheaply as possible, the questions that could invalidate the plan. Nothing built here needs to be finished; it needs to be real, on a reference laptop and not in a nested window. This is where the project is now: gates 1 and 2 have passed in a virtual machine, and none has been tried on real hardware.
 
 ### The five gates
 
@@ -37,7 +37,7 @@ Answer, as cheaply as possible, the questions that could invalidate the plan. No
 | 4. An effect | Can Alder own window motion? | One KWin effect written by Alder runs with the motion tokens' curve and duration and misses no frame. |
 | 5. Text | Is text as good as the best platform's on this panel? | The text lab exists; photographs of GTK, Chromium, Ghostty and Qt text sit beside the same text on the reference platform, with the differences listed. |
 
-If gate 1 or 2 fails, the fallback is ordinary Plasma in Alder's look (its panel arranged as a taskbar, Alder's theme, effects and apps). That is a real product, and the reason KWin is a safer bet than it looks.
+In the virtual machine, gate 1 passed with KWin 6.8.4 and no `plasmashell`, and gate 2 passed with an unstyled GTK 4 taskbar listing KWin's real windows. Both still have to be repeated on a reference laptop. If either fails there, the fallback is ordinary Plasma in Alder's look (its panel arranged as a taskbar, Alder's theme, effects and apps). That is a real product, and the reason KWin is a safer bet than it looks.
 
 ### And the image
 

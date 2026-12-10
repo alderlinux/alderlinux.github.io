@@ -29,9 +29,9 @@
     </a>
     <nav aria-label="Site">
       <a href="/docs/" aria-current="page">Docs</a>
-      <a href="/docs/groves/">Groves</a>
-      <a href="/docs/roadmap/">Roadmap</a>
-      <a href="/docs/design/">Design</a>
+      <a class="opt" href="/docs/groves/">Groves</a>
+      <a class="opt" href="/docs/roadmap/">Roadmap</a>
+      <a class="opt" href="/docs/design/">Design</a>
       <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
       <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
     </nav>
@@ -80,7 +80,7 @@
 <h2 id="releases">Releases <a class="anchor" href="#releases" aria-label="Link to this section">#</a></h2>
 <p>The flow is: build a candidate, sign its digest, qualify that exact digest in a virtual machine, then promote the same digest to the stable tag. Promotions are serialised, so a slower job cannot supersede a newer release. Details are in the <a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-releases-and-signing.md">Releases and signing RFC</a>.</p>
 <h2 id="what-has-been-tried">What has been tried <a class="anchor" href="#what-has-been-tried" aria-label="Link to this section">#</a></h2>
-<p>A development image on the same base has been booted in a virtual machine and passed an A to B to A drill: a file created under A was intact after updating to B and rolling back. The drill found, and the recipe now fixes, a way for a staged update to be lost silently. The <a href="https://github.com/alderlinux/alder/blob/main/image/README.md">image notes</a> say what was and was not run.</p>
+<p>A development image on the same base (Fedora bootc 45) was installed with <code>bootc install</code>, booted under QEMU/KVM and passed an A to B to A drill: a file created under A was intact after updating to B and rolling back. The drill found, and the recipe now fixes, a way for a staged update to be lost silently. This was a virtual machine, not real hardware. The <a href="https://github.com/alderlinux/alder/blob/main/image/README.md">image notes</a> say what was and was not run.</p>
 <h2 id="boot-chain">Boot chain <a class="anchor" href="#boot-chain" aria-label="Link to this section">#</a></h2>
 <p>Now: bootc with GRUB and bootupd, as Fedora Atomic ships and supports it. Secure Boot works through Fedora's shim and signed kernel, with no key enrolment by the user, and disk encryption is LUKS2 set up by the installer. Later, when Fedora ships it by default: a signed unified kernel image, systemd-boot and bootc's composefs backend, which seals the root filesystem digest into the boot chain.</p>
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/architecture/" rel="prev"><span>Previous</span>Architecture</a><a class="next" href="/docs/groves/" rel="next"><span>Next</span>Groves</a></nav>
