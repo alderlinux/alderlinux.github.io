@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder Linux: a calm, coherent Linux desktop</title>
+<meta name="description" content="Alder Linux is a desktop operating system for people who build things: one signed image that updates atomically and rolls back with one click, one design finished on named hardware, and development environments as first-class objects. Pre-alpha: the pictures are design mockups.">
+<meta property="og:title" content="Alder Linux">
+<meta property="og:description" content="A calm, coherent Linux desktop: one considered design, on foundations other people maintain. Pre-alpha.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/alder-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="./">
+      <img class="mark-light" src="assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="assets/alder-mark-light.svg" width="30" height="30" alt="">
+      Alder Linux
+    </a>
+    <nav aria-label="Site">
+      <a href="#groves">Groves</a>
+      <a href="#design">Design</a>
+      <a href="#how">How it is built</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="https://github.com/alderlinux/alder">GitHub</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <h1>A calm, coherent Linux desktop.</h1>
+    <p class="lede">Alder is a desktop operating system for people who build things. One signed image updates in the background and rolls back with one click. The shell, the motion and the look from power button to desktop are Alder's own, finished on named hardware. The kernel, the compositor and the toolkit come from projects that are good at them.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/alderlinux/alder">Read the plan on GitHub</a>
+      <a class="button quiet" href="https://github.com/alderlinux/alder/blob/main/docs/roadmap.md">Roadmap</a>
+    </div>
+    <p class="status"><strong>Pre-alpha. There is nothing to install yet.</strong> The pictures of the desktop on this page are design mockups, not screenshots: the desktop they show has not been built. The project is in Phase 0: proving on real hardware that the plan holds. What exists today is listed <a href="https://github.com/alderlinux/alder#what-is-real-today">in the repository</a>.</p>
+  </div>
+
+  <figure>
+    <a href="assets/mockups/02-desk.png"><img src="assets/mockups/02-desk.png" width="3456" height="2160" alt="Design mockup of the Alder desk in the light style: a browser, a file manager and a terminal over a wallpaper of hills at dawn, with one taskbar along the bottom edge holding the Alder mark, the workspaces, the app icons, the status icons and the clock."></a>
+    <figcaption><span class="tag">Design mockup</span> The desk, in the light style. Nothing in this picture runs yet; it is what the first public release is built to match.</figcaption>
+  </figure>
+</div>
+
+<section id="what">
+  <div class="wrap">
+    <h2>What Alder is for</h2>
+    <p class="intro">A desktop you do not have to maintain, and a place to work that you can break and rebuild without touching it.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Updates you can undo</h3>
+        <p>The system is one signed image. A new one is downloaded and verified in the background and applies when you restart. The previous one stays on disk, and going back is one click.</p>
+      </div>
+      <div class="card">
+        <h3>Groves</h3>
+        <p>Development happens in groves: Ubuntu, Fedora, Arch or Debian environments, each a card with a terminal, an editor, an update button and a way to rebuild it without losing your work.</p>
+      </div>
+      <div class="card">
+        <h3>One design, end to end</h3>
+        <p>One look from the firmware logo to the desktop: the same type, colour and motion in the login screen, the shell, the windows and the settings. Every value comes from one file, and the mockups are the contract for what ships.</p>
+      </div>
+      <div class="card">
+        <h3>A host with nothing to break</h3>
+        <p>The system is read-only and has no package manager. Apps are Flatpaks. Compilers and command-line tools live in groves.</p>
+      </div>
+      <div class="card">
+        <h3>Finished on named hardware</h3>
+        <p>Two or three reference machines are tuned and measured: text, colour, latency, motion, sound and the touchpad. A release that misses a budget on them does not ship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="groves">
+  <div class="wrap">
+    <h2>Groves comes first</h2>
+    <p class="intro">Groves is the app for development environments, and it does not need Alder. It will be on Flathub for any distribution, before the operating system exists.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>A real application</h3>
+        <p>Groves talks to Podman directly, so a grove's card changes the moment its state does, and creating one shows real progress. A terminal is built in.</p>
+      </div>
+      <div class="card">
+        <h3>Your boxes, untouched</h3>
+        <p>Environments you already made with Distrobox appear as cards. Groves opens, updates and deletes them and never changes how they are set up.</p>
+      </div>
+      <div class="card">
+        <h3>Reset without loss</h3>
+        <p>Rebuilding a grove keeps its home and your projects. That is a stated claim about the code, to be proved, not a hope.</p>
+      </div>
+    </div>
+    <figure>
+      <a href="assets/mockups/08-groves.png"><img loading="lazy" src="assets/mockups/08-groves.png" width="3456" height="2160" alt="Design mockup of Groves: four groves as cards, each with its distribution, its state in a word, disk, processor, memory and updates, and the buttons Open terminal and Open VS Code."></a>
+      <figcaption><span class="tag">Design mockup</span> Groves on Alder's desk. The app follows the desktop it runs on; elsewhere the taskbar under it is your own.</figcaption>
+    </figure>
+    <p style="margin-top:26px"><strong>In development, not released.</strong> <a href="https://github.com/alderlinux/groves">The source, the design specification and what runs so far</a></p>
+  </div>
+</section>
+
+<section id="design">
+  <div class="wrap">
+    <h2>Quiet by default</h2>
+    <p class="intro">Nothing moves, badges or glows unless it carries information you asked for. The accent means "you are here".</p>
+    <p>One taskbar along the bottom edge, in the order people know: the launcher and the workspaces, then the apps, then status and the clock. A launcher in the middle of the screen. Quick settings above the status icons, and the notifications and calendar behind the clock. Set in Inter, light by default, with four dark palettes and seven accents to choose from.</p>
+    <div class="shots">
+      <figure>
+        <a href="assets/mockups/04-launcher.png"><img loading="lazy" src="assets/mockups/04-launcher.png" width="3456" height="2160" alt="Design mockup of the launcher: a search field and a panel of apps in the middle of the screen, over a blurred desk."></a>
+        <figcaption><span class="tag">Design mockup</span> The launcher.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/mockups/05-quick-settings.png"><img loading="lazy" src="assets/mockups/05-quick-settings.png" width="3456" height="2160" alt="Design mockup of quick settings: a panel above the status icons with Wi-Fi, Bluetooth, do not disturb, night light, dark style and the power mode, sliders for brightness and volume, the battery, and a card for the music that is playing."></a>
+        <figcaption><span class="tag">Design mockup</span> Quick settings.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/mockups/07-overview.png"><img loading="lazy" src="assets/mockups/07-overview.png" width="3456" height="2160" alt="Design mockup of the overview: the workspaces in a strip along the top and the current workspace's windows laid out below."></a>
+        <figcaption><span class="tag">Design mockup</span> The overview of workspaces.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/mockups/10-desk-dark.png"><img loading="lazy" src="assets/mockups/10-desk-dark.png" width="3456" height="2160" alt="Design mockup of the Alder desk in the default dark palette, warm charcoal, over the wallpaper at dusk."></a>
+        <figcaption><span class="tag">Design mockup</span> The desk in dark: warm charcoal, the default of four.</figcaption>
+      </figure>
+    </div>
+    <p style="margin-top:26px">The mockups are the contract: what they show is what gets built, and each milestone has its own pictures and a list of points to pass. The browser and the editor in them are other projects' apps, drawn as stand-ins. <a href="https://github.com/alderlinux/alder/blob/main/design/v3.md">The design language</a> · <a href="https://github.com/alderlinux/alder/blob/main/design/milestones.md">The milestones in pictures</a> · <a href="https://github.com/alderlinux/alder/tree/main/design/mockups">All the mockups</a></p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it is built</h2>
+    <p class="intro">Alder writes the layer that makes a desktop feel like one product, and reuses everything underneath it.</p>
+    <table>
+      <thead><tr><th>Layer</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td>Base</td><td>A Fedora bootc image. Alder maintains a recipe, a package list and its defaults; Fedora carries the kernel, the security updates and the signed boot chain.</td></tr>
+        <tr><td>Compositor</td><td>KWin, unmodified, run without Plasma's shell and extended through its own extension points. It brings colour management, HDR, fractional scaling, gestures and screen sharing.</td></tr>
+        <tr><td>Toolkit</td><td>GTK 4 and libadwaita, from Rust.</td></tr>
+        <tr><td>Alder</td><td>The shell (taskbar, launcher, notifications, quick settings); window motion, title bars and the lock and login screens, as effects and themes inside KWin; the bridges that carry its colours and fonts into other apps; the update service, Settings, Welcome and Groves. Rust, except the small pieces that live inside KWin.</td></tr>
+        <tr><td>Apps</td><td>Flatpaks from Flathub. Ghostty is the terminal, Bazaar is the app store, and GNOME's everyday apps fill the rest of the desk.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:26px">The decisions behind this, with what was checked and what was not, are written down as <a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/README.md">RFCs</a>. The shell's decisions are small pure functions with claims that are to be proved or property-tested; the <a href="https://github.com/alderlinux/alder/blob/main/docs/engineering.md">engineering notes</a> say how.</p>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <h2>Roadmap</h2>
+    <p class="intro">Groves first, then four phases. Each ends with a test, not a date.</p>
+    <ol class="phases">
+      <li class="now"><b>Groves 0.1, now</b><span>Groves on Flathub, for any distribution: create a grove, open it, update it, delete it; existing Distrobox boxes adopted.</span></li>
+      <li class="now"><b>Phase 0, now</b><span>Prove it on one reference laptop: the image boots stock KDE Plasma, updates and rolls back; then a KWin session without Plasma's shell; a first taskbar on it, surviving being killed; apps in Alder's colours; a first window animation; the first photographs of text.</span></li>
+      <li><b>M1, alpha</b><span>The author uses it as their only desktop: the taskbar, the launcher, toasts and quick settings in a first form, in the light style; window motion; the lock and login screens; Groves preinstalled; signed images and an installer.</span></li>
+      <li><b>M2, public beta</b><span>A stranger installs it and is still using it a week later: the whole design shown above, dark included; Alder's own Settings, with updates and rollback; Welcome; and every budget met on two reference machines.</span></li>
+      <li><b>1.0</b><span>Polish: every gesture and motion, accessibility, input methods, translations, a third machine.</span></li>
+    </ol>
+    <p style="margin-top:26px"><a href="https://github.com/alderlinux/alder/milestones">Milestones and open work</a> · <a href="https://github.com/alderlinux/alder/blob/main/docs/scope-and-risks.md">Scope and risks</a></p>
+  </div>
+</section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
+  </footer>
+</div>
+
+</body>
+</html>

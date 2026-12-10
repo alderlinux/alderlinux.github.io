@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a problem with the website or suggest a change
+    url: https://github.com/alderlinux/alder/issues/new/choose
+    about: All Alder work, including the website, is tracked in alderlinux/alder under the "Website: alderlinux.dev" milestone.
+  - name: Report a vulnerability
+    url: https://github.com/alderlinux/alder/security/policy
+    about: Please do not open a public issue for a security problem.
