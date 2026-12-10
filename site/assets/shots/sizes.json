@@ -1,0 +1,66 @@
+{
+ "02-desk": {
+  "width": 1920,
+  "height": 1200
+ },
+ "03-taskbar": {
+  "width": 1920,
+  "height": 1200
+ },
+ "04-launcher": {
+  "width": 1920,
+  "height": 1200
+ },
+ "04b-launcher-fullscreen": {
+  "width": 1920,
+  "height": 1200
+ },
+ "05-quick-settings": {
+  "width": 1920,
+  "height": 1200
+ },
+ "06-notifications": {
+  "width": 1920,
+  "height": 1200
+ },
+ "07-overview": {
+  "width": 1920,
+  "height": 1200
+ },
+ "08-groves": {
+  "width": 1920,
+  "height": 1200
+ },
+ "09-dark-options": {
+  "width": 1920,
+  "height": 1200
+ },
+ "10-desk-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "10b-quick-settings-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13-settings-appearance": {
+  "width": 1920,
+  "height": 1200
+ },
+ "08b-grove-detail": {
+  "width": 1920,
+  "height": 1200
+ },
+ "08c-grove-create": {
+  "width": 1920,
+  "height": 1200
+ },
+ "08h-groves-states": {
+  "width": 1920,
+  "height": 1200
+ },
+ "01-design-language": {
+  "width": 1920,
+  "height": 1200
+ }
+}

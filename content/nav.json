@@ -1,0 +1,8 @@
+{
+  "sections": [
+    {"title": "Start", "pages": ["index", "status", "faq"]},
+    {"title": "Understand", "pages": ["why", "architecture", "updates", "groves", "design"]},
+    {"title": "Plan", "pages": ["roadmap"]},
+    {"title": "Take part", "pages": ["contributing", "licences"]}
+  ]
+}

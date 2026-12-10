@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder Linux documentation</title>
+<meta name="description" content="What Alder is, how it is built, where the project stands and how to take part. The long reading lives in the repository; these pages are the map.">
+<link rel="canonical" href="https://alderlinux.dev/docs/">
+<meta property="og:title" content="Alder Linux documentation">
+<meta property="og:description" content="What Alder is, how it is built, where the project stands and how to take part. The long reading lives in the repository; these pages are the map.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alderlinux.dev/docs/">
+<meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
+      Alder Linux
+    </a>
+    <nav aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a class="opt" href="/docs/groves/">Groves</a>
+      <a class="opt" href="/docs/roadmap/">Roadmap</a>
+      <a class="opt" href="/docs/design/">Design</a>
+      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap docs">
+<input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
+<label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
+<aside class="sidebar">
+<form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
+<nav class="side" id="docnav" aria-label="Documentation">
+<h2 class="side-title">Start</h2><ul>
+<li><a href="/docs/" aria-current="page">Alder Linux documentation</a></li>
+<li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+</ul>
+<h2 class="side-title">Understand</h2><ul>
+<li><a href="/docs/why/">Why Alder</a></li>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/updates/">Updates and rollback</a></li>
+<li><a href="/docs/groves/">Groves</a></li>
+<li><a href="/docs/design/">Design language</a></li>
+</ul>
+<h2 class="side-title">Plan</h2><ul>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
+</ul>
+<h2 class="side-title">Take part</h2><ul>
+<li><a href="/docs/contributing/">Contributing</a></li>
+<li><a href="/docs/licences/">Licences and trademarks</a></li>
+</ul>
+</nav>
+</aside>
+<main id="main" class="doc" tabindex="-1">
+<p class="crumbs"><a href="/docs/">Docs</a> / Start</p>
+<h1>Alder Linux documentation</h1>
+<p class="summary">What Alder is, how it is built, where the project stands and how to take part. The long reading lives in the repository; these pages are the map.</p>
+<p>Alder is a desktop operating system for people who build things. One signed image updates in the background and rolls back with one click. The shell, the motion and the look from power button to desktop are Alder's own, finished on named hardware. The kernel, the compositor and the toolkit come from projects that are good at them.</p>
+<aside class="callout"><p><strong>Pre-alpha. There is nothing to install yet.</strong> The pictures of the desktop on this site are design mockups, not screenshots: the desktop they show has not been built. <a href="/docs/status/">What is real today</a> is listed on its own page.</p></aside>
+<h2 id="where-to-start">Where to start <a class="anchor" href="#where-to-start" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">If you want to</th><th scope="col">Read</th></tr></thead><tbody><tr><td data-label="If you want to">Know what is and is not built</td><td data-label="Read"><a href="/docs/status/">Status</a></td></tr><tr><td data-label="If you want to">Get a quick answer</td><td data-label="Read"><a href="/docs/faq/">FAQ</a></td></tr><tr><td data-label="If you want to">Understand the idea</td><td data-label="Read"><a href="/docs/why/">Why Alder</a></td></tr><tr><td data-label="If you want to">See the stack</td><td data-label="Read"><a href="/docs/architecture/">Architecture</a></td></tr><tr><td data-label="If you want to">Understand updates and rollback</td><td data-label="Read"><a href="/docs/updates/">Updates and rollback</a></td></tr><tr><td data-label="If you want to">Use or follow the development tool</td><td data-label="Read"><a href="/docs/groves/">Groves</a></td></tr><tr><td data-label="If you want to">Look at the design, picture by picture</td><td data-label="Read"><a href="/docs/design/">Design language</a></td></tr><tr><td data-label="If you want to">See what comes when</td><td data-label="Read"><a href="/docs/roadmap/">Roadmap</a></td></tr><tr><td data-label="If you want to">Help</td><td data-label="Read"><a href="/docs/contributing/">Contributing</a></td></tr></tbody></table></div>
+<h2 id="where-the-detail-lives">Where the detail lives <a class="anchor" href="#where-the-detail-lives" aria-label="Link to this section">#</a></h2>
+<p>These pages summarise and link; they do not copy. The sources of truth are in the repository, so they cannot drift from the code.</p>
+<ul><li><strong>Decisions:</strong> the <a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/README.md">RFCs</a>, one record each, with what was checked and what was not.</li><li><strong>Plan:</strong> <a href="https://github.com/alderlinux/alder/blob/main/docs/architecture.md">architecture</a>, <a href="https://github.com/alderlinux/alder/blob/main/docs/roadmap.md">roadmap</a>, <a href="https://github.com/alderlinux/alder/blob/main/docs/scope-and-risks.md">scope and risks</a>, <a href="https://github.com/alderlinux/alder/blob/main/docs/landscape.md">landscape</a>, <a href="https://github.com/alderlinux/alder/blob/main/docs/engineering.md">engineering</a> and <a href="https://github.com/alderlinux/alder/blob/main/docs/verification.md">verification</a>.</li><li><strong>Design:</strong> <a href="https://github.com/alderlinux/alder/blob/main/design/v3.md">the language</a>, <a href="https://github.com/alderlinux/alder/blob/main/design/milestones.md">the milestones in pictures</a> and <a href="https://github.com/alderlinux/alder/tree/main/design/mockups">all 38 mockups</a>.</li><li><strong>Work:</strong> the <a href="https://github.com/alderlinux/alder/issues">open issues</a> and the <a href="https://github.com/alderlinux/alder/milestones">milestones</a>. One backlog, in one place.</li></ul>
+<nav class="pager" aria-label="Pages"><a class="next" href="/docs/status/" rel="next"><span>Next</span>Status</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/index.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+</main>
+
+</div>
+<div class="wrap">
+  <footer>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
+    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
+  </footer>
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/search.js" defer></script>
+</body>
+</html>

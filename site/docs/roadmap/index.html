@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Alder Linux</title>
+<meta name="description" content="Groves first, then four phases. Each ends with a test, not a date.">
+<link rel="canonical" href="https://alderlinux.dev/docs/roadmap/">
+<meta property="og:title" content="Roadmap · Alder Linux">
+<meta property="og:description" content="Groves first, then four phases. Each ends with a test, not a date.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alderlinux.dev/docs/roadmap/">
+<meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
+      Alder Linux
+    </a>
+    <nav aria-label="Site">
+      <a href="/docs/">Docs</a>
+      <a class="opt" href="/docs/groves/">Groves</a>
+      <a class="opt" href="/docs/roadmap/" aria-current="page">Roadmap</a>
+      <a class="opt" href="/docs/design/">Design</a>
+      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap docs">
+<input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
+<label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
+<aside class="sidebar">
+<form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
+<nav class="side" id="docnav" aria-label="Documentation">
+<h2 class="side-title">Start</h2><ul>
+<li><a href="/docs/">Alder Linux documentation</a></li>
+<li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+</ul>
+<h2 class="side-title">Understand</h2><ul>
+<li><a href="/docs/why/">Why Alder</a></li>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/updates/">Updates and rollback</a></li>
+<li><a href="/docs/groves/">Groves</a></li>
+<li><a href="/docs/design/">Design language</a></li>
+</ul>
+<h2 class="side-title">Plan</h2><ul>
+<li><a href="/docs/roadmap/" aria-current="page">Roadmap</a></li>
+</ul>
+<h2 class="side-title">Take part</h2><ul>
+<li><a href="/docs/contributing/">Contributing</a></li>
+<li><a href="/docs/licences/">Licences and trademarks</a></li>
+</ul>
+</nav>
+</aside>
+<main id="main" class="doc" tabindex="-1">
+<p class="crumbs"><a href="/docs/">Docs</a> / Plan</p>
+<h1>Roadmap</h1>
+<p class="summary">Groves first, then four phases. Each ends with a test, not a date.</p>
+<p>Each phase ends in something a person can use, and each has an exit test: an action, and what must be observed. Every phase is a <a href="https://github.com/alderlinux/alder/milestones">GitHub milestone</a> whose description holds the pickup order. Durations in the plan are estimates for the team sizes in <a href="https://github.com/alderlinux/alder/blob/main/docs/scope-and-risks.md">scope and risks</a>, with no measurement behind them. This page is the summary; <a href="https://github.com/alderlinux/alder/blob/main/docs/roadmap.md">roadmap.md</a> is the source.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Milestone</th><th scope="col">Ends when</th></tr></thead><tbody><tr><td data-label="Milestone"><a href="#groves-ships-first">Groves 0.1</a></td><td data-label="Ends when">Groves is on Flathub and works on five distributions.</td></tr><tr><td data-label="Milestone"><a href="#phase-0-prove-it">Phase 0: prove it</a></td><td data-label="Ends when">The five gates are answered, and the update drill passes.</td></tr><tr><td data-label="Milestone"><a href="#m1-alpha">M1: alpha</a></td><td data-label="Ends when">The author uses Alder as their only desktop for two weeks, on the first reference laptop.</td></tr><tr><td data-label="Milestone"><a href="#m2-public-beta">M2: public beta</a></td><td data-label="Ends when">A stranger installs it on a reference machine and is still using it a week later; every budget is met on two machines.</td></tr><tr><td data-label="Milestone"><a href="#10-polish">1.0: polish</a></td><td data-label="Ends when">No known data-loss or lock-out bug; two Fedora rebases shipped on time.</td></tr></tbody></table></div>
+<p>Effort is about 2 person-years to the public beta and 6 to 9 to 1.0. Groves 0.1 is about 0.3 person-years, in parallel.</p>
+<p>Every milestone carries mockups of what it builds, and a milestone cannot close until its design parity review is done. See <a href="https://github.com/alderlinux/alder/blob/main/design/milestones.md">the milestones in pictures</a>.</p>
+<h2 id="groves-ships-first">Groves ships first <a class="anchor" href="#groves-ships-first" aria-label="Link to this section">#</a></h2>
+<p>Groves, the app for development environments, needs no compositor, shell or image, and does not wait for Phase 0. See <a href="/docs/groves/">Groves</a>.</p>
+<p><strong>Exit test.</strong> On Fedora Workstation, Fedora Silverblue, Ubuntu, Arch and Debian: install from Flathub; create an Ubuntu grove; watch real progress; open a terminal in it and install a compiler; close the app and reopen it to the same state; adopt an existing Distrobox box without changing it; delete the grove and find its home in the Trash only when asked.</p>
+<h2 id="phase-0-prove-it">Phase 0: prove it <a class="anchor" href="#phase-0-prove-it" aria-label="Link to this section">#</a></h2>
+<p>Answer, as cheaply as possible, the questions that could invalidate the plan. Nothing built here needs to be finished; it needs to be real, on a reference laptop and not in a nested window. This is where the project is now: gates 1 and 2 have passed in a virtual machine, and none has been tried on real hardware.</p>
+<h3 id="the-five-gates">The five gates <a class="anchor" href="#the-five-gates" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Gate</th><th scope="col">Question</th><th scope="col">Passes when</th></tr></thead><tbody><tr><td data-label="Gate">1. The session</td><td data-label="Question">Does a KWin session run without Plasma's shell?</td><td data-label="Passes when">On one reference laptop: sign in with KWin, PowerDevil, KScreen, the portals and the authentication agent, and no <code>plasmashell</code>. Lid, sleep, brightness keys, a second monitor, a screen share and an authentication prompt all work.</td></tr><tr><td data-label="Gate">2. The taskbar</td><td data-label="Question">Can a GTK surface be the taskbar on KWin?</td><td data-label="Passes when">A layer-shell surface lists KWin's real windows, shows the focused one, activates on click and reserves its edge. Kill it: windows stay, audio plays, it is back within two seconds.</td></tr><tr><td data-label="Gate">3. Lock and login</td><td data-label="Question">Can the lock and login screens be Alder's?</td><td data-label="Passes when">Both are themed from the tokens, at the same scale and with the same type, with no flash of another look between firmware logo and desktop.</td></tr><tr><td data-label="Gate">4. An effect</td><td data-label="Question">Can Alder own window motion?</td><td data-label="Passes when">One KWin effect written by Alder runs with the motion tokens' curve and duration and misses no frame.</td></tr><tr><td data-label="Gate">5. Text</td><td data-label="Question">Is text as good as the best platform's on this panel?</td><td data-label="Passes when">The text lab exists; photographs of GTK, Chromium, Ghostty and Qt text sit beside the same text on the reference platform, with the differences listed.</td></tr></tbody></table></div>
+<p>In the virtual machine, gate 1 passed with KWin 6.8.4 and no <code>plasmashell</code>, and gate 2 passed with an unstyled GTK 4 taskbar listing KWin's real windows. Both still have to be repeated on a reference laptop. If either fails there, the fallback is ordinary Plasma in Alder's look (its panel arranged as a taskbar, Alder's theme, effects and apps). That is a real product, and the reason KWin is a safer bet than it looks.</p>
+<h3 id="and-the-image">And the image <a class="anchor" href="#and-the-image" aria-label="Link to this section">#</a></h3>
+<p>The image boots and updates itself in CI, signed; an A to B to A drill passes in a virtual machine; and the workspace's strict checks are green from day one.</p>
+<h2 id="m1-alpha">M1: alpha <a class="anchor" href="#m1-alpha" aria-label="Link to this section">#</a></h2>
+<p>The author lives in it. The v3 taskbar and three of the surfaces that open from it, each in a first, smaller form, in the light style: the taskbar, the launcher, toasts and quick settings, window motion, the lock and login screens, Groves preinstalled, signed images and an installer. Not yet, by design: live previews, the notification centre and calendar, Alder's overview, the full-screen grid, Alder's own Settings, dark.</p>
+<h2 id="m2-public-beta">M2: public beta <a class="anchor" href="#m2-public-beta" aria-label="Link to this section">#</a></h2>
+<p>A stranger installs it and is still using it a week later: the whole design shown on the <a href="/docs/design/">design page</a>, dark included, Alder's own Settings with updates and rollback, Welcome, and every budget met on two reference machines.</p>
+<h2 id="10-polish">1.0: polish <a class="anchor" href="#10-polish" aria-label="Link to this section">#</a></h2>
+<p>Every gesture and motion, accessibility, input methods, translations and a third machine.</p>
+<h2 id="follow-the-work">Follow the work <a class="anchor" href="#follow-the-work" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="https://github.com/alderlinux/alder/milestones">Milestones</a> and <a href="https://github.com/alderlinux/alder/issues">open issues</a></li><li><a href="https://github.com/alderlinux/alder/blob/main/docs/scope-and-risks.md">Scope and risks</a>: why this shape, and what is deliberately out</li><li><a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-polish-programme.md">Polish programme RFC</a>: reference hardware and budgets</li></ul>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/design/" rel="prev"><span>Previous</span>Design language</a><a class="next" href="/docs/contributing/" rel="next"><span>Next</span>Contributing</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/roadmap.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+</main>
+<nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#groves-ships-first">Groves ships first</a></li><li class="l2"><a href="#phase-0-prove-it">Phase 0: prove it</a></li><li class="l3"><a href="#the-five-gates">The five gates</a></li><li class="l3"><a href="#and-the-image">And the image</a></li><li class="l2"><a href="#m1-alpha">M1: alpha</a></li><li class="l2"><a href="#m2-public-beta">M2: public beta</a></li><li class="l2"><a href="#10-polish">1.0: polish</a></li><li class="l2"><a href="#follow-the-work">Follow the work</a></li></ul></nav>
+</div>
+<div class="wrap">
+  <footer>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
+    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
+  </footer>
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/search.js" defer></script>
+</body>
+</html>

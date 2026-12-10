@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updates and rollback · Alder Linux</title>
+<meta name="description" content="One signed image, staged in the background, with the previous one kept and one click to go back.">
+<link rel="canonical" href="https://alderlinux.dev/docs/updates/">
+<meta property="og:title" content="Updates and rollback · Alder Linux">
+<meta property="og:description" content="One signed image, staged in the background, with the previous one kept and one click to go back.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alderlinux.dev/docs/updates/">
+<meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
+      Alder Linux
+    </a>
+    <nav aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a class="opt" href="/docs/groves/">Groves</a>
+      <a class="opt" href="/docs/roadmap/">Roadmap</a>
+      <a class="opt" href="/docs/design/">Design</a>
+      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap docs">
+<input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
+<label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
+<aside class="sidebar">
+<form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
+<nav class="side" id="docnav" aria-label="Documentation">
+<h2 class="side-title">Start</h2><ul>
+<li><a href="/docs/">Alder Linux documentation</a></li>
+<li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+</ul>
+<h2 class="side-title">Understand</h2><ul>
+<li><a href="/docs/why/">Why Alder</a></li>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/updates/" aria-current="page">Updates and rollback</a></li>
+<li><a href="/docs/groves/">Groves</a></li>
+<li><a href="/docs/design/">Design language</a></li>
+</ul>
+<h2 class="side-title">Plan</h2><ul>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
+</ul>
+<h2 class="side-title">Take part</h2><ul>
+<li><a href="/docs/contributing/">Contributing</a></li>
+<li><a href="/docs/licences/">Licences and trademarks</a></li>
+</ul>
+</nav>
+</aside>
+<main id="main" class="doc" tabindex="-1">
+<p class="crumbs"><a href="/docs/">Docs</a> / Understand</p>
+<h1>Updates and rollback</h1>
+<p class="summary">One signed image, staged in the background, with the previous one kept and one click to go back.</p>
+<p>On Alder the operating system is one image, not a pile of packages. Updating it replaces the whole image, and the old one stays.</p>
+<h2 id="how-an-update-works">How an update works <a class="anchor" href="#how-an-update-works" aria-label="Link to this section">#</a></h2>
+<ol><li><strong>Fetch and stage.</strong> <code>alder-update</code> asks bootc to download the new image from the registry and stage it in the background.</li><li><strong>Verify.</strong> The image's signature is checked before it is staged, not after.</li><li><strong>Tell you once.</strong> One notification says what happened, what will happen and how to undo it.</li><li><strong>Apply on restart.</strong> You restart when you choose. The new image becomes the booted one.</li><li><strong>Keep the old one.</strong> The previous deployment stays on disk. Settings offers it as one click.</li></ol>
+<p>Flatpak apps update separately, on their own schedule.</p>
+<h2 id="claims-the-update-logic-must-satisfy">Claims the update logic must satisfy <a class="anchor" href="#claims-the-update-logic-must-satisfy" aria-label="Link to this section">#</a></h2>
+<p>The update decisions are a small state machine with stated claims, so they can be checked rather than hoped for:</p>
+<ul><li>an image is never staged before its signature is verified;</li><li>the last deployment that booted is never removed;</li><li>a rollback is not undone by re-offering the same image.</li></ul>
+<p>How each claim is proved, modelled or tested is in <a href="https://github.com/alderlinux/alder/blob/main/docs/verification.md">verification</a>.</p>
+<h2 id="releases">Releases <a class="anchor" href="#releases" aria-label="Link to this section">#</a></h2>
+<p>The flow is: build a candidate, sign its digest, qualify that exact digest in a virtual machine, then promote the same digest to the stable tag. Promotions are serialised, so a slower job cannot supersede a newer release. Details are in the <a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/2026-12-10-releases-and-signing.md">Releases and signing RFC</a>.</p>
+<h2 id="what-has-been-tried">What has been tried <a class="anchor" href="#what-has-been-tried" aria-label="Link to this section">#</a></h2>
+<p>A development image on the same base (Fedora bootc 45) was installed with <code>bootc install</code>, booted under QEMU/KVM and passed an A to B to A drill: a file created under A was intact after updating to B and rolling back. The drill found, and the recipe now fixes, a way for a staged update to be lost silently. This was a virtual machine, not real hardware. The <a href="https://github.com/alderlinux/alder/blob/main/image/README.md">image notes</a> say what was and was not run.</p>
+<h2 id="boot-chain">Boot chain <a class="anchor" href="#boot-chain" aria-label="Link to this section">#</a></h2>
+<p>Now: bootc with GRUB and bootupd, as Fedora Atomic ships and supports it. Secure Boot works through Fedora's shim and signed kernel, with no key enrolment by the user, and disk encryption is LUKS2 set up by the installer. Later, when Fedora ships it by default: a signed unified kernel image, systemd-boot and bootc's composefs backend, which seals the root filesystem digest into the boot chain.</p>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/architecture/" rel="prev"><span>Previous</span>Architecture</a><a class="next" href="/docs/groves/" rel="next"><span>Next</span>Groves</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/updates.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+</main>
+<nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#how-an-update-works">How an update works</a></li><li class="l2"><a href="#claims-the-update-logic-must-satisfy">Claims the update logic must satisfy</a></li><li class="l2"><a href="#releases">Releases</a></li><li class="l2"><a href="#what-has-been-tried">What has been tried</a></li><li class="l2"><a href="#boot-chain">Boot chain</a></li></ul></nav>
+</div>
+<div class="wrap">
+  <footer>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
+    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
+  </footer>
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/search.js" defer></script>
+</body>
+</html>
