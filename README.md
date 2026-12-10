@@ -2,7 +2,7 @@
 
 The website of [Alder Linux](https://github.com/alderlinux/alder), published by GitHub Pages.
 
-- **Live:** <https://alderlinux.github.io> until the `alderlinux.dev` domain is pointed at GitHub Pages; the DNS records and the steps are in the [website milestone](https://github.com/alderlinux/alder/milestones).
+- **Live:** <https://alderlinux.dev> (GitHub Pages, custom domain, HTTPS enforced).
 - **Issues:** tracked in [`alderlinux/alder`](https://github.com/alderlinux/alder/issues) under the milestone `Website: alderlinux.dev`, so there is one backlog.
 
 ## Layout
