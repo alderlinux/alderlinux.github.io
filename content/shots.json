@@ -162,6 +162,24 @@
      "alt": "Design mockup of the terminal: a terminal dropped down from the top of the screen over another window, in the dark style."},
     {"id": "16g-terminal-first-run", "title": "First run",
      "caption": "The first run on a host with no groves: the terminal offers to make one to work in.",
-     "alt": "Design mockup of the terminal: a terminal on the host with a card titled Make a grove to work in, offering Fedora 45, Ubuntu 26.04 and Arch Linux."}
+     "alt": "Design mockup of the terminal: a terminal on the host with a card titled Make a grove to work in, offering Fedora 45, Ubuntu 26.04 and Arch Linux."},
+    {"id": "15-files-home", "title": "Home",
+     "caption": "Home: recent files across the top, then the folders and files of the home folder, with places, groves and devices in the sidebar.",
+     "alt": "Design mockup of Files: the home folder with a strip of recent files, a grid of folders and files, and a sidebar of places, groves, devices and the network."},
+    {"id": "15b-files-project-list", "title": "A project folder",
+     "caption": "A project folder as a list, with its Git state beside each file and a preview of the selected file.",
+     "alt": "Design mockup of Files: a project folder in list view with columns for Git state, size and modified time, buttons to open it in a terminal, VS Code or a grove, and a preview of the README."},
+    {"id": "15c-files-grove-dark", "title": "A grove's home, in dark",
+     "caption": "A grove's home folder in the dark style, with a menu that opens a folder in a terminal, in VS Code or in another grove.",
+     "alt": "Design mockup of Files: a grove's home folder in the dark style with a context menu offering to open the folder in a new tab, a terminal, VS Code or another grove."},
+    {"id": "15d-files-copy-conflict", "title": "Copying, with a conflict",
+     "caption": "A copy in progress: three photos already exist in the destination, and Files shows both versions and asks what to do.",
+     "alt": "Design mockup of Files: a copy of 274 photos in progress, with a panel that compares an existing photo with the one being copied and offers Skip, Replace and Keep both."},
+    {"id": "15e-files-search", "title": "Search",
+     "caption": "Search, by name and by contents, over the folder, with a preview of the result.",
+     "alt": "Design mockup of Files: search results grouped as names and inside files, with filters for type and time and a preview of the selected file."},
+    {"id": "15f-files-palette-dark", "title": "The palette",
+     "caption": "The palette: open the selected folder in a terminal, VS Code or a grove, in the dark style.",
+     "alt": "Design mockup of Files: a palette over a project folder in the dark style, listing ways to open it: in a terminal, in VS Code, in a grove, in a new window."}
   ]
 }
