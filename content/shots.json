@@ -120,6 +120,27 @@
      "alt": "Screenshot of the Alder shell running in a virtual machine: the notification centre with notifications grouped by app, and a month calendar below it, beside a Files window."},
     {"id": "ev-wallpaper", "from": "evidence", "file": "wallpaper", "kind": "vm", "title": "The wallpaper, running",
      "caption": "Alder's wallpaper as the shell draws it, in a virtual machine.",
-     "alt": "Screenshot of the Alder shell running in a virtual machine: the wallpaper of misty hills and a low sun, with the taskbar along the bottom edge."}
+     "alt": "Screenshot of the Alder shell running in a virtual machine: the wallpaper of misty hills and a low sun, with the taskbar along the bottom edge."},
+    {"id": "17-editor", "title": "Notes in Markdown",
+     "caption": "A Markdown note with its outline on the left, the source in the middle and the rendered page on the right.",
+     "alt": "Design mockup of the editor: a Markdown note about a trip, with an outline of headings on the left, the text in the middle and the rendered page beside it."},
+    {"id": "17b-editor-code-dark", "title": "Code, in dark",
+     "caption": "A source file in the dark style, with a file list and the line the cursor is on.",
+     "alt": "Design mockup of the editor: a Rust source file in the dark style, with a list of files on the left and a line highlighted."},
+    {"id": "17c-editor-palette", "title": "The palette",
+     "caption": "The palette: find a file in the folder, a recent file or a command from one field.",
+     "alt": "Design mockup of the editor: a search field above a Markdown note listing files in the folder, a recent file and commands."},
+    {"id": "17d-editor-changed-on-disk", "title": "Changed on disk",
+     "caption": "When a file changes on disk while you are editing it, the editor shows both versions and asks which to keep.",
+     "alt": "Design mockup of the editor: a file open beside its changed version on disk, with a bar offering to use the disk's version or keep yours."},
+    {"id": "17e-editor-system-file-dark", "title": "A system file",
+     "caption": "Saving a system file asks for administrator rights and says what will be written, in the dark style.",
+     "alt": "Design mockup of the editor: a dialog titled Save /etc/hosts as administrator over the editor, in the dark style, with Cancel and Save as administrator buttons."},
+    {"id": "17f-editor-find-dark", "title": "Find and replace",
+     "caption": "Find and replace over a source file, in the dark style, with every match marked.",
+     "alt": "Design mockup of the editor: a find and replace bar over a source file in the dark style with the matches highlighted."},
+    {"id": "17g-editor-focus", "title": "Focus mode",
+     "caption": "Focus mode: one column of text, with everything else out of the way.",
+     "alt": "Design mockup of the editor: a single column of prose on a plain page, with the surrounding window controls faded out."}
   ]
 }
