@@ -9,12 +9,12 @@ The website of [Alder Linux](https://github.com/alderlinux/alder), published by 
 
 | Path | Contents |
 | --- | --- |
-| [`content/`](content) | What the pages say. `home.html` is the homepage, `docs/*.md` one docs page each (Markdown with a `title` and `summary` front matter), `nav.json` the docs sidebar, `shots.json` the mockups with their captions and alt text. |
+| [`content/`](content) | What the pages say. `home.html` is the homepage, `docs/*.md` one docs page each (Markdown with a `title` and `summary` front matter), `nav.json` the docs sidebar (groups, with a page's subsections as its `children`), `shots.json` the mockups with their captions and alt text. |
 | [`site/`](site) | The site as it is served. The pages, `sitemap.xml`, `robots.txt` and `assets/search.json` are generated from `content/` by `tools/build.py` and committed; the CSS and scripts are written by hand. |
 | [`site/assets/`](site/assets) | `tokens.css`, the mark, wallpapers and fonts are copied from `alderlinux/alder`'s `design/` folder and must not be edited here; `shots/` holds the optimised mockups. `DESIGN_COMMIT` records the commit they came from. |
 | [`tools/build.py`](tools/build.py) | Content to pages. Standard library only. `--check` reports stale output. |
 | [`tools/check.py`](tools/check.py) | Links, anchors, ids, images, off-origin requests and budgets. Run by CI on every pull request and before every deploy. |
-| [`tools/sync-design.py`](tools/sync-design.py) | Refreshes `site/assets/` from a checkout of `alderlinux/alder`, then runs [`make-images.py`](tools/make-images.py) (AVIF and WebP at four widths) and [`make-fonts.py`](tools/make-fonts.py) (WOFF2). These two need `pip install Pillow fonttools brotli`. |
+| [`tools/sync-design.py`](tools/sync-design.py) | Refreshes `site/assets/` from a checkout of `alderlinux/alder`, then runs [`make-images.py`](tools/make-images.py) (AVIF and WebP at up to four widths; run it by hand with `--groves=` and `--evidence=` folders to add screenshots) and [`make-fonts.py`](tools/make-fonts.py) (WOFF2). These two need `pip install Pillow fonttools brotli`. |
 | [`.github/workflows/`](.github/workflows) | `pages.yml` publishes `site/` on every push to `main`; `check.yml` runs the checks on pull requests. |
 
 ## Working on it
@@ -26,7 +26,7 @@ python3 -m http.server --directory site 8000     # then open http://localhost:80
 python3 tools/sync-design.py ../alder            # after the design changes (needs Pillow, fonttools, brotli)
 ```
 
-A new docs page is a new `content/docs/<slug>.md` and a line in `content/nav.json`. In Markdown, `{{shot 08-groves}}` places a mockup from `shots.json`, and `{{repo}}`, `{{rfcs}}`, `{{docsrc}}`, `{{designsrc}}` and `{{issues}}` name places in `alderlinux/alder`. Link to the RFCs and issues there rather than copying them: the docs pages summarise and point.
+A new docs page is a new `content/docs/<slug>.md` and a line in `content/nav.json`. In Markdown, `{{shot 08-groves}}` places a mockup from `shots.json`, `{{gallery id id ...}}` places several as a small gallery that enlarges on click (a mockup is labelled a design, a `"kind": "screenshot"` or `"vm"` entry a screenshot), and `{{repo}}`, `{{rfcs}}`, `{{docsrc}}`, `{{designsrc}}` and `{{issues}}` name places in `alderlinux/alder`. Link to the RFCs and issues there rather than copying them: the docs pages summarise and point.
 
 Rules:
 

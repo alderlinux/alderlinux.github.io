@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick settings · Alder Linux</title>
+<meta name="description" content="The panel above the status icons: network, Bluetooth, night light, dark style, power mode, brightness, volume and the music that is playing.">
+<link rel="canonical" href="https://alderlinux.dev/docs/quick-settings/">
+<meta property="og:title" content="Quick settings · Alder Linux">
+<meta property="og:description" content="The panel above the status icons: network, Bluetooth, night light, dark style, power mode, brightness, volume and the music that is playing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alderlinux.dev/docs/quick-settings/">
+<meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
+      Alder Linux
+    </a>
+    <nav aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a class="opt" href="/docs/apps/">Apps</a>
+      <a class="opt" href="/docs/roadmap/">Roadmap</a>
+      <a class="opt" href="/docs/design/">Design</a>
+      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap docs">
+<input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
+<label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
+<aside class="sidebar">
+<form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
+<nav class="side" id="docnav" aria-label="Documentation">
+<details class="side-group" open><summary class="side-title">Alder</summary><ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/updates/">Updates and rollback</a></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">App suite</summary><ul>
+<li><a href="/docs/apps/">App suite</a><ul class="sub"><li><a href="/docs/groves/">Groves</a></li><li><a href="/docs/files/">Files</a></li><li><a href="/docs/terminal/">Terminal</a></li><li><a href="/docs/editor/">Editor</a></li><li><a href="/docs/monitor/">Monitor</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Desktop</summary><ul>
+<li><a href="/docs/desktop/">Desktop</a><ul class="sub"><li><a href="/docs/taskbar/">Taskbar</a></li><li><a href="/docs/launcher/">Launcher</a></li><li><a href="/docs/quick-settings/" aria-current="page">Quick settings</a></li><li><a href="/docs/notifications/">Notifications</a></li><li><a href="/docs/appearance/">Wallpaper and appearance</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Project</summary><ul>
+<li><a href="/docs/design/">Design language</a></li>
+<li><a href="/docs/contributing/">Contributing</a></li>
+<li><a href="/docs/licences/">Licences and trademarks</a></li>
+</ul></details>
+</nav>
+</aside>
+<main id="main" class="doc" tabindex="-1">
+<p class="crumbs"><a href="/docs/">Docs</a> / <a href="/docs/desktop/">Desktop</a></p>
+<h1>Quick settings</h1>
+<p class="summary">The panel above the status icons: network, Bluetooth, night light, dark style, power mode, brightness, volume and the music that is playing.</p>
+<p>Quick settings opens above the status icons. It has tiles for Wi-Fi, Bluetooth, do not disturb, night light, dark style and the power mode, sliders for brightness and volume, the battery, and a card for the music that is playing.</p>
+<aside class="callout"><p><strong>Design, and a first running form.</strong> The mockups are the design. The screenshot is the panel as built so far, in a virtual machine with live values. The machine has no Wi-Fi, Bluetooth or battery, so those tiles say so.</p></aside>
+<ul class="gallery" data-gallery><li><figure class="thumb"><a href="/assets/shots/05-quick-settings-1920.webp" data-full="/assets/shots/05-quick-settings-1920.webp" data-w="1920" data-h="1200" data-title="Quick settings" data-caption="Quick settings, above the status icons: Wi-Fi, Bluetooth, night light, dark style, power mode, brightness, volume and the music that is playing." data-tag="Design mockup" aria-label="Enlarge: Quick settings"><picture><source type="image/avif" srcset="/assets/shots/05-quick-settings-480.avif 480w, /assets/shots/05-quick-settings-960.avif 960w, /assets/shots/05-quick-settings-1440.avif 1440w, /assets/shots/05-quick-settings-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/05-quick-settings-480.webp 480w, /assets/shots/05-quick-settings-960.webp 960w, /assets/shots/05-quick-settings-1440.webp 1440w, /assets/shots/05-quick-settings-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/05-quick-settings-1440.webp" width="1920" height="1200" alt="Design mockup of quick settings: a panel above the status icons with Wi-Fi, Bluetooth, do not disturb, night light, dark style and the power mode, sliders for brightness and volume, the battery, and a card for the music that is playing." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Design mockup</span> <b>Quick settings</b><br>Quick settings, above the status icons: Wi-Fi, Bluetooth, night light, dark style, power mode, brightness, volume and the music that is playing.</figcaption></figure></li><li><figure class="thumb"><a href="/assets/shots/10b-quick-settings-dark-1920.webp" data-full="/assets/shots/10b-quick-settings-dark-1920.webp" data-w="1920" data-h="1200" data-title="Quick settings in dark" data-caption="Quick settings in dark, to show dark frost and the copper accent." data-tag="Design mockup" aria-label="Enlarge: Quick settings in dark"><picture><source type="image/avif" srcset="/assets/shots/10b-quick-settings-dark-480.avif 480w, /assets/shots/10b-quick-settings-dark-960.avif 960w, /assets/shots/10b-quick-settings-dark-1440.avif 1440w, /assets/shots/10b-quick-settings-dark-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/10b-quick-settings-dark-480.webp 480w, /assets/shots/10b-quick-settings-dark-960.webp 960w, /assets/shots/10b-quick-settings-dark-1440.webp 1440w, /assets/shots/10b-quick-settings-dark-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/10b-quick-settings-dark-1440.webp" width="1920" height="1200" alt="Design mockup of quick settings in the dark style, with dark frost behind the panel and the copper accent on the tiles that are on." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Design mockup</span> <b>Quick settings in dark</b><br>Quick settings in dark, to show dark frost and the copper accent.</figcaption></figure></li><li><figure class="thumb"><a href="/assets/shots/ev-quick-settings-1920.webp" data-full="/assets/shots/ev-quick-settings-1920.webp" data-w="1920" data-h="1200" data-title="Quick settings, running" data-caption="Quick settings with live values, in a virtual machine. The machine has no Wi-Fi, Bluetooth or battery, so those tiles say so." data-tag="Screenshot in a VM" aria-label="Enlarge: Quick settings, running"><picture><source type="image/avif" srcset="/assets/shots/ev-quick-settings-480.avif 480w, /assets/shots/ev-quick-settings-960.avif 960w, /assets/shots/ev-quick-settings-1440.avif 1440w, /assets/shots/ev-quick-settings-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/ev-quick-settings-480.webp 480w, /assets/shots/ev-quick-settings-960.webp 960w, /assets/shots/ev-quick-settings-1440.webp 1440w, /assets/shots/ev-quick-settings-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/ev-quick-settings-1440.webp" width="1920" height="1200" alt="Screenshot of the Alder shell running in a virtual machine: the quick settings panel above the status icons with tiles for the network, Bluetooth and the power mode, and sliders for volume and brightness." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Screenshot in a VM</span> <b>Quick settings, running</b><br>Quick settings with live values, in a virtual machine. The machine has no Wi-Fi, Bluetooth or battery, so those tiles say so.</figcaption></figure></li></ul>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/launcher/" rel="prev"><span>Previous</span>Launcher</a><a class="next" href="/docs/notifications/" rel="next"><span>Next</span>Notifications</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/quick-settings.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+</main>
+
+</div>
+<div class="wrap">
+  <footer>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
+    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
+  </footer>
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/gallery.js" defer></script>
+</body>
+</html>

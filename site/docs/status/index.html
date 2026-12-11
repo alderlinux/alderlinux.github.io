@@ -29,7 +29,7 @@
     </a>
     <nav aria-label="Site">
       <a href="/docs/" aria-current="page">Docs</a>
-      <a class="opt" href="/docs/groves/">Groves</a>
+      <a class="opt" href="/docs/apps/">Apps</a>
       <a class="opt" href="/docs/roadmap/">Roadmap</a>
       <a class="opt" href="/docs/design/">Design</a>
       <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
@@ -44,28 +44,29 @@
 <aside class="sidebar">
 <form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
 <nav class="side" id="docnav" aria-label="Documentation">
-<h2 class="side-title">Start</h2><ul>
-<li><a href="/docs/">Alder Linux documentation</a></li>
+<details class="side-group" open><summary class="side-title">Alder</summary><ul>
+<li><a href="/docs/">Overview</a></li>
 <li><a href="/docs/status/" aria-current="page">Status</a></li>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
 <li><a href="/docs/faq/">FAQ</a></li>
-</ul>
-<h2 class="side-title">Understand</h2><ul>
 <li><a href="/docs/architecture/">Architecture</a></li>
 <li><a href="/docs/updates/">Updates and rollback</a></li>
-<li><a href="/docs/groves/">Groves</a></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">App suite</summary><ul>
+<li><a href="/docs/apps/">App suite</a><ul class="sub"><li><a href="/docs/groves/">Groves</a></li><li><a href="/docs/files/">Files</a></li><li><a href="/docs/terminal/">Terminal</a></li><li><a href="/docs/editor/">Editor</a></li><li><a href="/docs/monitor/">Monitor</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Desktop</summary><ul>
+<li><a href="/docs/desktop/">Desktop</a><ul class="sub"><li><a href="/docs/taskbar/">Taskbar</a></li><li><a href="/docs/launcher/">Launcher</a></li><li><a href="/docs/quick-settings/">Quick settings</a></li><li><a href="/docs/notifications/">Notifications</a></li><li><a href="/docs/appearance/">Wallpaper and appearance</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Project</summary><ul>
 <li><a href="/docs/design/">Design language</a></li>
-</ul>
-<h2 class="side-title">Plan</h2><ul>
-<li><a href="/docs/roadmap/">Roadmap</a></li>
-</ul>
-<h2 class="side-title">Take part</h2><ul>
 <li><a href="/docs/contributing/">Contributing</a></li>
 <li><a href="/docs/licences/">Licences and trademarks</a></li>
-</ul>
+</ul></details>
 </nav>
 </aside>
 <main id="main" class="doc" tabindex="-1">
-<p class="crumbs"><a href="/docs/">Docs</a> / Start</p>
+<p class="crumbs"><a href="/docs/">Docs</a> / Alder</p>
 <h1>Status</h1>
 <p class="summary">What exists today, what is only a plan, and where each piece is tracked. Alder is pre-alpha and in Phase 0.</p>
 <p>Alder is <strong>pre-alpha</strong>. It is in <strong>Phase 0</strong>: proving, on real hardware, that the plan holds. So far it has run in a virtual machine only. Nothing here can be installed as an operating system yet. The repository's <a href="https://github.com/alderlinux/alder#what-is-real-today">README</a> keeps the authoritative list; this page is a reading of it.</p>
@@ -79,7 +80,7 @@
 <ul><li><strong>Real hardware.</strong> Nothing has run on a reference machine yet, so lid, sleep, a second monitor, a screen share, a GPU and fractional scaling are untested.</li><li>Notifications, the wallpaper, and Alder's lock and login screens.</li><li>The styled shell: the taskbar's look, frost, previews, workspaces, and the theme for other people's apps.</li><li>Gates 3 (lock and login), 4 (a KWin effect) and 5 (the text lab).</li><li>An installer, signed images, Alder's Settings and Welcome.</li><li>Groves inside the image. <a href="/docs/groves/">Groves</a> is specified and in development in <a href="https://github.com/alderlinux/groves">its own repository</a>.</li><li><strong>In progress:</strong> NVIDIA and proprietary Wi-Fi and Bluetooth drivers in the image, so hardware works with nothing to install. Not landed yet.</li></ul>
 <h2 id="how-to-follow-progress">How to follow progress <a class="anchor" href="#how-to-follow-progress" aria-label="Link to this section">#</a></h2>
 <ul><li>The <a href="https://github.com/alderlinux/alder/milestone/1">Phase 0 milestone</a> lists the open work in pickup order.</li><li><a href="https://github.com/alderlinux/alder/issues">Issues</a> are the only intake channel and the only backlog.</li><li>Decisions that are costly to reverse are written up as <a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/README.md">RFCs</a> first.</li></ul>
-<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/" rel="prev"><span>Previous</span>Alder Linux documentation</a><a class="next" href="/docs/faq/" rel="next"><span>Next</span>FAQ</a></nav>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/" rel="prev"><span>Previous</span>Alder Linux documentation</a><a class="next" href="/docs/roadmap/" rel="next"><span>Next</span>Roadmap</a></nav>
 <p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/status.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
 </main>
 <nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#what-has-run-in-a-virtual-machine">What has run, in a virtual machine</a></li><li class="l2"><a href="#what-else-exists">What else exists</a></li><li class="l2"><a href="#what-has-not-been-done">What has not been done</a></li><li class="l2"><a href="#how-to-follow-progress">How to follow progress</a></li></ul></nav>
@@ -93,5 +94,6 @@
 </div>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/search.js" defer></script>
+
 </body>
 </html>

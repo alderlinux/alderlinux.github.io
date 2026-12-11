@@ -29,7 +29,7 @@
     </a>
     <nav aria-label="Site">
       <a href="/docs/" aria-current="page">Docs</a>
-      <a class="opt" href="/docs/groves/">Groves</a>
+      <a class="opt" href="/docs/apps/">Apps</a>
       <a class="opt" href="/docs/roadmap/">Roadmap</a>
       <a class="opt" href="/docs/design/">Design</a>
       <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
@@ -44,28 +44,29 @@
 <aside class="sidebar">
 <form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
 <nav class="side" id="docnav" aria-label="Documentation">
-<h2 class="side-title">Start</h2><ul>
-<li><a href="/docs/">Alder Linux documentation</a></li>
+<details class="side-group" open><summary class="side-title">Alder</summary><ul>
+<li><a href="/docs/">Overview</a></li>
 <li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
 <li><a href="/docs/faq/">FAQ</a></li>
-</ul>
-<h2 class="side-title">Understand</h2><ul>
 <li><a href="/docs/architecture/">Architecture</a></li>
 <li><a href="/docs/updates/" aria-current="page">Updates and rollback</a></li>
-<li><a href="/docs/groves/">Groves</a></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">App suite</summary><ul>
+<li><a href="/docs/apps/">App suite</a><ul class="sub"><li><a href="/docs/groves/">Groves</a></li><li><a href="/docs/files/">Files</a></li><li><a href="/docs/terminal/">Terminal</a></li><li><a href="/docs/editor/">Editor</a></li><li><a href="/docs/monitor/">Monitor</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Desktop</summary><ul>
+<li><a href="/docs/desktop/">Desktop</a><ul class="sub"><li><a href="/docs/taskbar/">Taskbar</a></li><li><a href="/docs/launcher/">Launcher</a></li><li><a href="/docs/quick-settings/">Quick settings</a></li><li><a href="/docs/notifications/">Notifications</a></li><li><a href="/docs/appearance/">Wallpaper and appearance</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Project</summary><ul>
 <li><a href="/docs/design/">Design language</a></li>
-</ul>
-<h2 class="side-title">Plan</h2><ul>
-<li><a href="/docs/roadmap/">Roadmap</a></li>
-</ul>
-<h2 class="side-title">Take part</h2><ul>
 <li><a href="/docs/contributing/">Contributing</a></li>
 <li><a href="/docs/licences/">Licences and trademarks</a></li>
-</ul>
+</ul></details>
 </nav>
 </aside>
 <main id="main" class="doc" tabindex="-1">
-<p class="crumbs"><a href="/docs/">Docs</a> / Understand</p>
+<p class="crumbs"><a href="/docs/">Docs</a> / Alder</p>
 <h1>Updates and rollback</h1>
 <p class="summary">One signed image, staged in the background, with the previous one kept and one click to go back.</p>
 <p>On Alder the operating system is one image, not a pile of packages. Updating it replaces the whole image, and the old one stays.</p>
@@ -82,7 +83,7 @@
 <p>A development image on the same base (Fedora bootc 45) was installed with <code>bootc install</code>, booted under QEMU/KVM and passed an A to B to A drill: a file created under A was intact after updating to B and rolling back. The drill found, and the recipe now fixes, a way for a staged update to be lost silently. This was a virtual machine, not real hardware. The <a href="https://github.com/alderlinux/alder/blob/main/image/README.md">image notes</a> say what was and was not run.</p>
 <h2 id="boot-chain">Boot chain <a class="anchor" href="#boot-chain" aria-label="Link to this section">#</a></h2>
 <p>Now: bootc with GRUB and bootupd, as Fedora Atomic ships and supports it. Secure Boot works through Fedora's shim and signed kernel, with no key enrolment by the user, and disk encryption is LUKS2 set up by the installer. Later, when Fedora ships it by default: a signed unified kernel image, systemd-boot and bootc's composefs backend, which seals the root filesystem digest into the boot chain.</p>
-<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/architecture/" rel="prev"><span>Previous</span>Architecture</a><a class="next" href="/docs/groves/" rel="next"><span>Next</span>Groves</a></nav>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/architecture/" rel="prev"><span>Previous</span>Architecture</a><a class="next" href="/docs/apps/" rel="next"><span>Next</span>App suite</a></nav>
 <p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/updates.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
 </main>
 <nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#how-an-update-works">How an update works</a></li><li class="l2"><a href="#claims-the-update-logic-must-satisfy">Claims the update logic must satisfy</a></li><li class="l2"><a href="#releases">Releases</a></li><li class="l2"><a href="#what-has-been-tried">What has been tried</a></li><li class="l2"><a href="#boot-chain">Boot chain</a></li></ul></nav>
@@ -96,5 +97,6 @@
 </div>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/search.js" defer></script>
+
 </body>
 </html>

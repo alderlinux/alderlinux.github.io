@@ -40,7 +40,7 @@ def main() -> int:
     # The pictures: content/shots.json lists them; make-images.py optimises them.
     subprocess.run(
         [sys.executable, str(pathlib.Path(__file__).resolve().parent / "make-images.py"),
-         str(source / "design" / "mockups")],
+         str(source / "design" / "mockups"), "--all"],
         check=True,
     )
 

@@ -62,5 +62,156 @@
  "01-design-language": {
   "width": 1920,
   "height": 1200
+ },
+ "06b-toast": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13b-settings-appearance-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "08g-groves-first-run": {
+  "width": 1920,
+  "height": 1200
+ },
+ "08i-groves-in-the-shell": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14-monitor-overview": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14b-monitor-overview-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14c-monitor-apps": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14d-monitor-processor": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14e-monitor-end-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "groves-all": {
+  "width": 1356,
+  "height": 780,
+  "widths": [
+   480,
+   960,
+   1356
+  ]
+ },
+ "groves-creating": {
+  "width": 1320,
+  "height": 780,
+  "widths": [
+   480,
+   960,
+   1320
+  ]
+ },
+ "groves-terminal": {
+  "width": 900,
+  "height": 560,
+  "widths": [
+   480,
+   900
+  ]
+ },
+ "groves-detail": {
+  "width": 1356,
+  "height": 780,
+  "widths": [
+   480,
+   960,
+   1356
+  ]
+ },
+ "groves-new": {
+  "width": 1356,
+  "height": 780,
+  "widths": [
+   480,
+   960,
+   1356
+  ]
+ },
+ "groves-update": {
+  "width": 1320,
+  "height": 780,
+  "widths": [
+   480,
+   960,
+   1320
+  ]
+ },
+ "groves-exported-apps": {
+  "width": 1356,
+  "height": 780,
+  "widths": [
+   480,
+   960,
+   1356
+  ]
+ },
+ "groves-error": {
+  "width": 1534,
+  "height": 780,
+  "widths": [
+   480,
+   960,
+   1440,
+   1534
+  ]
+ },
+ "groves-first-run": {
+  "width": 1320,
+  "height": 780,
+  "widths": [
+   480,
+   960,
+   1320
+  ]
+ },
+ "ev-taskbar": {
+  "width": 1440,
+  "height": 900,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "ev-launcher-search": {
+  "width": 1920,
+  "height": 1200
+ },
+ "ev-launcher-grid": {
+  "width": 1920,
+  "height": 1200
+ },
+ "ev-quick-settings": {
+  "width": 1920,
+  "height": 1200
+ },
+ "ev-notification-centre": {
+  "width": 1920,
+  "height": 1200
+ },
+ "ev-wallpaper": {
+  "width": 1440,
+  "height": 900,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
  }
 }

@@ -29,7 +29,7 @@
     </a>
     <nav aria-label="Site">
       <a href="/docs/" aria-current="page">Docs</a>
-      <a class="opt" href="/docs/groves/">Groves</a>
+      <a class="opt" href="/docs/apps/">Apps</a>
       <a class="opt" href="/docs/roadmap/">Roadmap</a>
       <a class="opt" href="/docs/design/">Design</a>
       <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
@@ -44,28 +44,29 @@
 <aside class="sidebar">
 <form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
 <nav class="side" id="docnav" aria-label="Documentation">
-<h2 class="side-title">Start</h2><ul>
-<li><a href="/docs/">Alder Linux documentation</a></li>
+<details class="side-group" open><summary class="side-title">Alder</summary><ul>
+<li><a href="/docs/">Overview</a></li>
 <li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
 <li><a href="/docs/faq/">FAQ</a></li>
-</ul>
-<h2 class="side-title">Understand</h2><ul>
 <li><a href="/docs/architecture/" aria-current="page">Architecture</a></li>
 <li><a href="/docs/updates/">Updates and rollback</a></li>
-<li><a href="/docs/groves/">Groves</a></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">App suite</summary><ul>
+<li><a href="/docs/apps/">App suite</a><ul class="sub"><li><a href="/docs/groves/">Groves</a></li><li><a href="/docs/files/">Files</a></li><li><a href="/docs/terminal/">Terminal</a></li><li><a href="/docs/editor/">Editor</a></li><li><a href="/docs/monitor/">Monitor</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Desktop</summary><ul>
+<li><a href="/docs/desktop/">Desktop</a><ul class="sub"><li><a href="/docs/taskbar/">Taskbar</a></li><li><a href="/docs/launcher/">Launcher</a></li><li><a href="/docs/quick-settings/">Quick settings</a></li><li><a href="/docs/notifications/">Notifications</a></li><li><a href="/docs/appearance/">Wallpaper and appearance</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Project</summary><ul>
 <li><a href="/docs/design/">Design language</a></li>
-</ul>
-<h2 class="side-title">Plan</h2><ul>
-<li><a href="/docs/roadmap/">Roadmap</a></li>
-</ul>
-<h2 class="side-title">Take part</h2><ul>
 <li><a href="/docs/contributing/">Contributing</a></li>
 <li><a href="/docs/licences/">Licences and trademarks</a></li>
-</ul>
+</ul></details>
 </nav>
 </aside>
 <main id="main" class="doc" tabindex="-1">
-<p class="crumbs"><a href="/docs/">Docs</a> / Understand</p>
+<p class="crumbs"><a href="/docs/">Docs</a> / Alder</p>
 <h1>Architecture</h1>
 <p class="summary">The stack layer by layer. What is reused, what Alder writes, and where each design is specified.</p>
 <p>The rule that shapes everything: <strong>Alder owns what the user sees, touches and feels, and nothing underneath that it does not have to.</strong> Each layer below names what is reused and what Alder writes. The designs are written up as <a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/README.md">RFCs</a>; the long form is <a href="https://github.com/alderlinux/alder/blob/main/docs/architecture.md">architecture.md</a>.</p>
@@ -97,5 +98,6 @@
 </div>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/search.js" defer></script>
+
 </body>
 </html>

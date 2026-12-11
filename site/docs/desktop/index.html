@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop · Alder Linux</title>
+<meta name="description" content="The Alder desktop: one taskbar, a launcher, quick settings, notifications, the overview and the look. Designs, with screenshots of what runs so far.">
+<link rel="canonical" href="https://alderlinux.dev/docs/desktop/">
+<meta property="og:title" content="Desktop · Alder Linux">
+<meta property="og:description" content="The Alder desktop: one taskbar, a launcher, quick settings, notifications, the overview and the look. Designs, with screenshots of what runs so far.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alderlinux.dev/docs/desktop/">
+<meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
+      Alder Linux
+    </a>
+    <nav aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a class="opt" href="/docs/apps/">Apps</a>
+      <a class="opt" href="/docs/roadmap/">Roadmap</a>
+      <a class="opt" href="/docs/design/">Design</a>
+      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap docs">
+<input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
+<label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
+<aside class="sidebar">
+<form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
+<nav class="side" id="docnav" aria-label="Documentation">
+<details class="side-group" open><summary class="side-title">Alder</summary><ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/updates/">Updates and rollback</a></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">App suite</summary><ul>
+<li><a href="/docs/apps/">App suite</a><ul class="sub"><li><a href="/docs/groves/">Groves</a></li><li><a href="/docs/files/">Files</a></li><li><a href="/docs/terminal/">Terminal</a></li><li><a href="/docs/editor/">Editor</a></li><li><a href="/docs/monitor/">Monitor</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Desktop</summary><ul>
+<li><a href="/docs/desktop/" aria-current="page">Desktop</a><ul class="sub"><li><a href="/docs/taskbar/">Taskbar</a></li><li><a href="/docs/launcher/">Launcher</a></li><li><a href="/docs/quick-settings/">Quick settings</a></li><li><a href="/docs/notifications/">Notifications</a></li><li><a href="/docs/appearance/">Wallpaper and appearance</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Project</summary><ul>
+<li><a href="/docs/design/">Design language</a></li>
+<li><a href="/docs/contributing/">Contributing</a></li>
+<li><a href="/docs/licences/">Licences and trademarks</a></li>
+</ul></details>
+</nav>
+</aside>
+<main id="main" class="doc" tabindex="-1">
+<p class="crumbs"><a href="/docs/">Docs</a> / Desktop</p>
+<h1>Desktop</h1>
+<p class="summary">The Alder desktop: one taskbar, a launcher, quick settings, notifications, the overview and the look. Designs, with screenshots of what runs so far.</p>
+<p>The desktop is one docked taskbar along the bottom edge, a launcher in the middle of the screen, quick settings above the status icons, the notifications and the calendar behind the clock, and an overview of the workspaces. It is built on KWin and a GTK 4 shell written in Rust, and it is drawn in <a href="/docs/design/">design language v3</a>.</p>
+<aside class="callout"><p><strong>Mostly designs.</strong> The large pictures are design mockups. Where a first form of a surface runs, its page also has screenshots, taken in a virtual machine and labelled as such. <a href="/docs/status/">Status</a> lists what exists.</p></aside>
+<ul class="gallery" data-gallery><li><figure class="thumb"><a href="/assets/shots/02-desk-1920.webp" data-full="/assets/shots/02-desk-1920.webp" data-w="1920" data-h="1200" data-title="The desk" data-caption="The desk, in the light style: one taskbar along the bottom edge and Alder&#x27;s own wallpaper." data-tag="Design mockup" aria-label="Enlarge: The desk"><picture><source type="image/avif" srcset="/assets/shots/02-desk-480.avif 480w, /assets/shots/02-desk-960.avif 960w, /assets/shots/02-desk-1440.avif 1440w, /assets/shots/02-desk-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/02-desk-480.webp 480w, /assets/shots/02-desk-960.webp 960w, /assets/shots/02-desk-1440.webp 1440w, /assets/shots/02-desk-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/02-desk-1440.webp" width="1920" height="1200" alt="Design mockup of the Alder desk in the light style: a browser, a file manager and a terminal over a wallpaper of hills at dawn, with one taskbar along the bottom edge holding the Alder mark, the workspaces, the app icons, the status icons and the clock." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Design mockup</span> <b>The desk</b><br>The desk, in the light style: one taskbar along the bottom edge and Alder&#x27;s own wallpaper.</figcaption></figure></li><li><figure class="thumb"><a href="/assets/shots/10-desk-dark-1920.webp" data-full="/assets/shots/10-desk-dark-1920.webp" data-w="1920" data-h="1200" data-title="The desk in dark" data-caption="The desk in dark: warm charcoal, the default of four, over the wallpaper at dusk." data-tag="Design mockup" aria-label="Enlarge: The desk in dark"><picture><source type="image/avif" srcset="/assets/shots/10-desk-dark-480.avif 480w, /assets/shots/10-desk-dark-960.avif 960w, /assets/shots/10-desk-dark-1440.avif 1440w, /assets/shots/10-desk-dark-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/10-desk-dark-480.webp 480w, /assets/shots/10-desk-dark-960.webp 960w, /assets/shots/10-desk-dark-1440.webp 1440w, /assets/shots/10-desk-dark-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/10-desk-dark-1440.webp" width="1920" height="1200" alt="Design mockup of the Alder desk in the default dark palette, warm charcoal, over the wallpaper at dusk." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Design mockup</span> <b>The desk in dark</b><br>The desk in dark: warm charcoal, the default of four, over the wallpaper at dusk.</figcaption></figure></li><li><figure class="thumb"><a href="/assets/shots/07-overview-1920.webp" data-full="/assets/shots/07-overview-1920.webp" data-w="1920" data-h="1200" data-title="The overview" data-caption="The overview: the workspaces in a strip along the top and the current workspace&#x27;s windows laid out below." data-tag="Design mockup" aria-label="Enlarge: The overview"><picture><source type="image/avif" srcset="/assets/shots/07-overview-480.avif 480w, /assets/shots/07-overview-960.avif 960w, /assets/shots/07-overview-1440.avif 1440w, /assets/shots/07-overview-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/07-overview-480.webp 480w, /assets/shots/07-overview-960.webp 960w, /assets/shots/07-overview-1440.webp 1440w, /assets/shots/07-overview-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/07-overview-1440.webp" width="1920" height="1200" alt="Design mockup of the overview: the workspaces in a strip along the top and the current workspace&#x27;s windows laid out below." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Design mockup</span> <b>The overview</b><br>The overview: the workspaces in a strip along the top and the current workspace&#x27;s windows laid out below.</figcaption></figure></li></ul>
+<h2 id="the-surfaces">The surfaces <a class="anchor" href="#the-surfaces" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Surface</th><th scope="col">What it is</th></tr></thead><tbody><tr><td data-label="Surface"><a href="/docs/taskbar/">Taskbar</a></td><td data-label="What it is">Launcher and workspaces on the left, apps in the middle, status and the clock on the right.</td></tr><tr><td data-label="Surface"><a href="/docs/launcher/">Launcher</a></td><td data-label="What it is">A search panel in the middle of the screen, and a full-screen grid of apps.</td></tr><tr><td data-label="Surface"><a href="/docs/quick-settings/">Quick settings</a></td><td data-label="What it is">Wi-Fi, Bluetooth, night light, dark style, power mode, brightness, volume and the music that is playing.</td></tr><tr><td data-label="Surface"><a href="/docs/notifications/">Notifications</a></td><td data-label="What it is">Toasts, the notification centre and the calendar.</td></tr><tr><td data-label="Surface"><a href="/docs/appearance/">Wallpaper and appearance</a></td><td data-label="What it is">Light and dark, the four dark palettes, the accents, frost and the wallpaper.</td></tr></tbody></table></div>
+<h2 id="the-overview">The overview <a class="anchor" href="#the-overview" aria-label="Link to this section">#</a></h2>
+<p>The overview shows the workspaces in a strip along the top and the current workspace's windows laid out below.</p>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/monitor/" rel="prev"><span>Previous</span>Monitor</a><a class="next" href="/docs/taskbar/" rel="next"><span>Next</span>Taskbar</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/desktop.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+</main>
+
+</div>
+<div class="wrap">
+  <footer>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
+    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
+  </footer>
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/gallery.js" defer></script>
+</body>
+</html>

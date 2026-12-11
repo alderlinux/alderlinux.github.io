@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor · Alder Linux</title>
+<meta name="description" content="Alder&#x27;s system monitor: what the computer is doing, by app and by grove. A design; it is not built.">
+<link rel="canonical" href="https://alderlinux.dev/docs/monitor/">
+<meta property="og:title" content="Monitor · Alder Linux">
+<meta property="og:description" content="Alder&#x27;s system monitor: what the computer is doing, by app and by grove. A design; it is not built.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alderlinux.dev/docs/monitor/">
+<meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
+      Alder Linux
+    </a>
+    <nav aria-label="Site">
+      <a href="/docs/">Docs</a>
+      <a class="opt" href="/docs/apps/" aria-current="page">Apps</a>
+      <a class="opt" href="/docs/roadmap/">Roadmap</a>
+      <a class="opt" href="/docs/design/">Design</a>
+      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap docs">
+<input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
+<label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
+<aside class="sidebar">
+<form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
+<nav class="side" id="docnav" aria-label="Documentation">
+<details class="side-group" open><summary class="side-title">Alder</summary><ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/updates/">Updates and rollback</a></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">App suite</summary><ul>
+<li><a href="/docs/apps/">App suite</a><ul class="sub"><li><a href="/docs/groves/">Groves</a></li><li><a href="/docs/files/">Files</a></li><li><a href="/docs/terminal/">Terminal</a></li><li><a href="/docs/editor/">Editor</a></li><li><a href="/docs/monitor/" aria-current="page">Monitor</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Desktop</summary><ul>
+<li><a href="/docs/desktop/">Desktop</a><ul class="sub"><li><a href="/docs/taskbar/">Taskbar</a></li><li><a href="/docs/launcher/">Launcher</a></li><li><a href="/docs/quick-settings/">Quick settings</a></li><li><a href="/docs/notifications/">Notifications</a></li><li><a href="/docs/appearance/">Wallpaper and appearance</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Project</summary><ul>
+<li><a href="/docs/design/">Design language</a></li>
+<li><a href="/docs/contributing/">Contributing</a></li>
+<li><a href="/docs/licences/">Licences and trademarks</a></li>
+</ul></details>
+</nav>
+</aside>
+<main id="main" class="doc" tabindex="-1">
+<p class="crumbs"><a href="/docs/">Docs</a> / <a href="/docs/apps/">App suite</a></p>
+<h1>Monitor</h1>
+<p class="summary">Alder&#x27;s system monitor: what the computer is doing, by app and by grove. A design; it is not built.</p>
+<p>Monitor shows what the computer is doing, in plain words. Its overview opens with one sentence, such as which grove is building and how much of the machine it uses, then the processor, memory, graphics and network as live graphs, what uses the most, the running groves and the laptop's storage, temperature and battery.</p>
+<p><strong>Apps and groves</strong> lists every app with the processes inside it, and a grove opened up to show what runs in it, measured on this computer. <strong>Processor</strong>, <strong>Memory</strong>, <strong>Graphics</strong>, <strong>Storage</strong>, <strong>Network</strong> and <strong>Power</strong> each have a page. An app that will not close is named, with Keep waiting and Force quit.</p>
+<aside class="callout"><p><strong>A design, not an app.</strong> Monitor is drawn in the mockups below and has not been built. The source of the design is in <a href="https://github.com/alderlinux/alder/blob/main/design/mockups">the repository</a>.</p></aside>
+<ul class="gallery" data-gallery><li><figure class="thumb"><a href="/assets/shots/14-monitor-overview-1920.webp" data-full="/assets/shots/14-monitor-overview-1920.webp" data-w="1920" data-h="1200" data-title="Monitor: overview" data-caption="The overview: one sentence on what the computer is doing, four live graphs, what uses the most, the groves and this laptop." data-tag="Design mockup" aria-label="Enlarge: Monitor: overview"><picture><source type="image/avif" srcset="/assets/shots/14-monitor-overview-480.avif 480w, /assets/shots/14-monitor-overview-960.avif 960w, /assets/shots/14-monitor-overview-1440.avif 1440w, /assets/shots/14-monitor-overview-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/14-monitor-overview-480.webp 480w, /assets/shots/14-monitor-overview-960.webp 960w, /assets/shots/14-monitor-overview-1440.webp 1440w, /assets/shots/14-monitor-overview-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/14-monitor-overview-1440.webp" width="1920" height="1200" alt="Design mockup of Monitor, Overview: a sentence saying the rust grove is building and using all six of its cores, graphs for processor, memory, graphics and network, a list of what uses the most, the running groves, and the laptop&#x27;s storage, temperature and battery." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Design mockup</span> <b>Monitor: overview</b><br>The overview: one sentence on what the computer is doing, four live graphs, what uses the most, the groves and this laptop.</figcaption></figure></li><li><figure class="thumb"><a href="/assets/shots/14c-monitor-apps-1920.webp" data-full="/assets/shots/14c-monitor-apps-1920.webp" data-w="1920" data-h="1200" data-title="Monitor: apps and groves" data-caption="Apps and groves: every app with its processes inside it, and a grove opened up to show what runs in it." data-tag="Design mockup" aria-label="Enlarge: Monitor: apps and groves"><picture><source type="image/avif" srcset="/assets/shots/14c-monitor-apps-480.avif 480w, /assets/shots/14c-monitor-apps-960.avif 960w, /assets/shots/14c-monitor-apps-1440.avif 1440w, /assets/shots/14c-monitor-apps-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/14c-monitor-apps-480.webp 480w, /assets/shots/14c-monitor-apps-960.webp 960w, /assets/shots/14c-monitor-apps-1440.webp 1440w, /assets/shots/14c-monitor-apps-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/14c-monitor-apps-1440.webp" width="1920" height="1200" alt="Design mockup of Monitor, Apps and groves: a table of apps with processor, memory, disk and network, the rust grove expanded to show its processes, and an End button on the row under the pointer." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Design mockup</span> <b>Monitor: apps and groves</b><br>Apps and groves: every app with its processes inside it, and a grove opened up to show what runs in it.</figcaption></figure></li><li><figure class="thumb"><a href="/assets/shots/14d-monitor-processor-1920.webp" data-full="/assets/shots/14d-monitor-processor-1920.webp" data-w="1920" data-h="1200" data-title="Monitor: processor" data-caption="The processor page: the load over the last minute split between a grove, apps and the system, and every core." data-tag="Design mockup" aria-label="Enlarge: Monitor: processor"><picture><source type="image/avif" srcset="/assets/shots/14d-monitor-processor-480.avif 480w, /assets/shots/14d-monitor-processor-960.avif 960w, /assets/shots/14d-monitor-processor-1440.avif 1440w, /assets/shots/14d-monitor-processor-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/14d-monitor-processor-480.webp 480w, /assets/shots/14d-monitor-processor-960.webp 960w, /assets/shots/14d-monitor-processor-1440.webp 1440w, /assets/shots/14d-monitor-processor-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/14d-monitor-processor-1440.webp" width="1920" height="1200" alt="Design mockup of Monitor, Processor: a graph of the last minute split between the rust grove, apps and the system, figures for speed, temperature and processes, and a small graph for each of twelve cores." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Design mockup</span> <b>Monitor: processor</b><br>The processor page: the load over the last minute split between a grove, apps and the system, and every core.</figcaption></figure></li><li><figure class="thumb"><a href="/assets/shots/14b-monitor-overview-dark-1920.webp" data-full="/assets/shots/14b-monitor-overview-dark-1920.webp" data-w="1920" data-h="1200" data-title="Monitor: overview in dark" data-caption="The overview in the dark style." data-tag="Design mockup" aria-label="Enlarge: Monitor: overview in dark"><picture><source type="image/avif" srcset="/assets/shots/14b-monitor-overview-dark-480.avif 480w, /assets/shots/14b-monitor-overview-dark-960.avif 960w, /assets/shots/14b-monitor-overview-dark-1440.avif 1440w, /assets/shots/14b-monitor-overview-dark-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/14b-monitor-overview-dark-480.webp 480w, /assets/shots/14b-monitor-overview-dark-960.webp 960w, /assets/shots/14b-monitor-overview-dark-1440.webp 1440w, /assets/shots/14b-monitor-overview-dark-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/14b-monitor-overview-dark-1440.webp" width="1920" height="1200" alt="Design mockup of Monitor, Overview, in the dark style." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Design mockup</span> <b>Monitor: overview in dark</b><br>The overview in the dark style.</figcaption></figure></li><li><figure class="thumb"><a href="/assets/shots/14e-monitor-end-dark-1920.webp" data-full="/assets/shots/14e-monitor-end-dark-1920.webp" data-w="1920" data-h="1200" data-title="Monitor: an app that will not close" data-caption="When an app does not close, Monitor says so and offers Force quit, in the dark style." data-tag="Design mockup" aria-label="Enlarge: Monitor: an app that will not close"><picture><source type="image/avif" srcset="/assets/shots/14e-monitor-end-dark-480.avif 480w, /assets/shots/14e-monitor-end-dark-960.avif 960w, /assets/shots/14e-monitor-end-dark-1440.avif 1440w, /assets/shots/14e-monitor-end-dark-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/14e-monitor-end-dark-480.webp 480w, /assets/shots/14e-monitor-end-dark-960.webp 960w, /assets/shots/14e-monitor-end-dark-1440.webp 1440w, /assets/shots/14e-monitor-end-dark-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/14e-monitor-end-dark-1440.webp" width="1920" height="1200" alt="Design mockup of Monitor in the dark style with a dialog titled Chrome isn&#x27;t closing, which offers Keep waiting and Force quit." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Design mockup</span> <b>Monitor: an app that will not close</b><br>When an app does not close, Monitor says so and offers Force quit, in the dark style.</figcaption></figure></li></ul>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/editor/" rel="prev"><span>Previous</span>Editor</a><a class="next" href="/docs/desktop/" rel="next"><span>Next</span>Desktop</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/monitor.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+</main>
+
+</div>
+<div class="wrap">
+  <footer>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
+    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
+  </footer>
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/gallery.js" defer></script>
+</body>
+</html>

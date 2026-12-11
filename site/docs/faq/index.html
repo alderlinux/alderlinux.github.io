@@ -29,7 +29,7 @@
     </a>
     <nav aria-label="Site">
       <a href="/docs/" aria-current="page">Docs</a>
-      <a class="opt" href="/docs/groves/">Groves</a>
+      <a class="opt" href="/docs/apps/">Apps</a>
       <a class="opt" href="/docs/roadmap/">Roadmap</a>
       <a class="opt" href="/docs/design/">Design</a>
       <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
@@ -44,28 +44,29 @@
 <aside class="sidebar">
 <form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
 <nav class="side" id="docnav" aria-label="Documentation">
-<h2 class="side-title">Start</h2><ul>
-<li><a href="/docs/">Alder Linux documentation</a></li>
+<details class="side-group" open><summary class="side-title">Alder</summary><ul>
+<li><a href="/docs/">Overview</a></li>
 <li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
 <li><a href="/docs/faq/" aria-current="page">FAQ</a></li>
-</ul>
-<h2 class="side-title">Understand</h2><ul>
 <li><a href="/docs/architecture/">Architecture</a></li>
 <li><a href="/docs/updates/">Updates and rollback</a></li>
-<li><a href="/docs/groves/">Groves</a></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">App suite</summary><ul>
+<li><a href="/docs/apps/">App suite</a><ul class="sub"><li><a href="/docs/groves/">Groves</a></li><li><a href="/docs/files/">Files</a></li><li><a href="/docs/terminal/">Terminal</a></li><li><a href="/docs/editor/">Editor</a></li><li><a href="/docs/monitor/">Monitor</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Desktop</summary><ul>
+<li><a href="/docs/desktop/">Desktop</a><ul class="sub"><li><a href="/docs/taskbar/">Taskbar</a></li><li><a href="/docs/launcher/">Launcher</a></li><li><a href="/docs/quick-settings/">Quick settings</a></li><li><a href="/docs/notifications/">Notifications</a></li><li><a href="/docs/appearance/">Wallpaper and appearance</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Project</summary><ul>
 <li><a href="/docs/design/">Design language</a></li>
-</ul>
-<h2 class="side-title">Plan</h2><ul>
-<li><a href="/docs/roadmap/">Roadmap</a></li>
-</ul>
-<h2 class="side-title">Take part</h2><ul>
 <li><a href="/docs/contributing/">Contributing</a></li>
 <li><a href="/docs/licences/">Licences and trademarks</a></li>
-</ul>
+</ul></details>
 </nav>
 </aside>
 <main id="main" class="doc" tabindex="-1">
-<p class="crumbs"><a href="/docs/">Docs</a> / Start</p>
+<p class="crumbs"><a href="/docs/">Docs</a> / Alder</p>
 <h1>FAQ</h1>
 <p class="summary">Short answers about what Alder is, what it is built from, and when you can use it.</p>
 <h2 id="can-i-install-it">Can I install it? <a class="anchor" href="#can-i-install-it" aria-label="Link to this section">#</a></h2>
@@ -92,7 +93,7 @@
 <p>Alder's code is GPL-3.0-only, design tokens are MIT and artwork is CC BY-SA 4.0. See <a href="/docs/licences/">licences</a>.</p>
 <h2 id="where-do-i-ask-something-else">Where do I ask something else? <a class="anchor" href="#where-do-i-ask-something-else" aria-label="Link to this section">#</a></h2>
 <p>Open an <a href="https://github.com/alderlinux/alder/issues">issue</a>. Issues are the only intake channel.</p>
-<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/status/" rel="prev"><span>Previous</span>Status</a><a class="next" href="/docs/architecture/" rel="next"><span>Next</span>Architecture</a></nav>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/roadmap/" rel="prev"><span>Previous</span>Roadmap</a><a class="next" href="/docs/architecture/" rel="next"><span>Next</span>Architecture</a></nav>
 <p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/faq.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
 </main>
 <nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#can-i-install-it">Can I install it?</a></li><li class="l2"><a href="#are-the-pictures-screenshots">Are the pictures screenshots?</a></li><li class="l2"><a href="#is-alder-a-new-linux-distribution">Is Alder a new Linux distribution?</a></li><li class="l2"><a href="#what-is-alder-built-on">What is Alder built on?</a></li><li class="l2"><a href="#do-i-need-to-install-drivers">Do I need to install drivers?</a></li><li class="l2"><a href="#what-if-the-plan-does-not-work">What if the plan does not work?</a></li><li class="l2"><a href="#how-do-i-install-software">How do I install software?</a></li><li class="l2"><a href="#what-is-groves">What is Groves?</a></li><li class="l2"><a href="#will-it-work-with-my-distrobox-boxes">Will it work with my Distrobox boxes?</a></li><li class="l2"><a href="#which-hardware-will-it-support">Which hardware will it support?</a></li><li class="l2"><a href="#what-are-the-licences">What are the licences?</a></li><li class="l2"><a href="#where-do-i-ask-something-else">Where do I ask something else?</a></li></ul></nav>
@@ -106,5 +107,6 @@
 </div>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/search.js" defer></script>
+
 </body>
 </html>

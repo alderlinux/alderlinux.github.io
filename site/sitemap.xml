@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://alderlinux.dev/</loc></url>
+<url><loc>https://alderlinux.dev/docs/appearance/</loc></url>
+<url><loc>https://alderlinux.dev/docs/apps/</loc></url>
 <url><loc>https://alderlinux.dev/docs/architecture/</loc></url>
 <url><loc>https://alderlinux.dev/docs/contributing/</loc></url>
 <url><loc>https://alderlinux.dev/docs/design/</loc></url>
+<url><loc>https://alderlinux.dev/docs/desktop/</loc></url>
+<url><loc>https://alderlinux.dev/docs/editor/</loc></url>
 <url><loc>https://alderlinux.dev/docs/faq/</loc></url>
+<url><loc>https://alderlinux.dev/docs/files/</loc></url>
 <url><loc>https://alderlinux.dev/docs/groves/</loc></url>
 <url><loc>https://alderlinux.dev/docs/</loc></url>
+<url><loc>https://alderlinux.dev/docs/launcher/</loc></url>
 <url><loc>https://alderlinux.dev/docs/licences/</loc></url>
+<url><loc>https://alderlinux.dev/docs/monitor/</loc></url>
+<url><loc>https://alderlinux.dev/docs/notifications/</loc></url>
+<url><loc>https://alderlinux.dev/docs/quick-settings/</loc></url>
 <url><loc>https://alderlinux.dev/docs/roadmap/</loc></url>
 <url><loc>https://alderlinux.dev/docs/status/</loc></url>
+<url><loc>https://alderlinux.dev/docs/taskbar/</loc></url>
+<url><loc>https://alderlinux.dev/docs/terminal/</loc></url>
 <url><loc>https://alderlinux.dev/docs/updates/</loc></url>
 </urlset>

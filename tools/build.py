@@ -7,7 +7,8 @@
 
 Sources, all under content/:
   home.html        the body of the homepage; {{slider}} is replaced by the screenshot slider
-  nav.json         the docs sidebar: sections, in order, each a list of page slugs
+  nav.json         the docs sidebar: groups, in order, each a list of page slugs; a page can be
+                   {"page": slug, "children": [slugs]}, which makes its children its subsections
   shots.json       the mockups (see tools/make-images.py) with their captions and alt text
   docs/<slug>.md   one docs page each: a small front matter (title, summary), then Markdown
 
@@ -17,6 +18,7 @@ of site/ and a pull request shows exactly what visitors will get. tools/check.py
 Markdown here is the small subset these pages use: headings, paragraphs, lists, tables, block quotes
 (rendered as callouts), fenced code, inline code, links, emphasis, and raw HTML blocks. Beyond that:
   {{shot 08-groves}}   a figure with the mockup, its caption, and a link to the full size
+  {{gallery 14-a 14-b}}   a small gallery of those pictures; a click enlarges one (gallery.js)
   {{repo}} {{rfcs}} {{docsrc}} {{issues}}   the GitHub locations of Alder's repository
 """
 from __future__ import annotations
@@ -65,30 +67,60 @@ def load_shots() -> dict[str, dict]:
     return out
 
 
-def srcset(shot_id: str, ext: str) -> str:
-    return ", ".join(f"/assets/shots/{shot_id}-{w}.{ext} {w}w" for w in WIDTHS)
+def srcset(shot: dict, ext: str) -> str:
+    return ", ".join(f"/assets/shots/{shot['id']}-{w}.{ext} {w}w" for w in shot.get("widths", WIDTHS))
+
+
+def largest(shot: dict) -> str:
+    return f'/assets/shots/{shot["id"]}-{shot.get("widths", WIDTHS)[-1]}.webp'
+
+
+def tag(shot: dict) -> str:
+    return {"screenshot": "Screenshot", "vm": "Screenshot in a VM"}.get(shot.get("kind"), "Design mockup")
+
+
+def default_src(shot: dict) -> str:
+    ws = shot.get("widths", WIDTHS)
+    w = 1440 if 1440 in ws else ws[-1]
+    return f'/assets/shots/{shot["id"]}-{w}.webp'
 
 
 def picture(shot: dict, sizes: str, eager: bool = False) -> str:
     img_loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (
         f'<picture>'
-        f'<source type="image/avif" srcset="{srcset(shot["id"], "avif")}" sizes="{sizes}">'
-        f'<source type="image/webp" srcset="{srcset(shot["id"], "webp")}" sizes="{sizes}">'
-        f'<img src="/assets/shots/{shot["id"]}-1440.webp" width="{shot["width"]}" height="{shot["height"]}" '
+        f'<source type="image/avif" srcset="{srcset(shot, "avif")}" sizes="{sizes}">'
+        f'<source type="image/webp" srcset="{srcset(shot, "webp")}" sizes="{sizes}">'
+        f'<img src="{default_src(shot)}" width="{shot["width"]}" height="{shot["height"]}" '
         f'alt="{attr(shot["alt"])}" decoding="async" {img_loading}>'
         f'</picture>'
     )
 
 
 def figure(shot: dict) -> str:
-    full = f'/assets/shots/{shot["id"]}-1920.webp'
+    full = largest(shot)
     return (
         f'<figure class="shot">'
         f'<a href="{full}">{picture(shot, "(min-width: 1180px) 720px, (min-width: 760px) 90vw, 100vw")}</a>'
-        f'<figcaption><span class="tag">Design mockup</span> {esc(shot["caption"])} '
+        f'<figcaption><span class="tag">{tag(shot)}</span> {esc(shot["caption"])} '
         f'<a href="{full}">Full size</a></figcaption></figure>'
     )
+
+
+def gallery(ids: list[str], shots: dict[str, dict]) -> str:
+    """A grid of small pictures. Each links to the large one; gallery.js opens it in a dialog."""
+    items = []
+    for sid in ids:
+        s = shots[sid]
+        full = largest(s)
+        items.append(
+            f'<li><figure class="thumb"><a href="{full}" data-full="{full}" data-w="{s["width"]}" data-h="{s["height"]}" '
+            f'data-title="{attr(s["title"])}" data-caption="{attr(s["caption"])}" data-tag="{tag(s)}" '
+            f'aria-label="Enlarge: {attr(s["title"])}">'
+            f'{picture(s, "(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw")}</a>'
+            f'<figcaption><span class="tag">{tag(s)}</span> <b>{esc(s["title"])}</b><br>{esc(s["caption"])}</figcaption></figure></li>'
+        )
+    return '<ul class="gallery" data-gallery>' + "".join(items) + "</ul>"
 
 
 def slider(shots: dict[str, dict]) -> str:
@@ -104,7 +136,7 @@ def slider(shots: dict[str, dict]) -> str:
             f'<figure class="slide" id="slide-{i + 1}" role="group" aria-roledescription="slide" '
             f'aria-label="{i + 1} of {n}: {attr(s["title"])}">'
             f'{picture(s, "(min-width: 1130px) 1032px, 100vw", eager=(i == 0))}'
-            f'<figcaption><span class="tag">Design mockup</span> {esc(s["caption"])}</figcaption></figure>'
+            f'<figcaption><span class="tag">{tag(s)}</span> {esc(s["caption"])}</figcaption></figure>'
         )
     parts.append("</div>")
     parts.append("</section>")
@@ -219,6 +251,9 @@ def markdown(src: str, shots: dict[str, dict]) -> tuple[str, list[tuple[int, str
         elif m := re.fullmatch(r"\{\{shot ([\w-]+)\}\}", line.strip()):
             out.append(figure(shots[m.group(1)]))
             i += 1
+        elif m := re.fullmatch(r"\{\{gallery ([\w -]+)\}\}", line.strip()):
+            out.append(gallery(m.group(1).split(), shots))
+            i += 1
         elif line.startswith("<"):
             block = []
             while i < len(lines) and lines[i].strip():
@@ -288,7 +323,7 @@ def header(current: str) -> str:
     </a>
     <nav aria-label="Site">
       {link("/docs/", "Docs", "docs")}
-      {link("/docs/groves/", "Groves", "groves").replace("<a ", '<a class="opt" ')}
+      {link("/docs/apps/", "Apps", "apps").replace("<a ", '<a class="opt" ')}
       {link("/docs/roadmap/", "Roadmap", "roadmap").replace("<a ", '<a class="opt" ')}
       {link("/docs/design/", "Design", "design").replace("<a ", '<a class="opt" ')}
       <a href="{REPO}">GitHub<span class="sr"> (opens the repository)</span></a>
@@ -325,14 +360,41 @@ def parse_front(text: str) -> tuple[dict[str, str], str]:
     return meta, text[m.end():]
 
 
+def nav_key(page: dict) -> str:
+    """Which link of the top bar is current on this docs page."""
+    top = page["slug"] if page["parent"] is None else page["parent"]
+    return top if top in ("apps", "roadmap", "design") else "docs"
+
+
+def crumbs(page: dict, pages: dict[str, dict]) -> str:
+    parts = ['<a href="/docs/">Docs</a>']
+    parent = pages[page["parent"]] if page["parent"] else None
+    if not parent or parent["meta"]["title"] != page["section"]:
+        parts.append(esc(page["section"]))
+    if parent:
+        parts.append(f'<a href="{parent["url"]}">{esc(parent["meta"]["title"])}</a>')
+    return " / ".join(parts)
+
+
 def build_docs(shots: dict[str, dict]) -> tuple[dict[str, str], list[dict]]:
-    nav = json.loads((CONTENT / "nav.json").read_text(encoding="utf-8"))["sections"]
+    nav = json.loads((CONTENT / "nav.json").read_text(encoding="utf-8"))["groups"]
     pages: dict[str, dict] = {}
     for path in sorted((CONTENT / "docs").glob("*.md")):
         meta, src = parse_front(path.read_text(encoding="utf-8"))
         body, heads, text = markdown(subst(src), shots)
         pages[path.stem] = {"slug": path.stem, "meta": meta, "body": body, "heads": heads, "text": text}
-    listed = [slug for s in nav for slug in s["pages"]]
+    def entries(group: dict) -> list[tuple[str, str | None]]:
+        """The group's pages in reading order, each with its parent page (or None)."""
+        out_: list[tuple[str, str | None]] = []
+        for e in group["pages"]:
+            if isinstance(e, str):
+                out_.append((e, None))
+            else:
+                out_.append((e["page"], None))
+                out_ += [(c, e["page"]) for c in e.get("children", [])]
+        return out_
+
+    listed = [slug for g in nav for slug, _ in entries(g)]
     if sorted(listed) != sorted(pages):
         raise SystemExit(f"nav.json and content/docs disagree: {sorted(set(listed) ^ set(pages))}")
 
@@ -340,20 +402,29 @@ def build_docs(shots: dict[str, dict]) -> tuple[dict[str, str], list[dict]]:
         return "/docs/" if slug == "index" else f"/docs/{slug}/"
 
     out: dict[str, str] = {}
-    for si, section in enumerate(nav):
-        for slug in section["pages"]:
-            page = pages[slug]
-            page.update(section=section["title"], url=url(slug))
+    for group in nav:
+        for slug, parent in entries(group):
+            pages[slug].update(section=group["title"], url=url(slug), parent=parent)
     for idx, slug in enumerate(listed):
         page = pages[slug]
         title, summary = page["meta"]["title"], page["meta"]["summary"]
+        def item(s: str, kids: list[str]) -> str:
+            cur = ' aria-current="page"' if s == slug else ""
+            label = esc(pages[s].get("meta", {}).get("nav") or pages[s]["meta"]["title"])
+            sub = ""
+            if kids:
+                sub = '<ul class="sub">' + "".join(item(k, []) for k in kids) + "</ul>"
+            return f'<li><a href="{url(s)}"{cur}>{label}</a>{sub}</li>'
+
         side = ['<nav class="side" id="docnav" aria-label="Documentation">']
-        for section in nav:
-            side.append(f'<h2 class="side-title">{esc(section["title"])}</h2><ul>')
-            for s in section["pages"]:
-                cur = ' aria-current="page"' if s == slug else ""
-                side.append(f'<li><a href="{url(s)}"{cur}>{esc(pages[s]["meta"]["title"])}</a></li>')
-            side.append("</ul>")
+        for group in nav:
+            side.append(f'<details class="side-group" open><summary class="side-title">{esc(group["title"])}</summary><ul>')
+            for e in group["pages"]:
+                if isinstance(e, str):
+                    side.append(item(e, []))
+                else:
+                    side.append(item(e["page"], e.get("children", [])))
+            side.append("</ul></details>")
         side.append("</nav>")
         h2 = [(lvl, sid, t) for lvl, sid, t in page["heads"] if lvl in (2, 3)]
         toc = ""
@@ -371,7 +442,7 @@ def build_docs(shots: dict[str, dict]) -> tuple[dict[str, str], list[dict]]:
         # the page's own h1 is not in the Markdown: the front matter title is it
         body = page["body"]
         edit = f"{REPO.replace('/alder', '/alderlinux.github.io')}/edit/main/content/docs/{slug}.md"
-        doc = f"""{head(title, summary, page["url"], og_type="article")}{header("docs" if slug not in ("groves", "roadmap", "design") else slug)}
+        doc = f"""{head(title, summary, page["url"], og_type="article")}{header(nav_key(page))}
 <div class="wrap docs">
 <input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
 <label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
@@ -380,7 +451,7 @@ def build_docs(shots: dict[str, dict]) -> tuple[dict[str, str], list[dict]]:
 {chr(10).join(side)}
 </aside>
 <main id="main" class="doc" tabindex="-1">
-<p class="crumbs"><a href="/docs/">Docs</a> / {esc(page["section"])}</p>
+<p class="crumbs">{crumbs(page, pages)}</p>
 <h1>{esc(title)}</h1>
 <p class="summary">{esc(summary)}</p>
 {body}
@@ -390,6 +461,7 @@ def build_docs(shots: dict[str, dict]) -> tuple[dict[str, str], list[dict]]:
 {toc}
 </div>
 {FOOTER}<script src="/assets/search.js" defer></script>
+{'<script src="/assets/gallery.js" defer></script>' if 'data-gallery' in body else ''}
 </body>
 </html>
 """

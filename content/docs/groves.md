@@ -1,19 +1,21 @@
 ---
 title: Groves
-summary: The app for development environments, built into the Alder image.
+summary: The app for development environments. Groves 0.1 is built, and its pictures here are screenshots of the real app.
 ---
 
 A **grove** is a development environment: its own Linux (Ubuntu, Fedora, Arch or Debian) in a rootless Podman container that shares the host's kernel, with its own packages and, by default, its own home. Several stand side by side without touching the ground they share.
 
 **Groves** is the app that makes this a product instead of a set of commands. Each grove is a card with the two things people do most, open a terminal in it and open VS Code attached to it, plus its state, size, an update button, a way to rebuild it without losing work, and a way to delete it.
 
-> **In development, not released.** The source, the design specification and what runs so far are in [the Groves repository](https://github.com/alderlinux/groves).
+> **Groves 0.1 is built.** The screenshots below are of the real app, running on Linux. It is not in an Alder image yet. The source, the design specification and what runs so far are in [the Groves repository](https://github.com/alderlinux/groves).
 
-{{shot 08-groves}}
+## Screenshots
+
+{{gallery groves-all groves-creating groves-terminal groves-detail groves-new groves-update groves-exported-apps groves-error groves-first-run}}
 
 ## Built in
 
-Groves is part of the Alder image. The host has no package manager, so compilers, runtimes and tools live in groves.
+Groves is part of the Alder image from M1. The host has no package manager, so compilers, runtimes and tools live in groves.
 
 ## What it does
 
@@ -24,13 +26,11 @@ Groves is part of the Alder image. The host has no package manager, so compilers
 
 Groves is for development environments. Bazaar is for apps. They do not overlap.
 
-## The screens
+## The designs
 
-{{shot 08b-grove-detail}}
+The design mockups go beyond 0.1: the card anatomy and its states, and Groves on the desk of the Alder image.
 
-{{shot 08c-grove-create}}
-
-{{shot 08h-groves-states}}
+{{gallery 08-groves 08b-grove-detail 08c-grove-create 08g-groves-first-run 08h-groves-states 08i-groves-in-the-shell}}
 
 ## Releases
 
