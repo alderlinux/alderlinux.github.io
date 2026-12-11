@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taskbar · Alder Linux</title>
+<meta name="description" content="One taskbar, docked along the bottom edge: launcher and workspaces, apps, status and the clock.">
+<link rel="canonical" href="https://alderlinux.dev/docs/taskbar/">
+<meta property="og:title" content="Taskbar · Alder Linux">
+<meta property="og:description" content="One taskbar, docked along the bottom edge: launcher and workspaces, apps, status and the clock.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alderlinux.dev/docs/taskbar/">
+<meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
+      Alder Linux
+    </a>
+    <nav aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a class="opt" href="/docs/apps/">Apps</a>
+      <a class="opt" href="/docs/roadmap/">Roadmap</a>
+      <a class="opt" href="/docs/design/">Design</a>
+      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap docs">
+<input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
+<label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
+<aside class="sidebar">
+<form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
+<nav class="side" id="docnav" aria-label="Documentation">
+<details class="side-group" open><summary class="side-title">Alder</summary><ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/updates/">Updates and rollback</a></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">App suite</summary><ul>
+<li><a href="/docs/apps/">App suite</a><ul class="sub"><li><a href="/docs/groves/">Groves</a></li><li><a href="/docs/files/">Files</a></li><li><a href="/docs/terminal/">Terminal</a></li><li><a href="/docs/editor/">Editor</a></li><li><a href="/docs/monitor/">Monitor</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Desktop</summary><ul>
+<li><a href="/docs/desktop/">Desktop</a><ul class="sub"><li><a href="/docs/taskbar/" aria-current="page">Taskbar</a></li><li><a href="/docs/launcher/">Launcher</a></li><li><a href="/docs/quick-settings/">Quick settings</a></li><li><a href="/docs/notifications/">Notifications</a></li><li><a href="/docs/appearance/">Wallpaper and appearance</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Project</summary><ul>
+<li><a href="/docs/design/">Design language</a></li>
+<li><a href="/docs/contributing/">Contributing</a></li>
+<li><a href="/docs/licences/">Licences and trademarks</a></li>
+</ul></details>
+</nav>
+</aside>
+<main id="main" class="doc" tabindex="-1">
+<p class="crumbs"><a href="/docs/">Docs</a> / <a href="/docs/desktop/">Desktop</a></p>
+<h1>Taskbar</h1>
+<p class="summary">One taskbar, docked along the bottom edge: launcher and workspaces, apps, status and the clock.</p>
+<p>The taskbar is 52 px high and runs the full width of the screen. On the left are the Alder mark, the grid button and the workspaces; in the middle the apps, with a preview on hover; on the right the status icons and the clock. Panels float above it.</p>
+<aside class="callout"><p><strong>Design, and a first running form.</strong> The mockups are the design. The screenshot is the taskbar as built so far, in a virtual machine: it groups the real windows, and it is not yet styled to the design.</p></aside>
+<ul class="gallery" data-gallery><li><figure class="thumb"><a href="/assets/shots/03-taskbar-1920.webp" data-full="/assets/shots/03-taskbar-1920.webp" data-w="1920" data-h="1200" data-title="The taskbar" data-caption="The taskbar in detail: launcher and workspaces on the left, apps in the middle, status and the clock on the right, with a preview on hover." data-tag="Design mockup" aria-label="Enlarge: The taskbar"><picture><source type="image/avif" srcset="/assets/shots/03-taskbar-480.avif 480w, /assets/shots/03-taskbar-960.avif 960w, /assets/shots/03-taskbar-1440.avif 1440w, /assets/shots/03-taskbar-1920.avif 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/03-taskbar-480.webp 480w, /assets/shots/03-taskbar-960.webp 960w, /assets/shots/03-taskbar-1440.webp 1440w, /assets/shots/03-taskbar-1920.webp 1920w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/03-taskbar-1440.webp" width="1920" height="1200" alt="Design mockup of the taskbar in detail: the left and right groups, the states of an app icon, and the preview that opens above an icon on hover." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Design mockup</span> <b>The taskbar</b><br>The taskbar in detail: launcher and workspaces on the left, apps in the middle, status and the clock on the right, with a preview on hover.</figcaption></figure></li><li><figure class="thumb"><a href="/assets/shots/ev-taskbar-1440.webp" data-full="/assets/shots/ev-taskbar-1440.webp" data-w="1440" data-h="900" data-title="The taskbar, running" data-caption="The taskbar as built so far, in a virtual machine: grouped windows and the clock. Plain and not yet styled." data-tag="Screenshot in a VM" aria-label="Enlarge: The taskbar, running"><picture><source type="image/avif" srcset="/assets/shots/ev-taskbar-480.avif 480w, /assets/shots/ev-taskbar-960.avif 960w, /assets/shots/ev-taskbar-1440.avif 1440w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><source type="image/webp" srcset="/assets/shots/ev-taskbar-480.webp 480w, /assets/shots/ev-taskbar-960.webp 960w, /assets/shots/ev-taskbar-1440.webp 1440w" sizes="(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw"><img src="/assets/shots/ev-taskbar-1440.webp" width="1440" height="900" alt="Screenshot of the Alder shell running in a virtual machine: a taskbar along the bottom edge with the Alder mark, a workspace button, three app icons and the clock, under two windows." decoding="async" loading="lazy"></picture></a><figcaption><span class="tag">Screenshot in a VM</span> <b>The taskbar, running</b><br>The taskbar as built so far, in a virtual machine: grouped windows and the clock. Plain and not yet styled.</figcaption></figure></li></ul>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/desktop/" rel="prev"><span>Previous</span>Desktop</a><a class="next" href="/docs/launcher/" rel="next"><span>Next</span>Launcher</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/taskbar.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+</main>
+
+</div>
+<div class="wrap">
+  <footer>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
+    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
+  </footer>
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/gallery.js" defer></script>
+</body>
+</html>

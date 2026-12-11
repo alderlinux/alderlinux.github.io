@@ -1,34 +1,24 @@
 {
-  "sections": [
+  "groups": [
     {
-      "title": "Start",
+      "title": "Alder",
+      "pages": ["index", "status", "roadmap", "faq", "architecture", "updates"]
+    },
+    {
+      "title": "App suite",
       "pages": [
-        "index",
-        "status",
-        "faq"
+        {"page": "apps", "children": ["groves", "files", "terminal", "editor", "monitor"]}
       ]
     },
     {
-      "title": "Understand",
+      "title": "Desktop",
       "pages": [
-        "architecture",
-        "updates",
-        "groves",
-        "design"
+        {"page": "desktop", "children": ["taskbar", "launcher", "quick-settings", "notifications", "appearance"]}
       ]
     },
     {
-      "title": "Plan",
-      "pages": [
-        "roadmap"
-      ]
-    },
-    {
-      "title": "Take part",
-      "pages": [
-        "contributing",
-        "licences"
-      ]
+      "title": "Project",
+      "pages": ["design", "contributing", "licences"]
     }
   ]
 }

@@ -1,5 +1,6 @@
 ---
 title: Alder Linux documentation
+nav: Overview
 summary: What Alder is, how it is built, where the project stands and how to take part. The long reading lives in the repository; these pages are the map.
 ---
 
@@ -15,7 +16,8 @@ Alder is a desktop operating system for people who build things. One signed imag
 | Get a quick answer | [FAQ](/docs/faq/) |
 | See the stack | [Architecture](/docs/architecture/) |
 | Understand updates and rollback | [Updates and rollback](/docs/updates/) |
-| Use or follow the development tool | [Groves](/docs/groves/) |
+| See the apps | [App suite](/docs/apps/), [Groves](/docs/groves/) |
+| See the desktop | [Desktop](/docs/desktop/) |
 | Look at the design, picture by picture | [Design language](/docs/design/) |
 | See what comes when | [Roadmap](/docs/roadmap/) |
 | Help | [Contributing](/docs/contributing/) |
