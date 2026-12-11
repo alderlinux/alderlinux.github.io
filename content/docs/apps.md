@@ -15,7 +15,7 @@ The App suite is the set of apps that ship in the Alder image and share its desi
 | [Groves](/docs/groves/) | Development environments, as cards. | Groves 0.1 is built. |
 | [Files](/docs/files/) | The file manager. | Design in progress. |
 | [Terminal](/docs/terminal/) | The terminal. Ghostty today. | Design in progress. |
-| [Editor](/docs/editor/) | The text editor. | Design in progress. |
+| [Editor](/docs/editor/) | The text editor. | Designed; not built. |
 | [Monitor](/docs/monitor/) | What the computer is doing, by app and by grove. | Designed; not built. |
 
 ## The rest of the desk

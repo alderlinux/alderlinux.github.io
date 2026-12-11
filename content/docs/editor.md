@@ -1,8 +1,12 @@
 ---
 title: Editor
-summary: The text editor of the Alder desk. Design in progress.
+summary: The text editor of the Alder desk: Markdown notes, source files, a palette, and care with files that change underneath it. A design; it is not built.
 ---
 
-The editor is the app for plain text: notes, configuration and small edits, opened from Files or the launcher. Code editing happens in Visual Studio Code, attached to a [grove](/docs/groves/). Today the text editor in the image is GNOME Text Editor.
+The editor is the app for text: notes in Markdown with the rendered page beside the source, source files with a file list and line numbers, and a focus mode that shows one column of prose. One field, the palette, finds a file in the folder, a recent file or a command. Find and replace marks every match. When a file changes on disk while it is open, the editor shows both versions and asks which to keep. Saving a system file says what will be written and asks for administrator rights.
 
-> **Design in progress.** The mockups of the editor are being drawn and are not on this page yet.
+Code editing for projects happens in Visual Studio Code, attached to a [grove](/docs/groves/). Today the text editor in the image is GNOME Text Editor.
+
+> **A design, not an app.** The editor is drawn in the mockups below and has not been built.
+
+{{gallery 17-editor 17b-editor-code-dark 17c-editor-palette 17d-editor-changed-on-disk 17e-editor-system-file-dark 17f-editor-find-dark 17g-editor-focus}}

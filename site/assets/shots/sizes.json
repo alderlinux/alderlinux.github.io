@@ -213,5 +213,33 @@
    960,
    1440
   ]
+ },
+ "17-editor": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17b-editor-code-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17c-editor-palette": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17d-editor-changed-on-disk": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17e-editor-system-file-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17f-editor-find-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17g-editor-focus": {
+  "width": 1920,
+  "height": 1200
  }
 }
