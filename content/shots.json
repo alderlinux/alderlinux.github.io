@@ -141,6 +141,27 @@
      "alt": "Design mockup of the editor: a find and replace bar over a source file in the dark style with the matches highlighted."},
     {"id": "17g-editor-focus", "title": "Focus mode",
      "caption": "Focus mode: one column of text, with everything else out of the way.",
-     "alt": "Design mockup of the editor: a single column of prose on a plain page, with the surrounding window controls faded out."}
+     "alt": "Design mockup of the editor: a single column of prose on a plain page, with the surrounding window controls faded out."},
+    {"id": "16-terminal", "title": "Tabs and output",
+     "caption": "Tabs named for the grove they run in, a build with its error underlined, and a button to open the file at that line.",
+     "alt": "Design mockup of the terminal: tabs named for groves above a build log with a compiler error underlined and buttons to copy the output and run it again."},
+    {"id": "16b-terminal-splits-dark", "title": "Splits, in dark",
+     "caption": "Splits in the dark style: a build, a watcher and a server side by side, with a toast when a build finishes.",
+     "alt": "Design mockup of the terminal: three panes in the dark style showing a build, a test watcher and a web server, with a toast for a finished build."},
+    {"id": "16c-terminal-new-tab", "title": "A new tab",
+     "caption": "A new tab opens in the host or in any grove, from one list.",
+     "alt": "Design mockup of the terminal: a menu under the new-tab button listing groves with their state and shortcuts, and a button to make a new grove."},
+    {"id": "16d-terminal-settings", "title": "Settings",
+     "caption": "The terminal's settings: where it opens, colours, the font, the cursor and the shortcuts.",
+     "alt": "Design mockup of the terminal: the terminal's General settings: where new tabs open, colour themes, font and size, the cursor and keyboard shortcuts."},
+    {"id": "16e-terminal-palette", "title": "The palette",
+     "caption": "The palette: a new tab in a grove, a split, an update, and commands from this shell's history.",
+     "alt": "Design mockup of the terminal: a search field over a terminal listing groves, commands such as a split and an update, and recent commands."},
+    {"id": "16f-terminal-quick-dark", "title": "The quick terminal",
+     "caption": "The quick terminal drops down over any window from a shortcut, in the dark style.",
+     "alt": "Design mockup of the terminal: a terminal dropped down from the top of the screen over another window, in the dark style."},
+    {"id": "16g-terminal-first-run", "title": "First run",
+     "caption": "The first run on a host with no groves: the terminal offers to make one to work in.",
+     "alt": "Design mockup of the terminal: a terminal on the host with a card titled Make a grove to work in, offering Fedora 45, Ubuntu 26.04 and Arch Linux."}
   ]
 }

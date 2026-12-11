@@ -241,5 +241,33 @@
  "17g-editor-focus": {
   "width": 1920,
   "height": 1200
+ },
+ "16-terminal": {
+  "width": 1920,
+  "height": 1200
+ },
+ "16b-terminal-splits-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "16c-terminal-new-tab": {
+  "width": 1920,
+  "height": 1200
+ },
+ "16d-terminal-settings": {
+  "width": 1920,
+  "height": 1200
+ },
+ "16e-terminal-palette": {
+  "width": 1920,
+  "height": 1200
+ },
+ "16f-terminal-quick-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "16g-terminal-first-run": {
+  "width": 1920,
+  "height": 1200
  }
 }
