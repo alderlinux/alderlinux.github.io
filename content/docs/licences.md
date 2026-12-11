@@ -3,7 +3,7 @@ title: Licences and trademarks
 summary: What licence covers the code, the design tokens, the artwork, the fonts and this website.
 ---
 
-Alder Linux is free software.
+Alder's own code and design are under these licences.
 
 | What | Licence |
 | --- | --- |
@@ -14,7 +14,7 @@ Alder Linux is free software.
 | Inter and Fraunces, the fonts | SIL Open Font License 1.1 |
 | Symbolic icons | Lucide, under its own licence |
 
-The texts are in the [repository]({{repo}}) and in the [website repository](https://github.com/alderlinux/alderlinux.github.io). The reasoning is the [repository and licensing RFC]({{rfcs}}/2026-12-10-repository-and-licensing.md).
+The texts are in the [repository]({{repo}}) and in the [website repository](https://github.com/alderlinux/alderlinux.github.io).
 
 ## Trademarks
 

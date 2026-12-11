@@ -1,15 +1,15 @@
 ---
 title: Architecture
-summary: The stack layer by layer. What is reused, what Alder writes, and where each decision is recorded.
+summary: The stack layer by layer. What is reused, what Alder writes, and where each design is specified.
 ---
 
-The rule that shapes everything: **Alder owns what the user sees, touches and feels, and nothing underneath that it does not have to.** Each layer below names what is reused and what Alder writes. The decisions are recorded as [RFCs]({{rfcs}}/README.md); the long form, including the alternatives that lost, is [architecture.md]({{docsrc}}/architecture.md).
+The rule that shapes everything: **Alder owns what the user sees, touches and feels, and nothing underneath that it does not have to.** Each layer below names what is reused and what Alder writes. The designs are written up as [RFCs]({{rfcs}}/README.md); the long form is [architecture.md]({{docsrc}}/architecture.md).
 
 > **Partly run, in a virtual machine only.** A Fedora bootc image has booted, updated and rolled back, and a KWin 6.8.4 session without `plasmashell` has run with an unstyled Rust GTK 4 taskbar on KWin's window list. Nothing has run on real hardware, and the rest of the stack is still a plan. See [status](/docs/status/); the [roadmap](/docs/roadmap/) says what proves each part.
 
 ## The layers
 
-| Layer | Choice | Alder writes | Decision |
+| Layer | Choice | Alder writes | Spec |
 | --- | --- | --- | --- |
 | Base | A Fedora bootc image. Fedora carries the kernel, the security updates and the signed boot chain. | A recipe, a package list, defaults, branding | [Base image and updates]({{rfcs}}/2026-12-10-base-image-and-updates.md) |
 | Updates | bootc A/B deployments from a registry, signed with cosign | `alder-update`, a small service with a state machine | [Releases and signing]({{rfcs}}/2026-12-10-releases-and-signing.md) |
@@ -18,21 +18,20 @@ The rule that shapes everything: **Alder owns what the user sees, touches and fe
 | Shell | GTK 4 on layer-shell, in Rust | Taskbar, launcher, notifications, quick settings, wallpaper | [GTK shell]({{rfcs}}/2026-12-10-gtk-shell.md) |
 | Alder's apps | GTK 4 and libadwaita, in Rust | Groves, Settings, Welcome, the update interface | [GTK shell]({{rfcs}}/2026-12-10-gtk-shell.md) |
 | Look across toolkits | One generator and one writer; colours, fonts, icons and cursors for other people's apps | The theme bridges and the appearance service | [Theming tiers]({{rfcs}}/2026-12-10-theming-tiers.md) |
+| Hardware | NVIDIA and proprietary Wi-Fi and Bluetooth drivers, in the one image (in progress) | Packaging and defaults |
 | Apps | Flatpaks from Flathub; Bazaar as the store; Ghostty as the terminal; GNOME's everyday apps | Curation and defaults | [Default apps]({{rfcs}}/2026-12-10-default-apps.md) |
-| Development | Groves, on rootless Podman | The Groves app | [Groves]({{rfcs}}/2026-12-10-groves.md) |
+| Development | Groves, built into the image, on rootless Podman | The Groves app | [Groves]({{rfcs}}/2026-12-10-groves.md) |
 | Finish | Named reference machines, budgets, golden samples | The polish programme | [Polish programme]({{rfcs}}/2026-12-10-polish-programme.md) |
 
-## Base: derive, do not build
+## Base
 
-Alder starts `FROM quay.io/fedora/fedora-bootc`, adds the desktop packages and its own binaries. That buys a kernel that tracks upstream, Mesa and firmware updates, SELinux policy, a security team, and a boot chain a firmware already trusts. It costs two rebases a year and the removal of Fedora's branding, both small next to maintaining a distribution.
+Alder is built on Fedora bootc: the recipe starts `FROM quay.io/fedora/fedora-bootc` and adds the desktop packages and Alder's own binaries. Fedora supplies the kernel, Mesa and firmware updates, SELinux policy, security updates and a boot chain firmware already trusts. Fedora's branding is removed.
 
-The alternatives that were weighed and rejected for now (BuildStream and Freedesktop SDK, an imported kernel, Arch with mkosi, NixOS, Debian or Ubuntu, from scratch) are in the [architecture document]({{docsrc}}/architecture.md#base-os-derive-do-not-build) with the reasons.
+The image includes the NVIDIA driver and the proprietary Wi-Fi and Bluetooth drivers, so hardware works without installing anything. (In progress; see [status](/docs/status/).)
 
-## Compositor: KWin, extended
+## Compositor
 
-Sorting what a user feels by the component that produces it shows why the compositor matters more than the shell. Window open, close and snap, the workspace switch, the overview, latency and frame pacing, colour management, HDR, fractional scaling and screen locking are all the compositor's. A shell on a compositor it cannot change controls one row of that list.
-
-KWin is complete, and it is the one complete compositor that is open to an outside shell (layer-shell) and to outside effects, scripts and decorations without a fork. Alder commits to it; there is no second compositor. The earlier plan, cosmic-comp, was dropped because it lacks HDR, colour management and night light and cannot be extended without a fork: see the [rejected COSMIC RFC]({{rfcs}}/2026-12-10-cosmic-platform.md).
+The compositor is KWin, run without Plasma's shell and extended through its own extension points: effects, scripts and decorations, with the shell attached over layer-shell. Window motion, snapping, the overview, latency, colour management, HDR, fractional scaling and screen locking are all KWin's, which is why Alder builds on it.
 
 ## Shell and toolkit
 
@@ -44,6 +43,4 @@ Decisions in the shell are small pure functions with claims that are proved, mod
 
 ## Where to read more
 
-- [Landscape, December 2026]({{docsrc}}/landscape.md): the state of KWin, GTK as a shell toolkit, Distrobox and Podman, COSMIC, bootc and Fedora Atomic, with sources.
-- [Scope, effort and risks]({{docsrc}}/scope-and-risks.md): why this shape, how big it is, what is deliberately out.
 - [All RFCs]({{rfcs}}/README.md) and the [open issues]({{issues}}).

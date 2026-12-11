@@ -36,7 +36,6 @@ Rules:
 - No trackers, no third-party requests. The site works without JavaScript; the scripts (`site.js`, `slider.js`, `search.js`) only add the colour-scheme switch, the slider's controls and autoplay, and search. Autoplay never runs under `prefers-reduced-motion`.
 - The custom domain, `alderlinux.dev`, is configured in the repository's Pages settings (it is deployed from Actions, so a `CNAME` file would be ignored, and `check.py` refuses one).
 - Pages deploys only from `main`, so a pull request has no live preview; use the local server above.
-- Flathub verifies Groves' app ID, `dev.alderlinux.Groves`, by fetching `/.well-known/org.flathub.VerifiedApps.txt` from `alderlinux.dev`. The file is added under `site/.well-known/` when Flathub issues the token.
 
 ## Licences
 
