@@ -1,13 +1,13 @@
 ---
 title: Roadmap
-summary: Groves first, then four phases. Each ends with a test, not a date.
+summary: Four phases, each ending with a test, not a date.
 ---
 
 Each phase ends in something a person can use, and each has an exit test: an action, and what must be observed. Every phase is a [GitHub milestone]({{repo}}/milestones) whose description holds the pickup order. Durations in the plan are estimates for the team sizes in [scope and risks]({{docsrc}}/scope-and-risks.md), with no measurement behind them. This page is the summary; [roadmap.md]({{docsrc}}/roadmap.md) is the source.
 
 | Milestone | Ends when |
 | --- | --- |
-| [Groves 0.1](#groves-ships-first) | Groves is on Flathub and works on five distributions. |
+| [Groves 0.1](#groves) | Groves works end to end on a development machine. |
 | [Phase 0: prove it](#phase-0-prove-it) | The five gates are answered, and the update drill passes. |
 | [M1: alpha](#m1-alpha) | The author uses Alder as their only desktop for two weeks, on the first reference laptop. |
 | [M2: public beta](#m2-public-beta) | A stranger installs it on a reference machine and is still using it a week later; every budget is met on two machines. |
@@ -17,11 +17,11 @@ Effort is about 2 person-years to the public beta and 6 to 9 to 1.0. Groves 0.1 
 
 Every milestone carries mockups of what it builds, and a milestone cannot close until its design parity review is done. See [the milestones in pictures]({{designsrc}}/milestones.md).
 
-## Groves ships first
+## Groves
 
-Groves, the app for development environments, needs no compositor, shell or image, and does not wait for Phase 0. See [Groves](/docs/groves/).
+Groves, the app for development environments, is built into the image and is developed in parallel with Phase 0. See [Groves](/docs/groves/).
 
-**Exit test.** On Fedora Workstation, Fedora Silverblue, Ubuntu, Arch and Debian: install from Flathub; create an Ubuntu grove; watch real progress; open a terminal in it and install a compiler; close the app and reopen it to the same state; adopt an existing Distrobox box without changing it; delete the grove and find its home in the Trash only when asked.
+**Exit test.** Create an Ubuntu grove; watch real progress; open a terminal in it and install a compiler; close the app and reopen it to the same state; adopt an existing Distrobox box without changing it; delete the grove and find its home in the Trash only when asked.
 
 ## Phase 0: prove it
 
@@ -37,7 +37,7 @@ Answer, as cheaply as possible, the questions that could invalidate the plan. No
 | 4. An effect | Can Alder own window motion? | One KWin effect written by Alder runs with the motion tokens' curve and duration and misses no frame. |
 | 5. Text | Is text as good as the best platform's on this panel? | The text lab exists; photographs of GTK, Chromium, Ghostty and Qt text sit beside the same text on the reference platform, with the differences listed. |
 
-In the virtual machine, gate 1 passed with KWin 6.8.4 and no `plasmashell`, and gate 2 passed with an unstyled GTK 4 taskbar listing KWin's real windows. Both still have to be repeated on a reference laptop. If either fails there, the fallback is ordinary Plasma in Alder's look (its panel arranged as a taskbar, Alder's theme, effects and apps). That is a real product, and the reason KWin is a safer bet than it looks.
+In the virtual machine, gate 1 passed with KWin 6.8.4 and no `plasmashell`, and gate 2 passed with an unstyled GTK 4 taskbar listing KWin's real windows. Both still have to be repeated on a reference laptop. If either fails there, the fallback is ordinary Plasma in Alder's look (its panel arranged as a taskbar, Alder's theme, effects and apps). That is a real product.
 
 ### And the image
 
@@ -45,7 +45,7 @@ The image boots and updates itself in CI, signed; an A to B to A drill passes in
 
 ## M1: alpha
 
-The author lives in it. The v3 taskbar and three of the surfaces that open from it, each in a first, smaller form, in the light style: the taskbar, the launcher, toasts and quick settings, window motion, the lock and login screens, Groves preinstalled, signed images and an installer. Not yet, by design: live previews, the notification centre and calendar, Alder's overview, the full-screen grid, Alder's own Settings, dark.
+The author lives in it. The v3 taskbar and three of the surfaces that open from it, each in a first, smaller form, in the light style: the taskbar, the launcher, toasts and quick settings, window motion, the lock and login screens, Groves in the image, NVIDIA and Wi-Fi drivers included, signed images and an installer. Not yet, by design: live previews, the notification centre and calendar, Alder's overview, the full-screen grid, Alder's own Settings, dark.
 
 ## M2: public beta
 
@@ -58,5 +58,5 @@ Every gesture and motion, accessibility, input methods, translations and a third
 ## Follow the work
 
 - [Milestones]({{repo}}/milestones) and [open issues]({{issues}})
-- [Scope and risks]({{docsrc}}/scope-and-risks.md): why this shape, and what is deliberately out
+- [Scope and risks]({{docsrc}}/scope-and-risks.md)
 - [Polish programme RFC]({{rfcs}}/2026-12-10-polish-programme.md): reference hardware and budgets

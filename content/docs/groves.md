@@ -1,6 +1,6 @@
 ---
 title: Groves
-summary: The app for development environments. It ships first, on Flathub, for any distribution, and it does not need Alder.
+summary: The app for development environments, built into the Alder image.
 ---
 
 A **grove** is a development environment: its own Linux (Ubuntu, Fedora, Arch or Debian) in a rootless Podman container that shares the host's kernel, with its own packages and, by default, its own home. Several stand side by side without touching the ground they share.
@@ -11,9 +11,9 @@ A **grove** is a development environment: its own Linux (Ubuntu, Fedora, Arch or
 
 {{shot 08-groves}}
 
-## Why it comes first
+## Built in
 
-Alder's host cannot be changed by installing things: it has no package manager. Compilers, runtimes and tools therefore live in groves. Groves needs no compositor, no shell and no image, so it does not wait for anything else in the plan. It is the first thing with Alder's name on it that a person can install, and it tests the engineering method, the design language in real GTK, and whether anyone wants it.
+Groves is part of the Alder image. The host has no package manager, so compilers, runtimes and tools live in groves.
 
 ## What it does
 
@@ -34,11 +34,11 @@ Groves is for development environments. Bazaar is for apps. They do not overlap.
 
 ## Releases
 
-- **Groves 0.1:** create a grove from the curated list or any image, open it in the embedded terminal, see its states, update it, delete it, adopt existing Distrobox boxes. The target is Flathub, as `dev.alderlinux.Groves`, and the exit test is that it installs and works on Fedora Workstation, Fedora Silverblue, Ubuntu, Arch and Debian.
+- **Groves 0.1:** create a grove from the curated list or any image, open it in the embedded terminal, see its states, update it, delete it, adopt existing Distrobox boxes.
 - **Groves 1.0:** export apps to the host, open VS Code attached, reset and recovery, limits, translations, an accessibility pass.
-- **On Alder:** preinstalled in M1, and in M2 the shell names the grove a window runs in.
+- **In the image:** included from M1, and in M2 the shell names the grove a window runs in.
 
-The exit test for 0.1 and the rest of the plan are on the [roadmap](/docs/roadmap/#groves-ships-first).
+The plan is on the [roadmap](/docs/roadmap/#groves).
 
 ## Read more
 
