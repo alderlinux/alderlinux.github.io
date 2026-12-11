@@ -269,5 +269,29 @@
  "16g-terminal-first-run": {
   "width": 1920,
   "height": 1200
+ },
+ "15-files-home": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15b-files-project-list": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15c-files-grove-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15d-files-copy-conflict": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15e-files-search": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15f-files-palette-dark": {
+  "width": 1920,
+  "height": 1200
  }
 }
