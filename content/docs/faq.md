@@ -21,7 +21,7 @@ Fedora bootc for the base, KWin as the compositor, and its own shell and apps in
 
 ## Do I need to install drivers?
 
-No. The one image includes the NVIDIA driver and the proprietary Wi-Fi and Bluetooth drivers, so graphics and wireless work out of the box. This is being added to the image and is not finished yet; see [status](/docs/status/).
+No. The one image includes the NVIDIA driver and the proprietary Wi-Fi and Bluetooth drivers, so graphics and wireless work out of the box. So do video and audio codecs, printers, Bluetooth, file systems and fonts: see [what works out of the box](/docs/out-of-the-box/). Some of this is still being added to the image; see [status](/docs/status/).
 
 ## What if the plan does not work?
 
