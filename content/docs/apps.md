@@ -14,12 +14,12 @@ The App suite is the set of apps that ship in the Alder image and share its desi
 | --- | --- | --- |
 | [Groves](/docs/groves/) | Development environments, as cards. | Groves 0.1 is built. |
 | [Files](/docs/files/) | The file manager. | Designed; not built. |
-| [Terminal](/docs/terminal/) | The terminal. Ghostty today. | Designed; not built. |
+| [Terminal](/docs/terminal/) | Alder Terminal, coming. | Designed; not built. |
 | [Editor](/docs/editor/) | The text editor. | Designed; not built. |
 | [Monitor](/docs/monitor/) | What the computer is doing, by app and by grove. | Designed; not built. |
 
 ## The rest of the desk
 
-The everyday apps are GNOME's: Calendar, Calculator, the image and document viewers, the media player and the rest. Apps come from Flathub, and Bazaar is the store. The terminal today is Ghostty. The [default apps RFC]({{rfcs}}/2026-12-10-default-apps.md) lists the set and where each app comes from.
+The everyday apps are GNOME's: Calendar, Calculator, the image and document viewers, the media player and the rest. Apps come from Flathub, and Bazaar is the store. The terminal is Alder Terminal, which is coming; the image has none until it ships. The [default apps RFC]({{rfcs}}/2026-12-10-default-apps.md) lists the set and where each app comes from.
 
 {{gallery 08-groves 14-monitor-overview}}

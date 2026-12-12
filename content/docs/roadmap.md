@@ -35,7 +35,7 @@ Answer, as cheaply as possible, the questions that could invalidate the plan. No
 | 2. The taskbar | Can a GTK surface be the taskbar on KWin? | A layer-shell surface lists KWin's real windows, shows the focused one, activates on click and reserves its edge. Kill it: windows stay, audio plays, it is back within two seconds. |
 | 3. Lock and login | Can the lock and login screens be Alder's? | Both are themed from the tokens, at the same scale and with the same type, with no flash of another look between firmware logo and desktop. |
 | 4. An effect | Can Alder own window motion? | One KWin effect written by Alder runs with the motion tokens' curve and duration and misses no frame. |
-| 5. Text | Is text as good as the best platform's on this panel? | The text lab exists; photographs of GTK, Chromium, Ghostty and Qt text sit beside the same text on the reference platform, with the differences listed. |
+| 5. Text | Is text as good as the best platform's on this panel? | The text lab exists; photographs of GTK, Chromium and Qt text sit beside the same text on the reference platform, with the differences listed. |
 
 In the virtual machine, gate 1 passed with KWin 6.8.4 and no `plasmashell`, and gate 2 passed with an unstyled GTK 4 taskbar listing KWin's real windows. Both still have to be repeated on a reference laptop. If either fails there, the fallback is ordinary Plasma in Alder's look (its panel arranged as a taskbar, Alder's theme, effects and apps). That is a real product.
 
