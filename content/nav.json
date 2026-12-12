@@ -13,7 +13,7 @@
     {
       "title": "Desktop",
       "pages": [
-        {"page": "desktop", "children": ["taskbar", "launcher", "quick-settings", "notifications", "appearance"]},
+        {"page": "desktop", "children": ["taskbar", "launcher", "quick-settings", "notifications", "settings", "appearance"]},
         "configuration"
       ]
     },
