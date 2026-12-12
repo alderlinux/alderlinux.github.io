@@ -437,5 +437,113 @@
  "17p-editor-save-failed": {
   "width": 1920,
   "height": 1200
+ },
+ "13c-settings-backup": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13d-settings-backup-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13e-settings-backup-states": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13f-settings-restore": {
+  "width": 1920,
+  "height": 1478
+ },
+ "m2-2b-welcome-restore": {
+  "width": 1920,
+  "height": 1200
+ },
+ "m2-2c-welcome-restore-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13g-settings-file-error": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13h-settings-file-managed": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13i-settings-file-error-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13j-settings-file-managed-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13k-settings-file-unreadable": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13l-settings-about-folder": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13m-settings-bluetooth": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13n-settings-bluetooth-device-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13o-settings-bluetooth-pair": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13p-settings-bluetooth-pin-and-files": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13q-settings-sharing": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13r-settings-printers": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13s-settings-printer-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13t-settings-printers-states": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13u-settings-firmware": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13v-settings-firmware-current-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15v-files-share-menu": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15w-files-share-sheet": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15x-files-shared-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15y-files-shared-by-you": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15z-files-share-problems": {
+  "width": 1920,
+  "height": 1400
  }
 }
