@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration reference · Alder Linux</title>
+<meta name="description" content="Every setting Alder has, in plain text files in one folder: its type, default and meaning.">
+<link rel="canonical" href="https://alderlinux.dev/docs/configuration/">
+<meta property="og:title" content="Configuration reference · Alder Linux">
+<meta property="og:description" content="Every setting Alder has, in plain text files in one folder: its type, default and meaning.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alderlinux.dev/docs/configuration/">
+<meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
+      Alder Linux
+    </a>
+    <nav aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a class="opt" href="/docs/apps/">Apps</a>
+      <a class="opt" href="/docs/roadmap/">Roadmap</a>
+      <a class="opt" href="/docs/design/">Design</a>
+      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap docs">
+<input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
+<label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
+<aside class="sidebar">
+<form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
+<nav class="side" id="docnav" aria-label="Documentation">
+<details class="side-group" open><summary class="side-title">Alder</summary><ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/out-of-the-box/">What works out of the box</a></li>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/updates/">Updates and rollback</a></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">App suite</summary><ul>
+<li><a href="/docs/apps/">App suite</a><ul class="sub"><li><a href="/docs/groves/">Groves</a></li><li><a href="/docs/files/">Files</a></li><li><a href="/docs/terminal/">Terminal</a></li><li><a href="/docs/editor/">Editor</a></li><li><a href="/docs/monitor/">Monitor</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Desktop</summary><ul>
+<li><a href="/docs/desktop/">Desktop</a><ul class="sub"><li><a href="/docs/taskbar/">Taskbar</a></li><li><a href="/docs/launcher/">Launcher</a></li><li><a href="/docs/quick-settings/">Quick settings</a></li><li><a href="/docs/notifications/">Notifications</a></li><li><a href="/docs/appearance/">Wallpaper and appearance</a></li></ul></li>
+<li><a href="/docs/configuration/" aria-current="page">Configuration reference</a></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Project</summary><ul>
+<li><a href="/docs/design/">Design language</a></li>
+<li><a href="/docs/contributing/">Contributing</a></li>
+<li><a href="/docs/licences/">Licences and trademarks</a></li>
+</ul></details>
+</nav>
+</aside>
+<main id="main" class="doc" tabindex="-1">
+<p class="crumbs"><a href="/docs/">Docs</a> / Desktop</p>
+<h1>Configuration reference</h1>
+<p class="summary">Every setting Alder has, in plain text files in one folder: its type, default and meaning.</p>
+<p>Alder's whole desktop lives in <code>~/.config/alder</code>: one small TOML file per area. Any dotfiles tool can carry that folder from one machine to another. Settings writes the same files, so a change made in either place shows in the other, and Settings keeps your comments.</p>
+<pre tabindex="0"><code class="language-toml"># ~/.config/alder/desk.toml
+[taskbar]
+pins = [&quot;systemsettings&quot;, &quot;org.mozilla.firefox&quot;]
+
+[windows]
+buttons_right = [&quot;minimize&quot;, &quot;maximize&quot;, &quot;close&quot;]
+double_click = &quot;maximize&quot;
+focus = &quot;click&quot;</code></pre>
+<ul><li><strong>Every key is optional.</strong> A key you leave out has its default.</li><li><strong>Layers.</strong> <code>~/.config/alder/</code> is yours, <code>/etc/alder/</code> is an administrator's, and the image's defaults are in <code>/usr/share/alder/defaults/</code>. Yours wins.</li><li><strong>A mistake is named, not fatal.</strong> A wrong value is ignored and the desk keeps the last good one. Alder says which file, line and key.</li><li><strong>Changes apply live.</strong> Save the file and the desk follows.</li><li><strong>Keep the TOML.</strong> The derived files at the end of this page are rewritten at sign-in and on every change; leave them out of a dotfiles repository.</li></ul>
+<p>Alder is pre-alpha. These keys are not stable until a release reads them. The page is generated from the schemas the desk validates with, so it matches the code; the source is <a href="https://github.com/alderlinux/alder/blob/main/docs/reference/configuration.md"><code>docs/reference/configuration.md</code></a>.</p>
+<h2 id="appearancetoml">appearance.toml <a class="anchor" href="#appearancetoml" aria-label="Link to this section">#</a></h2>
+<p><code>~/.config/alder/appearance.toml</code>. A complete file, every key at its default:</p>
+<pre tabindex="0"><code class="language-toml">style = &quot;light&quot;
+accent = &quot;copper&quot;
+icon_theme = &quot;breeze&quot;
+
+[fonts]
+interface = &quot;Inter 11&quot;
+document = &quot;Inter 11&quot;
+monospace = &quot;JetBrains Mono 11&quot;
+scale = 1.0
+hinting = &quot;slight&quot;
+antialiasing = &quot;grayscale&quot;
+
+[cursor]
+theme = &quot;breeze_cursors&quot;
+size = 24
+
+[wallpaper]
+mood = &quot;automatic&quot;
+file = &quot;&quot;</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th><th scope="col">Earlier names</th></tr></thead><tbody><tr><td data-label="Key"><code>style</code></td><td data-label="Type">one of <code>light</code>, <code>dark</code></td><td data-label="Default"><code>&quot;light&quot;</code></td><td data-label="What it does">The colour style of the desk and every app: "light" or "dark".</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>accent</code></td><td data-label="Type">the name of an accent</td><td data-label="Default"><code>&quot;copper&quot;</code></td><td data-label="What it does">The accent colour, by name.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>icon_theme</code></td><td data-label="Type">text</td><td data-label="Default"><code>&quot;breeze&quot;</code></td><td data-label="What it does">The icon theme, by its folder name under /usr/share/icons.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>fonts.interface</code></td><td data-label="Type">font, <code>Family Size</code></td><td data-label="Default"><code>&quot;Inter 11&quot;</code></td><td data-label="What it does">The font of controls and menus, with its size in points.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>fonts.document</code></td><td data-label="Type">font, <code>Family Size</code></td><td data-label="Default"><code>&quot;Inter 11&quot;</code></td><td data-label="What it does">The font for reading and writing documents, with its size in points.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>fonts.monospace</code></td><td data-label="Type">font, <code>Family Size</code></td><td data-label="Default"><code>&quot;JetBrains Mono 11&quot;</code></td><td data-label="What it does">The fixed-width font of terminals and code, with its size in points.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>fonts.scale</code></td><td data-label="Type">number, 0.5 to 3</td><td data-label="Default"><code>1.0</code></td><td data-label="What it does">Scales all text: 1.0 is the sizes above, 1.25 is a quarter larger.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>fonts.hinting</code></td><td data-label="Type">one of <code>none</code>, <code>slight</code>, <code>medium</code>, <code>full</code></td><td data-label="Default"><code>&quot;slight&quot;</code></td><td data-label="What it does">How strongly glyph outlines are fitted to the pixel grid.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>fonts.antialiasing</code></td><td data-label="Type">one of <code>none</code>, <code>grayscale</code>, <code>rgba</code></td><td data-label="Default"><code>&quot;grayscale&quot;</code></td><td data-label="What it does">How glyph edges are smoothed: "rgba" uses the screen's sub-pixels.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>cursor.theme</code></td><td data-label="Type">text</td><td data-label="Default"><code>&quot;breeze_cursors&quot;</code></td><td data-label="What it does">The cursor theme, by its folder name under /usr/share/icons.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>cursor.size</code></td><td data-label="Type">whole number, 8 to 128</td><td data-label="Default"><code>24</code></td><td data-label="What it does">The cursor's size in pixels.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>wallpaper.mood</code></td><td data-label="Type">one of <code>automatic</code>, <code>dawn</code>, <code>dusk</code>, <code>night</code></td><td data-label="Default"><code>&quot;automatic&quot;</code></td><td data-label="What it does">Which of the desk's wallpapers to show: "automatic" follows the time of day.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>wallpaper.file</code></td><td data-label="Type">path (empty means none)</td><td data-label="Default"><code>&quot;&quot;</code></td><td data-label="What it does">A picture of your own to show instead (empty: the desk's wallpapers).</td><td data-label="Earlier names"></td></tr></tbody></table></div>
+<h2 id="desktoml">desk.toml <a class="anchor" href="#desktoml" aria-label="Link to this section">#</a></h2>
+<p><code>~/.config/alder/desk.toml</code>. A complete file, every key at its default:</p>
+<pre tabindex="0"><code class="language-toml">[taskbar]
+pins = [&quot;systemsettings&quot;]
+
+[launcher]
+files = true
+windows = true
+groves = true
+
+[quick_settings]
+tiles = [&quot;wifi&quot;, &quot;bluetooth&quot;, &quot;power_profile&quot;]
+
+[windows]
+buttons_left = [&quot;menu&quot;, &quot;on_all_desktops&quot;]
+buttons_right = [&quot;minimize&quot;, &quot;maximize&quot;, &quot;close&quot;]
+double_click = &quot;maximize&quot;
+middle_click = &quot;none&quot;
+focus = &quot;click&quot;
+snapping = true</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th><th scope="col">Earlier names</th></tr></thead><tbody><tr><td data-label="Key"><code>taskbar.pins</code></td><td data-label="Type">list of application id</td><td data-label="Default"><code>[&quot;systemsettings&quot;]</code></td><td data-label="What it does">The apps pinned to the taskbar, in order, by application id.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>launcher.files</code></td><td data-label="Type">true or false</td><td data-label="Default"><code>true</code></td><td data-label="What it does">Whether the launcher searches your files.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>launcher.windows</code></td><td data-label="Type">true or false</td><td data-label="Default"><code>true</code></td><td data-label="What it does">Whether the launcher lists open windows.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>launcher.groves</code></td><td data-label="Type">true or false</td><td data-label="Default"><code>true</code></td><td data-label="What it does">Whether the launcher lists your groves and what each can open.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>quick_settings.tiles</code></td><td data-label="Type">list of one of <code>wifi</code>, <code>bluetooth</code>, <code>power_profile</code></td><td data-label="Default"><code>[&quot;wifi&quot;, &quot;bluetooth&quot;, &quot;power_profile&quot;]</code></td><td data-label="What it does">The tiles of the quick settings panel, in order.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>windows.buttons_left</code></td><td data-label="Type">list of one of <code>menu</code>, <code>on_all_desktops</code>, <code>keep_above</code>, <code>keep_below</code>, <code>shade</code>, <code>help</code>, <code>minimize</code>, <code>maximize</code>, <code>close</code></td><td data-label="Default"><code>[&quot;menu&quot;, &quot;on_all_desktops&quot;]</code></td><td data-label="What it does">The title-bar buttons on the left, in order.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>windows.buttons_right</code></td><td data-label="Type">list of one of <code>menu</code>, <code>on_all_desktops</code>, <code>keep_above</code>, <code>keep_below</code>, <code>shade</code>, <code>help</code>, <code>minimize</code>, <code>maximize</code>, <code>close</code></td><td data-label="Default"><code>[&quot;minimize&quot;, &quot;maximize&quot;, &quot;close&quot;]</code></td><td data-label="What it does">The title-bar buttons on the right, in order.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>windows.double_click</code></td><td data-label="Type">one of <code>maximize</code>, <code>minimize</code>, <code>shade</code>, <code>lower</code>, <code>none</code></td><td data-label="Default"><code>&quot;maximize&quot;</code></td><td data-label="What it does">What double-clicking a title bar does.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>windows.middle_click</code></td><td data-label="Type">one of <code>none</code>, <code>lower</code>, <code>shade</code>, <code>close</code></td><td data-label="Default"><code>&quot;none&quot;</code></td><td data-label="What it does">What middle-clicking a title bar does.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>windows.focus</code></td><td data-label="Type">one of <code>click</code>, <code>follows_mouse</code>, <code>under_mouse</code>, <code>strictly_under_mouse</code></td><td data-label="Default"><code>&quot;click&quot;</code></td><td data-label="What it does">How a window gets focus: by a click, or by the pointer.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>windows.snapping</code></td><td data-label="Type">true or false</td><td data-label="Default"><code>true</code></td><td data-label="What it does">Whether dragging a window to a screen edge tiles it.</td><td data-label="Earlier names"></td></tr></tbody></table></div>
+<h2 id="inputtoml">input.toml <a class="anchor" href="#inputtoml" aria-label="Link to this section">#</a></h2>
+<p><code>~/.config/alder/input.toml</code>. A complete file, every key at its default:</p>
+<pre tabindex="0"><code class="language-toml">[keyboard]
+layouts = [&quot;us&quot;]
+switch = &quot;alt_shift&quot;
+repeat_delay = 600
+repeat_rate = 25.0
+
+[pointer]
+speed = 0.0
+acceleration = &quot;adaptive&quot;
+left_handed = false
+
+[touchpad]
+tap_to_click = &quot;default&quot;
+natural_scrolling = &quot;default&quot;
+speed = 0.0
+disable_while_typing = &quot;default&quot;</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th><th scope="col">Earlier names</th></tr></thead><tbody><tr><td data-label="Key"><code>keyboard.layouts</code></td><td data-label="Type">list of text</td><td data-label="Default"><code>[&quot;us&quot;]</code></td><td data-label="What it does">The keyboard layouts, as "layout" or "layout(variant)", such as "de(nodeadkeys)".</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>keyboard.switch</code></td><td data-label="Type">one of <code>alt_shift</code>, <code>ctrl_shift</code>, <code>super_space</code>, <code>caps_lock</code>, <code>none</code></td><td data-label="Default"><code>&quot;alt_shift&quot;</code></td><td data-label="What it does">The shortcut that switches between layouts.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>keyboard.repeat_delay</code></td><td data-label="Type">whole number, 100 to 2000</td><td data-label="Default"><code>600</code></td><td data-label="What it does">Milliseconds a key is held before it repeats.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>keyboard.repeat_rate</code></td><td data-label="Type">number, 1 to 100</td><td data-label="Default"><code>25.0</code></td><td data-label="What it does">Repeats per second while a key is held.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>pointer.speed</code></td><td data-label="Type">number, -1 to 1</td><td data-label="Default"><code>0.0</code></td><td data-label="What it does">Pointer speed from -1 (slowest) to 1 (fastest).</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>pointer.acceleration</code></td><td data-label="Type">one of <code>adaptive</code>, <code>flat</code></td><td data-label="Default"><code>&quot;adaptive&quot;</code></td><td data-label="What it does">"adaptive" speeds the pointer up with the hand; "flat" does not.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>pointer.left_handed</code></td><td data-label="Type">true or false</td><td data-label="Default"><code>false</code></td><td data-label="What it does">Swaps the primary and secondary buttons.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>touchpad.tap_to_click</code></td><td data-label="Type">one of <code>default</code>, <code>on</code>, <code>off</code></td><td data-label="Default"><code>&quot;default&quot;</code></td><td data-label="What it does">Tapping the touchpad clicks.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>touchpad.natural_scrolling</code></td><td data-label="Type">one of <code>default</code>, <code>on</code>, <code>off</code></td><td data-label="Default"><code>&quot;default&quot;</code></td><td data-label="What it does">Content follows the fingers, as on a phone.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>touchpad.speed</code></td><td data-label="Type">number, -1 to 1</td><td data-label="Default"><code>0.0</code></td><td data-label="What it does">Touchpad speed from -1 (slowest) to 1 (fastest).</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>touchpad.disable_while_typing</code></td><td data-label="Type">one of <code>default</code>, <code>on</code>, <code>off</code></td><td data-label="Default"><code>&quot;default&quot;</code></td><td data-label="What it does">The touchpad ignores the palm while you type.</td><td data-label="Earlier names"></td></tr></tbody></table></div>
+<h2 id="keystoml">keys.toml <a class="anchor" href="#keystoml" aria-label="Link to this section">#</a></h2>
+<p><code>~/.config/alder/keys.toml</code>. A complete file, every key at its default:</p>
+<pre tabindex="0"><code class="language-toml">[keys]</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th><th scope="col">Earlier names</th></tr></thead><tbody><tr><td data-label="Key"><code>keys</code></td><td data-label="Type">table of key chord, or <code>none</code></td><td data-label="Default">empty</td><td data-label="What it does">Shortcuts that differ from the defaults: a command id and a chord, or "none" to unbind.</td><td data-label="Earlier names"></td></tr></tbody></table></div>
+<h2 id="backuptoml">backup.toml <a class="anchor" href="#backuptoml" aria-label="Link to this section">#</a></h2>
+<p><code>~/.config/alder/backup.toml</code>. A complete file, every key at its default:</p>
+<pre tabindex="0"><code class="language-toml">when_connected = false
+
+[location]
+drive = &quot;&quot;
+volume = 0
+folder = &quot;&quot;
+
+[exclude]
+rules = [&quot;caches&quot;, &quot;trash&quot;, &quot;tagged_cache_folders&quot;, &quot;node_modules&quot;, &quot;flatpak_apps&quot;]
+folders = []</code></pre>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th><th scope="col">Earlier names</th></tr></thead><tbody><tr><td data-label="Key"><code>when_connected</code></td><td data-label="Type">true or false</td><td data-label="Default"><code>false</code></td><td data-label="What it does">Back up when the drive is connected.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>location.drive</code></td><td data-label="Type">text</td><td data-label="Default"><code>&quot;&quot;</code></td><td data-label="What it does">The drive that holds the backup: its filesystem UUID, as <code>lsblk -f</code> shows it (or <code>id:</code> and the drive's own number in hex when it has none). Empty: none chosen.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>location.volume</code></td><td data-label="Type">whole number, 0 or more</td><td data-label="Default"><code>0</code></td><td data-label="What it does">Replaced by <code>location.drive</code>; an old file with this number is read once and rewritten (0: none chosen).</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>location.folder</code></td><td data-label="Type">path (empty means none)</td><td data-label="Default"><code>&quot;&quot;</code></td><td data-label="What it does">The folder on that drive, from the drive's own root (empty: none chosen).</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>exclude.rules</code></td><td data-label="Type">list of one of <code>caches</code>, <code>trash</code>, <code>tagged_cache_folders</code>, <code>node_modules</code>, <code>flatpak_apps</code></td><td data-label="Default"><code>[&quot;caches&quot;, &quot;trash&quot;, &quot;tagged_cache_folders&quot;, &quot;node_modules&quot;, &quot;flatpak_apps&quot;]</code></td><td data-label="What it does">What is left out of the backup, by rule.</td><td data-label="Earlier names"></td></tr><tr><td data-label="Key"><code>exclude.folders</code></td><td data-label="Type">list of path (empty means none)</td><td data-label="Default"><code>[]</code></td><td data-label="What it does">Folders of your own to leave out, from your home folder (such as "/Videos").</td><td data-label="Earlier names"></td></tr></tbody></table></div>
+<h2 id="derived-files">Derived files <a class="anchor" href="#derived-files" aria-label="Link to this section">#</a></h2>
+<p>Alder writes these from your settings. Keep the settings, not these.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">File or key</th><th scope="col">Format</th><th scope="col">From</th><th scope="col">Alder owns</th></tr></thead><tbody><tr><td data-label="File or key"><code>~/.config/gtk-4.0/gtk.css</code></td><td data-label="Format">CSS</td><td data-label="From">appearance: accent</td><td data-label="Alder owns">whole file</td></tr><tr><td data-label="File or key"><code>~/.config/gtk-3.0/gtk.css</code></td><td data-label="Format">CSS</td><td data-label="From">appearance: style, accent</td><td data-label="Alder owns">whole file</td></tr><tr><td data-label="File or key"><code>~/.config/gtk-4.0/settings.ini</code></td><td data-label="Format">INI</td><td data-label="From">appearance: style, icon_theme, fonts.<em>, cursor.</em>; desk: windows.buttons_*</td><td data-label="Alder owns">whole file</td></tr><tr><td data-label="File or key"><code>~/.config/gtk-3.0/settings.ini</code></td><td data-label="Format">INI</td><td data-label="From">appearance: style, icon_theme, fonts.<em>, cursor.</em>; desk: windows.buttons_*</td><td data-label="Alder owns">whole file</td></tr><tr><td data-label="File or key"><code>~/.local/share/color-schemes/AlderLight.colors</code></td><td data-label="Format">INI</td><td data-label="From">appearance: accent</td><td data-label="Alder owns">whole file</td></tr><tr><td data-label="File or key"><code>~/.local/share/color-schemes/AlderDark.colors</code></td><td data-label="Format">INI</td><td data-label="From">appearance: accent</td><td data-label="Alder owns">whole file</td></tr><tr><td data-label="File or key"><code>kdeglobals [General] font, menuFont, toolBarFont, fixed; [WM] activeFont, inactiveFont</code></td><td data-label="Format">INI</td><td data-label="From">appearance: fonts.interface, fonts.monospace</td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>kdeglobals [General] XftAntialias, XftHintStyle</code></td><td data-label="Format">INI</td><td data-label="From">appearance: fonts.antialiasing, fonts.hinting</td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>kdeglobals [Icons] Theme</code></td><td data-label="Format">INI</td><td data-label="From">appearance: icon_theme</td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>kcminputrc [Mouse] cursorTheme, cursorSize</code></td><td data-label="Format">INI</td><td data-label="From">appearance: cursor.theme, cursor.size</td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>kcminputrc [Keyboard] RepeatDelay, RepeatRate</code></td><td data-label="Format">INI</td><td data-label="From">input: keyboard.repeat_delay, keyboard.repeat_rate</td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>kxkbrc [Layout] Use, LayoutList, VariantList, Options</code></td><td data-label="Format">INI</td><td data-label="From">input: keyboard.layouts, keyboard.switch</td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>kwinrc [org.kde.kdecoration2] ButtonsOnLeft, ButtonsOnRight</code></td><td data-label="Format">INI</td><td data-label="From">desk: windows.buttons_left, windows.buttons_right</td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>kwinrc [Windows] FocusPolicy, TitlebarDoubleClickCommand, CommandTitlebarWheel</code></td><td data-label="Format">INI</td><td data-label="From">desk: windows.focus, windows.double_click, windows.middle_click</td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>kwinrc [Windows] ElectricBorderMaximize, ElectricBorderTiling</code></td><td data-label="Format">INI</td><td data-label="From">desk: windows.snapping</td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>gsettings org.gnome.desktop.interface color-scheme, gtk-theme, accent-color</code></td><td data-label="Format">GSettings</td><td data-label="From">appearance: style, accent</td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>gsettings org.gnome.desktop.interface font-name, document-font-name, monospace-font-name, icon-theme, cursor-theme, cursor-size</code></td><td data-label="Format">GSettings</td><td data-label="From">appearance: fonts.<em>, icon_theme, cursor.</em></td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>gsettings org.gnome.desktop.wm.preferences button-layout</code></td><td data-label="Format">GSettings</td><td data-label="From">desk: windows.buttons_left, windows.buttons_right</td><td data-label="Alder owns">named keys</td></tr><tr><td data-label="File or key"><code>KWin InputDevice properties (pointer and touchpad, live, per device)</code></td><td data-label="Format">D-Bus</td><td data-label="From">input: pointer.<em>, touchpad.</em></td><td data-label="Alder owns">named keys</td></tr></tbody></table></div>
+<p><code>alder-config derived</code> prints this table.</p>
+<h2 id="what-is-not-here">What is not here <a class="anchor" href="#what-is-not-here" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Default apps</strong> are <code>~/.config/mimeapps.list</code>.</li><li><strong>Startup apps</strong> are <code>~/.config/autostart/*.desktop</code>.</li><li><strong>Displays</strong> (arrangement, scale, refresh rate) are KScreen's.</li><li><strong>Networks, paired devices, sound devices and power profiles</strong> belong to NetworkManager, BlueZ, PipeWire and power-profiles-daemon; Settings talks to them.</li><li><strong>State</strong> such as window sizes, recent files and history is not configuration and is not kept here.</li></ul>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/appearance/" rel="prev"><span>Previous</span>Wallpaper and appearance</a><a class="next" href="/docs/design/" rel="next"><span>Next</span>Design language</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/configuration.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+</main>
+<nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#appearancetoml">appearance.toml</a></li><li class="l2"><a href="#desktoml">desk.toml</a></li><li class="l2"><a href="#inputtoml">input.toml</a></li><li class="l2"><a href="#keystoml">keys.toml</a></li><li class="l2"><a href="#backuptoml">backup.toml</a></li><li class="l2"><a href="#derived-files">Derived files</a></li><li class="l2"><a href="#what-is-not-here">What is not here</a></li></ul></nav>
+</div>
+<div class="wrap">
+  <footer>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
+    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
+  </footer>
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/search.js" defer></script>
+
+</body>
+</html>
