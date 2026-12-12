@@ -9,7 +9,7 @@ Design language v3 was approved by the owner on 10 December 2026. It is written 
 
 ## The language in a paragraph
 
-Quiet by default: nothing moves, badges or glows unless it carries information you asked for, and the accent means "you are here". One docked taskbar along the bottom edge, in the order people know: the launcher and the workspaces, then the apps, then status and the clock. A launcher in the middle of the screen. Quick settings above the status icons, and the notifications and calendar behind the clock. Set in Inter, light by default, with four dark palettes and seven accents to choose from.
+Quiet by default: nothing moves, badges or glows unless it carries information you asked for, and the accent means "you are here". One docked taskbar along the bottom edge, in the order people know: the launcher and the workspaces, then the apps, then status and the clock. A launcher in the middle of the screen. Quick settings above the status icons, and the notifications and calendar behind the clock. Set in Inter, light by default, with one dark theme and seven accents to choose from.
 
 {{shot 02-desk}}
 
@@ -46,9 +46,8 @@ Opened by the Alder mark or by `Super`. A full-screen grid of the same apps is o
 
 ## Light and dark
 
-Light is the hero. Dark comes in four palettes, none of them green: warm charcoal (the default), graphite, blue-black and true dark.
+Light is the hero. Dark is one theme, warm charcoal, and none of it is green.
 
-{{shot 09-dark-options}}
 
 {{shot 10-desk-dark}}
 

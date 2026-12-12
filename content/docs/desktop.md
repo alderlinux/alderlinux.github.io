@@ -18,7 +18,7 @@ The desktop is one docked taskbar along the bottom edge, a launcher in the middl
 | [Launcher](/docs/launcher/) | A search panel in the middle of the screen, and a full-screen grid of apps. |
 | [Quick settings](/docs/quick-settings/) | Wi-Fi, Bluetooth, night light, dark style, power mode, brightness, volume and the music that is playing. |
 | [Notifications](/docs/notifications/) | Toasts, the notification centre and the calendar. |
-| [Wallpaper and appearance](/docs/appearance/) | Light and dark, the four dark palettes, the accents, frost and the wallpaper. |
+| [Wallpaper and appearance](/docs/appearance/) | Light and dark, the accents, frost and the wallpaper. |
 
 ## The overview
 
