@@ -19,7 +19,7 @@ The rule that shapes everything: **Alder owns what the user sees, touches and fe
 | Alder's apps | GTK 4 and libadwaita, in Rust | Groves, Settings, Welcome, the update interface | [GTK shell]({{rfcs}}/2026-12-10-gtk-shell.md) |
 | Look across toolkits | One generator and one writer; colours, fonts, icons and cursors for other people's apps | The theme bridges and the appearance service | [Theming tiers]({{rfcs}}/2026-12-10-theming-tiers.md) |
 | Hardware | NVIDIA and proprietary Wi-Fi and Bluetooth drivers, in the one image (in progress) | Packaging and defaults |
-| Apps | Flatpaks from Flathub; Bazaar as the store; Ghostty as the terminal; GNOME's everyday apps | Curation and defaults | [Default apps]({{rfcs}}/2026-12-10-default-apps.md) |
+| Apps | Flatpaks from Flathub; Bazaar as the store; Alder Terminal as the terminal; GNOME's everyday apps | Curation and defaults | [Default apps]({{rfcs}}/2026-12-10-default-apps.md) |
 | Development | Groves, built into the image, on rootless Podman | The Groves app | [Groves]({{rfcs}}/2026-12-10-groves.md) |
 | Finish | Named reference machines, budgets, golden samples | The polish programme | [Polish programme]({{rfcs}}/2026-12-10-polish-programme.md) |
 

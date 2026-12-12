@@ -14,7 +14,7 @@ This page is the way in. The how-to is [CONTRIBUTING.md]({{repo}}/blob/main/CONT
 | Report something broken, wrong or regressed | a [bug report]({{repo}}/issues/new?template=bug_report.yml) |
 | Propose a capability or a change in behaviour | a [feature or design proposal]({{repo}}/issues/new?template=feature_request.yml) |
 | Implement something | a pull request that links an `accepted` issue or an accepted [RFC]({{rfcs}}/README.md) |
-| Report a problem in KWin, Plasma, GTK, Fedora, Ghostty or an app | that project's tracker. Alder fixes upstream first. |
+| Report a problem in KWin, Plasma, GTK, Fedora or an app | that project's tracker. Alder fixes upstream first. |
 
 ## How work is decided
 
