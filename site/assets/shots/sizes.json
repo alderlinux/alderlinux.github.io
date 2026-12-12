@@ -577,5 +577,29 @@
  "18h-files-extract-damaged-dark": {
   "width": 1920,
   "height": 1200
+ },
+ "19-lock-screen": {
+  "width": 1920,
+  "height": 1200
+ },
+ "19b-lock-screen-wrong-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "19c-login-screen": {
+  "width": 1920,
+  "height": 1200
+ },
+ "19d-login-screen-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "19e-lock-screen-states": {
+  "width": 1920,
+  "height": 1200
+ },
+ "19f-login-screen-controls": {
+  "width": 1920,
+  "height": 1200
  }
 }
