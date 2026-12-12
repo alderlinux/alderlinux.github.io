@@ -545,5 +545,37 @@
  "15z-files-share-problems": {
   "width": 1920,
   "height": 1400
+ },
+ "18-files-compress-menu": {
+  "width": 1920,
+  "height": 1200
+ },
+ "18b-files-compress-dialog": {
+  "width": 1920,
+  "height": 1200
+ },
+ "18c-files-compress-progress-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "18d-files-extract-menu": {
+  "width": 1920,
+  "height": 1200
+ },
+ "18e-files-extract-progress": {
+  "width": 1920,
+  "height": 1200
+ },
+ "18f-files-extract-conflict-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "18g-files-extract-password": {
+  "width": 1920,
+  "height": 1200
+ },
+ "18h-files-extract-damaged-dark": {
+  "width": 1920,
+  "height": 1200
  }
 }
