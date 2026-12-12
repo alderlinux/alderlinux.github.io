@@ -33,7 +33,7 @@ The gates and their evidence are tracked in the [gate issues]({{repo}}/issues?q=
 - The styled shell: the taskbar's look, frost, previews, workspaces, and the theme for other people's apps.
 - Gates 3 (lock and login), 4 (a KWin effect) and 5 (the text lab).
 - An installer, signed images, Alder's Settings and Welcome.
-- Groves inside the image. [Groves](/docs/groves/) is specified and in development in [its own repository](https://github.com/alderlinux/groves).
+- Groves inside the image. [Groves](/docs/groves/) is specified and in development in [the Alder repository](https://github.com/alderlinux/alder/tree/main/apps/groves).
 - **In progress:** NVIDIA and proprietary Wi-Fi and Bluetooth drivers in the image, so hardware works with nothing to install. Not landed yet.
 
 ## How to follow progress
