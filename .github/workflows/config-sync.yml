@@ -1,0 +1,28 @@
+name: config-sync
+
+# The configuration reference is built from alder's generated docs/reference/configuration.md.
+# This fails, once a day and on demand, when alder's page has moved on and this site's copy has not:
+# run `python3 tools/sync-config.py ../alder`, then `python3 tools/build.py`, and open a pull request.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  config-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: site
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: alderlinux/alder
+          path: alder
+          sparse-checkout: docs/reference
+          persist-credentials: false
+      - run: python3 site/tools/sync-config.py alder --check
