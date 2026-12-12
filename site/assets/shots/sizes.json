@@ -31,19 +31,11 @@
   "width": 1920,
   "height": 1200
  },
- "09-dark-options": {
-  "width": 1920,
-  "height": 1200
- },
  "10-desk-dark": {
   "width": 1920,
   "height": 1200
  },
  "10b-quick-settings-dark": {
-  "width": 1920,
-  "height": 1200
- },
- "13-settings-appearance": {
   "width": 1920,
   "height": 1200
  },
@@ -59,15 +51,7 @@
   "width": 1920,
   "height": 1200
  },
- "01-design-language": {
-  "width": 1920,
-  "height": 1200
- },
  "06b-toast": {
-  "width": 1920,
-  "height": 1200
- },
- "13b-settings-appearance-dark": {
   "width": 1920,
   "height": 1200
  },
@@ -254,10 +238,6 @@
   "width": 1920,
   "height": 1200
  },
- "16d-terminal-settings": {
-  "width": 1920,
-  "height": 1200
- },
  "16e-terminal-palette": {
   "width": 1920,
   "height": 1200
@@ -291,6 +271,22 @@
   "height": 1200
  },
  "15f-files-palette-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13-settings-appearance": {
+  "width": 1920,
+  "height": 1200
+ },
+ "01-design-language": {
+  "width": 1920,
+  "height": 1200
+ },
+ "13b-settings-appearance-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "16d-terminal-settings": {
   "width": 1920,
   "height": 1200
  }
