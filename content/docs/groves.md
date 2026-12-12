@@ -7,7 +7,7 @@ A **grove** is a development environment: its own Linux (Ubuntu, Fedora, Arch or
 
 **Groves** is the app that makes this a product instead of a set of commands. Each grove is a card with the two things people do most, open a terminal in it and open VS Code attached to it, plus its state, size, an update button, a way to rebuild it without losing work, and a way to delete it.
 
-> **Groves 0.1 is built.** The screenshots below are of the real app, running on Linux. It is not in an Alder image yet. The source, the design specification and what runs so far are in [the Groves repository](https://github.com/alderlinux/groves).
+> **Groves 0.1 is built.** The screenshots below are of the real app, running on Linux. It is not in an Alder image yet. The source, the design specification and what runs so far are in [the Groves source in the Alder repository](https://github.com/alderlinux/alder/tree/main/apps/groves).
 
 ## Screenshots
 
@@ -44,4 +44,4 @@ The plan is on the [roadmap](/docs/roadmap/#groves).
 
 - [Groves RFC]({{rfcs}}/2026-12-10-groves.md) and [engine RFC]({{rfcs}}/2026-12-10-groves-engine.md)
 - [The design specification]({{designsrc}}/groves.md)
-- [Groves repository](https://github.com/alderlinux/groves)
+- [Groves source](https://github.com/alderlinux/alder/tree/main/apps/groves)
