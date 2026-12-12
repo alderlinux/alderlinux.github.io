@@ -393,6 +393,24 @@
      "alt": "Design mockup of a Files dialog asking for the password of an archive, with an error under the field."},
     {"id": "18h-files-extract-damaged-dark", "title": "Files: a damaged archive",
      "caption": "A damaged archive keeps what it could extract and says what was lost and what to do.",
-     "alt": "Design mockup in warm charcoal of a Files dialog saying an archive is damaged, how many files were extracted and how many could not be read."}
+     "alt": "Design mockup in warm charcoal of a Files dialog saying an archive is damaged, how many files were extracted and how many could not be read."},
+    {"id": "19-lock-screen", "title": "Lock screen",
+     "caption": "The lock screen: the clock in the brand serif, the avatar, one password field and an arrow, over the dimmed wallpaper.",
+     "alt": "Design mockup of the lock screen in the light style: a large serif clock and the date over the wallpaper, and a card with an avatar, a name, a password field and an arrow."},
+    {"id": "19b-lock-screen-wrong-dark", "title": "Lock screen, a wrong password",
+     "caption": "A wrong password, in dark: the field turns red and says so, and keeps its focus.",
+     "alt": "Design mockup in warm charcoal of the lock screen after a wrong password: a red password field with a message under it, and a keyboard layout chip."},
+    {"id": "19c-login-screen", "title": "Login screen",
+     "caption": "The login screen: the lock screen with the session chip and the sleep, restart and shut down buttons.",
+     "alt": "Design mockup of the login screen: the clock, a card with a password field, a session chip at the bottom left and three round power buttons at the bottom right."},
+    {"id": "19d-login-screen-dark", "title": "Login screen, in dark",
+     "caption": "The login screen in dark, with Caps Lock on and the session list open.",
+     "alt": "Design mockup in warm charcoal of the login screen with a Caps Lock warning and the session list open above the session chip."},
+    {"id": "19e-lock-screen-states", "title": "Lock screen: its states",
+     "caption": "The lock screen typing, checking, after a wrong password, and with Caps Lock on.",
+     "alt": "Design mockup of four states of the lock screen: typing, checking, a wrong password and Caps Lock on."},
+    {"id": "19f-login-screen-controls", "title": "Login screen: its controls",
+     "caption": "The session, keyboard layout and power lists of the login screen, and what a theme cannot change.",
+     "alt": "Design mockup of the login screen's session list, layout list and power list, with a note on what a theme cannot change."}
   ]
 }
