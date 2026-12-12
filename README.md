@@ -24,6 +24,7 @@ python3 tools/build.py                           # after editing content/
 python3 tools/check.py                           # what CI runs
 python3 -m http.server --directory site 8000     # then open http://localhost:8000
 python3 tools/sync-design.py ../alder            # after the design changes (needs Pillow, fonttools, brotli)
+python3 tools/sync-config.py ../alder                # after `cargo xtask config-docs` changes the reference
 ```
 
 A new docs page is a new `content/docs/<slug>.md` and a line in `content/nav.json`. In Markdown, `{{shot 08-groves}}` places a mockup from `shots.json`, `{{gallery id id ...}}` places several as a small gallery that enlarges on click (a mockup is labelled a design, a `"kind": "screenshot"` or `"vm"` entry a screenshot), and `{{repo}}`, `{{rfcs}}`, `{{docsrc}}`, `{{designsrc}}` and `{{issues}}` name places in `alderlinux/alder`. Link to the RFCs and issues there rather than copying them: the docs pages summarise and point.
