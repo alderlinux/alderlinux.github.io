@@ -5,7 +5,7 @@ summary: The text editor of the Alder desk: Markdown notes, source files, a pale
 
 The editor is the app for text: notes in Markdown with the rendered page beside the source, source files with a file list and line numbers, and a focus mode that shows one column of prose. One field, the palette, finds a file in the folder, a recent file or a command. Find and replace marks every match. When a file changes on disk while it is open, the editor shows both versions and asks which to keep. Saving a system file says what will be written and asks for administrator rights.
 
-Code editing for projects happens in Visual Studio Code, attached to a [grove](/docs/groves/). Today the text editor in the image is GNOME Text Editor.
+Code editing for projects happens in Visual Studio Code, attached to a [grove](/docs/groves/). Editor is not built yet. The image has no text editor until it ships.
 
 > **A design, not an app.** The editor is drawn in the mockups below and has not been built.
 
