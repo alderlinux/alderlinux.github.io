@@ -289,5 +289,153 @@
  "16d-terminal-settings": {
   "width": 1920,
   "height": 1200
+ },
+ "14f-monitor-memory": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14g-monitor-graphics-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14h-monitor-storage": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14i-monitor-network": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14j-monitor-power-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14k-monitor-startup": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14l-monitor-search": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14m-monitor-all-processes": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14n-monitor-processor-hour": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14o-monitor-memory-day-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14p-monitor-loading": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14q-monitor-groves-down": {
+  "width": 1920,
+  "height": 1200
+ },
+ "14r-monitor-no-results-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15g-files-properties": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15h-files-rename": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15i-files-drag": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15j-files-archive": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15k-files-trash-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15l-files-recents": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15m-files-starred-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15n-files-network": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15o-files-network-failed-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15p-files-network-lost": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15q-files-empty": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15r-files-phone-locked": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15s-files-phone-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15t-files-narrow": {
+  "width": 1920,
+  "height": 1200
+ },
+ "15u-files-open-with-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17h-editor-folder": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17i-editor-menu": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17j-editor-preferences-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17k-editor-read-only": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17l-editor-large-file": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17m-editor-binary-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17n-editor-encoding": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17o-editor-split-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "17p-editor-save-failed": {
+  "width": 1920,
+  "height": 1200
  }
 }

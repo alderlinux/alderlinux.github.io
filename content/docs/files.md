@@ -9,4 +9,4 @@ Today the file manager in the image is GNOME Files.
 
 > **A design, not an app.** Files is drawn in the mockups below and has not been built.
 
-{{gallery 15-files-home 15b-files-project-list 15c-files-grove-dark 15d-files-copy-conflict 15e-files-search 15f-files-palette-dark}}
+{{gallery 15-files-home 15b-files-project-list 15c-files-grove-dark 15d-files-copy-conflict 15e-files-search 15f-files-palette-dark 15g-files-properties 15h-files-rename 15i-files-drag 15j-files-archive 15k-files-trash-dark 15l-files-recents 15m-files-starred-dark 15n-files-network 15o-files-network-failed-dark 15p-files-network-lost 15q-files-empty 15r-files-phone-locked 15s-files-phone-dark 15t-files-narrow 15u-files-open-with-dark}}

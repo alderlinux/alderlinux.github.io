@@ -9,4 +9,4 @@ Code editing for projects happens in Visual Studio Code, attached to a [grove](/
 
 > **A design, not an app.** The editor is drawn in the mockups below and has not been built.
 
-{{gallery 17-editor 17b-editor-code-dark 17c-editor-palette 17d-editor-changed-on-disk 17e-editor-system-file-dark 17f-editor-find-dark 17g-editor-focus}}
+{{gallery 17-editor 17b-editor-code-dark 17c-editor-palette 17d-editor-changed-on-disk 17e-editor-system-file-dark 17f-editor-find-dark 17g-editor-focus 17h-editor-folder 17i-editor-menu 17j-editor-preferences-dark 17k-editor-read-only 17l-editor-large-file 17m-editor-binary-dark 17n-editor-encoding 17o-editor-split-dark 17p-editor-save-failed}}
