@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What works out of the box · Alder Linux</title>
+<meta name="description" content="What is already in the Alder image on the first boot: codecs, drivers, firmware, file systems, printing, Bluetooth, sharing and fonts.">
+<link rel="canonical" href="https://alderlinux.dev/docs/out-of-the-box/">
+<meta property="og:title" content="What works out of the box · Alder Linux">
+<meta property="og:description" content="What is already in the Alder image on the first boot: codecs, drivers, firmware, file systems, printing, Bluetooth, sharing and fonts.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alderlinux.dev/docs/out-of-the-box/">
+<meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
+      Alder Linux
+    </a>
+    <nav aria-label="Site">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a class="opt" href="/docs/apps/">Apps</a>
+      <a class="opt" href="/docs/roadmap/">Roadmap</a>
+      <a class="opt" href="/docs/design/">Design</a>
+      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap docs">
+<input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
+<label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
+<aside class="sidebar">
+<form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
+<nav class="side" id="docnav" aria-label="Documentation">
+<details class="side-group" open><summary class="side-title">Alder</summary><ul>
+<li><a href="/docs/">Overview</a></li>
+<li><a href="/docs/status/">Status</a></li>
+<li><a href="/docs/roadmap/">Roadmap</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/out-of-the-box/" aria-current="page">What works out of the box</a></li>
+<li><a href="/docs/architecture/">Architecture</a></li>
+<li><a href="/docs/updates/">Updates and rollback</a></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">App suite</summary><ul>
+<li><a href="/docs/apps/">App suite</a><ul class="sub"><li><a href="/docs/groves/">Groves</a></li><li><a href="/docs/files/">Files</a></li><li><a href="/docs/terminal/">Terminal</a></li><li><a href="/docs/editor/">Editor</a></li><li><a href="/docs/monitor/">Monitor</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Desktop</summary><ul>
+<li><a href="/docs/desktop/">Desktop</a><ul class="sub"><li><a href="/docs/taskbar/">Taskbar</a></li><li><a href="/docs/launcher/">Launcher</a></li><li><a href="/docs/quick-settings/">Quick settings</a></li><li><a href="/docs/notifications/">Notifications</a></li><li><a href="/docs/appearance/">Wallpaper and appearance</a></li></ul></li>
+</ul></details>
+<details class="side-group" open><summary class="side-title">Project</summary><ul>
+<li><a href="/docs/design/">Design language</a></li>
+<li><a href="/docs/contributing/">Contributing</a></li>
+<li><a href="/docs/licences/">Licences and trademarks</a></li>
+</ul></details>
+</nav>
+</aside>
+<main id="main" class="doc" tabindex="-1">
+<p class="crumbs"><a href="/docs/">Docs</a> / Alder</p>
+<h1>What works out of the box</h1>
+<p class="summary">What is already in the Alder image on the first boot: codecs, drivers, firmware, file systems, printing, Bluetooth, sharing and fonts.</p>
+<p>Alder is one image, and the image has no package manager. Everything below is in it, and nothing needs installing or configuring on the first boot. The list is checked by the image's tests; what needs a real device (a printer, a phone, a graphics card) has not yet run on real machines, because nothing has. See <a href="/docs/status/">status</a>.</p>
+<h2 id="video-and-audio">Video and audio <a class="anchor" href="#video-and-audio" aria-label="Link to this section">#</a></h2>
+<ul><li>H.264, H.265, AV1, VP9, AAC, MP3, Opus, AC-3 and the other common formats play, in the apps that come with Alder and in Flatpak apps.</li><li>Hardware video decoding and encoding for AMD, Intel and NVIDIA graphics.</li><li>Bluetooth audio in SBC, AAC, aptX, LDAC and LC3, and headset calls.</li></ul>
+<h2 id="pictures">Pictures <a class="anchor" href="#pictures" aria-label="Link to this section">#</a></h2>
+<ul><li>HEIC from an iPhone, AVIF, JPEG XL and WebP open, and show as thumbnails.</li></ul>
+<h2 id="drives-archives-and-phones">Drives, archives and phones <a class="anchor" href="#drives-archives-and-phones" aria-label="Link to this section">#</a></h2>
+<ul><li>NTFS, exFAT, FAT, UDF and HFS+ drives mount, and so do SMB, NFS and SSH folders.</li><li>7z, RAR, zip, tar and the other common archives open.</li><li>Android phones appear over MTP, iPhones over Apple's protocol, and cameras over PTP.</li></ul>
+<h2 id="printers-and-scanners">Printers and scanners <a class="anchor" href="#printers-and-scanners" aria-label="Link to this section">#</a></h2>
+<ul><li>Network and USB printers that print without a driver are found and added by themselves.</li><li>Drivers for the others: Gutenprint, HP and Foomatic.</li><li>Network scanners are found without a driver.</li><li><code>.local</code> names resolve.</li></ul>
+<h2 id="sharing">Sharing <a class="anchor" href="#sharing" aria-label="Link to this section">#</a></h2>
+<ul><li>A folder can be shared on the local network with Windows, macOS and Linux machines. Windows lists the computer under Network.</li><li>Nothing listens until a folder is shared.</li></ul>
+<h2 id="hardware">Hardware <a class="anchor" href="#hardware" aria-label="Link to this section">#</a></h2>
+<ul><li>NVIDIA and Broadcom Wi-Fi drivers, and firmware for Wi-Fi, Bluetooth, graphics and audio from Intel, AMD, Realtek, MediaTek, Qualcomm, Atheros and Broadcom.</li><li>Firmware updates from the makers, through fwupd.</li><li>Power profiles, thermal management and compressed memory swap.</li><li>VPN (OpenVPN, WireGuard, OpenConnect, L2TP, PPTP) and mobile broadband.</li></ul>
+<h2 id="fonts">Fonts <a class="anchor" href="#fonts" aria-label="Link to this section">#</a></h2>
+<ul><li>Noto, including Chinese, Japanese and Korean, and colour emoji.</li><li>Documents set in Arial, Times New Roman, Courier New, Calibri and Cambria keep their layout, using metric-compatible fonts.</li></ul>
+<h2 id="not-yet">Not yet <a class="anchor" href="#not-yet" aria-label="Link to this section">#</a></h2>
+<ul><li>Settings pages for Bluetooth (pairing, and sending and receiving files), sharing, printers and firmware. The services run; the pages are <a href="https://github.com/alderlinux/alder/issues/585">planned</a>.</li><li>Sharing from Files, which is <a href="https://github.com/alderlinux/alder/issues/584">planned</a>.</li><li>Typing Chinese, Japanese, Korean and Indic scripts.</li></ul>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/faq/" rel="prev"><span>Previous</span>FAQ</a><a class="next" href="/docs/architecture/" rel="next"><span>Next</span>Architecture</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/out-of-the-box.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+</main>
+<nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#video-and-audio">Video and audio</a></li><li class="l2"><a href="#pictures">Pictures</a></li><li class="l2"><a href="#drives-archives-and-phones">Drives, archives and phones</a></li><li class="l2"><a href="#printers-and-scanners">Printers and scanners</a></li><li class="l2"><a href="#sharing">Sharing</a></li><li class="l2"><a href="#hardware">Hardware</a></li><li class="l2"><a href="#fonts">Fonts</a></li><li class="l2"><a href="#not-yet">Not yet</a></li></ul></nav>
+</div>
+<div class="wrap">
+  <footer>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
+    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
+  </footer>
+</div>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/search.js" defer></script>
+
+</body>
+</html>
