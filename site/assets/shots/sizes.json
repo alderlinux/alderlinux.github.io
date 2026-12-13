@@ -601,5 +601,29 @@
  "19f-login-screen-controls": {
   "width": 1920,
   "height": 1200
+ },
+ "20-files-trust-new-host": {
+  "width": 1920,
+  "height": 1200
+ },
+ "20b-files-trust-key-changed": {
+  "width": 1920,
+  "height": 1200
+ },
+ "20c-files-trust-certificate": {
+  "width": 1920,
+  "height": 1200
+ },
+ "20d-files-trust-new-host-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "20e-files-trust-key-changed-dark": {
+  "width": 1920,
+  "height": 1200
+ },
+ "20f-files-trust-certificate-dark": {
+  "width": 1920,
+  "height": 1200
  }
 }

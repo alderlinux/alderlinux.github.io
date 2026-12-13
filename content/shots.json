@@ -411,6 +411,24 @@
      "alt": "Design mockup of four states of the lock screen: typing, checking, a wrong password and Caps Lock on."},
     {"id": "19f-login-screen-controls", "title": "Login screen: its controls",
      "caption": "The session, keyboard layout and power lists of the login screen, and what a theme cannot change.",
-     "alt": "Design mockup of the login screen's session list, layout list and power list, with a note on what a theme cannot change."}
+     "alt": "Design mockup of the login screen's session list, layout list and power list, with a note on what a theme cannot change."},
+    {"id": "20-files-trust-new-host", "title": "Files: an unknown computer",
+     "caption": "Connecting by SSH to a computer Files has not met: its fingerprint to check, then Cancel, Always trust or Connect.",
+     "alt": "Design mockup of a Files dialog asking whether to connect to a computer for the first time, showing its name, address and SHA256 fingerprint with a Copy button."},
+    {"id": "20b-files-trust-key-changed", "title": "Files: a changed key",
+     "caption": "The computer's key is not the one Files remembers: both shown, no default answer, and Cancel apart from the two that go on.",
+     "alt": "Design mockup of a Files dialog saying the key for a computer has changed, with the remembered and the new fingerprints and three buttons, none of them highlighted."},
+    {"id": "20c-files-trust-certificate", "title": "Files: a certificate that is not trusted",
+     "caption": "A server whose certificate nobody trusted signed: who it says it is, who signed it, until when, and its fingerprint.",
+     "alt": "Design mockup of a Files dialog about a server certificate that is not trusted, with the server's name, who signed it, its expiry date and fingerprint."},
+    {"id": "20d-files-trust-new-host-dark", "title": "Files in dark: an unknown computer",
+     "caption": "The unknown-computer question in warm charcoal.",
+     "alt": "Design mockup in warm charcoal of the Files dialog for connecting to a computer for the first time."},
+    {"id": "20e-files-trust-key-changed-dark", "title": "Files in dark: a changed key",
+     "caption": "The changed-key question in warm charcoal.",
+     "alt": "Design mockup in warm charcoal of the Files dialog saying a computer's key has changed."},
+    {"id": "20f-files-trust-certificate-dark", "title": "Files in dark: a certificate that is not trusted",
+     "caption": "The untrusted-certificate question in warm charcoal.",
+     "alt": "Design mockup in warm charcoal of the Files dialog about a server certificate that is not trusted."}
   ]
 }
