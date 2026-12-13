@@ -15,6 +15,8 @@
   var img = dialog.querySelector(".lb-img");
   var caption = dialog.querySelector(".lb-caption");
   var count = dialog.querySelector(".lb-count");
+  var full = document.createElement("a");
+  full.textContent = "Full size";
   var index = 0;
 
   function show(i) {
@@ -29,13 +31,15 @@
     tag.className = "tag";
     tag.textContent = a.dataset.tag;
     caption.appendChild(tag);
-    caption.appendChild(document.createTextNode(" " + a.dataset.caption));
+    caption.appendChild(document.createTextNode(" " + a.dataset.caption + " "));
+    full.href = a.dataset.full;
+    caption.appendChild(full);
     count.textContent = (index + 1) + " of " + links.length;
   }
   links.forEach(function (a, i) {
     a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-     
       show(i);
       dialog.showModal();
       dialog.querySelector(".lb-close").focus();

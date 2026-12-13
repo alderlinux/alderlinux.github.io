@@ -224,15 +224,16 @@ footer a { color: var(--ink-2); }
 .thumb a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .thumb picture { display: block; }
 .thumb img { display: block; width: 100%; height: auto; }
-.thumb figcaption { margin-top: 8px; font-size: 13.5px; line-height: 1.45; }
+.thumb figcaption { margin-top: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
 .thumb figcaption b { color: var(--ink); font-weight: 600; }
 dialog.lightbox { width: min(96vw, 1500px); max-width: none; max-height: 96vh; padding: 12px 14px 14px; border: 1px solid var(--hairline-strong); border-radius: var(--r-window); background: var(--paper-raised); color: var(--ink); box-shadow: var(--shadow-window); overflow: auto; }
 dialog.lightbox::backdrop { background: var(--scrim); }
 .lb-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.lb-count { flex: 1; color: var(--ink-3); font-size: 14px; }
+.lb-count { flex: 1; color: var(--ink-2); font-size: 14px; }
 .lb-bar button { font: inherit; font-size: 14.5px; border: 0; cursor: pointer; color: var(--ink); background: var(--fill-2); height: 38px; min-width: 38px; padding: 0 14px; border-radius: var(--r-pill); }
 .lb-bar button:hover { background: var(--fill-3); }
 .lb-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lb-img { display: block; width: 100%; height: auto; max-height: calc(96vh - 130px); object-fit: contain; border-radius: var(--r-card); }
 .lb-caption { margin: 10px 2px 0; font-size: 14px; color: var(--ink-2); }
+.lb-caption a { white-space: nowrap; }
 .lb-caption .tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: var(--r-chip); background: var(--fill-2); font-weight: 560; font-size: 12.5px; }

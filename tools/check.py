@@ -105,7 +105,7 @@ def main() -> int:
     # budgets
     def gz(*names):
         return sum(len(gzip.compress((SITE / n).read_bytes(), 9)) for n in names)
-    weight = gz("index.html", "assets/site.css", "assets/tokens.css", "assets/site.js", "assets/slider.js")
+    weight = gz("index.html", "assets/site.css", "assets/tokens.css", "assets/site.js", "assets/slider.js", "assets/gallery.js")
     if weight > PAGE_BUDGET:
         problems.append(f"homepage HTML+CSS+JS is {weight} bytes gzipped, over {PAGE_BUDGET}")
     first = (SITE / "assets/shots/02-desk-1440.avif").stat().st_size

@@ -347,9 +347,11 @@ FOOTER = f"""<div class="wrap">
 
 def build_home(shots: dict[str, dict]) -> str:
     body = subst((CONTENT / "home.html").read_text(encoding="utf-8")).replace("{{slider}}", slider(shots))
+    body = re.sub(r"\{\{gallery ([\w -]+)\}\}", lambda m: gallery(m.group(1).split(), shots), body)
     return (head("Alder Linux: a calm, coherent Linux desktop", DESCRIPTION, "/")
             + header("home") + "<main id=\"main\" tabindex=\"-1\">\n" + body + "\n</main>\n" + FOOTER
-            + '<script src="/assets/slider.js" defer></script>\n</body>\n</html>\n')
+            + '<script src="/assets/slider.js" defer></script>\n'
+            + '<script src="/assets/gallery.js" defer></script>\n</body>\n</html>\n')
 
 
 def parse_front(text: str) -> tuple[dict[str, str], str]:

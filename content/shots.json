@@ -1,5 +1,5 @@
 {
-  "_comment": "Mockups of design v3, by file stem in alderlinux/alder design/mockups/, and screenshots of Groves (\"kind\": \"screenshot\", \"from\": \"groves\", \"file\" the PNG in groves docs/screenshots). 'slider' ones are on the homepage, in this order; the rest are only in the design gallery. Every picture is a mockup, and the alt text and caption say so.",
+  "_comment": "Mockups come from design/mockups. Screenshots name their kind, source folder and PNG stem. The apps source is docs/evidence/apps at alderlinux/alder f1af6307a4a6398253bb6f5969b0f11b9cef349f. The slider uses only the designs marked slider, in order.",
   "shots": [
     {"id": "02-desk", "slider": true, "title": "The desk",
      "caption": "The desk, in the light style: one taskbar along the bottom edge and Alder's own wallpaper.",
@@ -429,6 +429,24 @@
      "alt": "Design mockup in warm charcoal of the Files dialog saying a computer's key has changed."},
     {"id": "20f-files-trust-certificate-dark", "title": "Files in dark: a certificate that is not trusted",
      "caption": "The untrusted-certificate question in warm charcoal.",
-     "alt": "Design mockup in warm charcoal of the Files dialog about a server certificate that is not trusted."}
+     "alt": "Design mockup in warm charcoal of the Files dialog about a server certificate that is not trusted."},
+    {"id": "files-home-light", "kind": "screenshot", "from": "apps", "file": "files/home-light", "title": "Files · Home",
+     "caption": "Pictures is selected. Two of the four sample groves are running.",
+     "alt": "Screenshot of Files in light mode. Home shows a grid of sample folders and files, with Pictures selected and green dots beside work and rust in the sidebar."},
+    {"id": "files-home-dark", "kind": "screenshot", "from": "apps", "file": "files/home-dark", "title": "Files · Warm charcoal",
+     "caption": "The same Home folder, with the item count for Pictures at the foot of the window.",
+     "alt": "Screenshot of Files in warm charcoal. Pictures is selected in a sample Home folder. The status line shows 1,206 items in Pictures."},
+    {"id": "editor-preview-light", "kind": "screenshot", "from": "apps", "file": "editor/lisbon-preview-light", "title": "Editor · Markdown preview",
+     "caption": "The cursor is on Saturday’s plans. The outline and preview both mark Days.",
+     "alt": "Screenshot of Editor in light mode. A sample note called Lisbon in March appears as Markdown and as a formatted page with a checklist and a table of places to eat."},
+    {"id": "editor-preview-dark", "kind": "screenshot", "from": "apps", "file": "editor/lisbon-preview-dark", "title": "Editor · Warm charcoal",
+     "caption": "The same Lisbon note, with the completed tasks crossed out in the preview.",
+     "alt": "Screenshot of Editor in warm charcoal. The Days heading is marked in the outline and beside the rendered checklist, next to the Markdown source."},
+    {"id": "terminal-search-light", "kind": "screenshot", "from": "apps", "file": "terminal/search-open-light", "title": "Terminal · Search",
+     "caption": "Three panes, with the second of four matches for “warning” selected on the left.",
+     "alt": "Screenshot of Terminal in light mode. A search field and four highlighted matches appear in the left pane of a recorded build session. Two smaller panes are stacked on the right."},
+    {"id": "terminal-search-dark", "kind": "screenshot", "from": "apps", "file": "terminal/search-open-dark", "title": "Terminal · Warm charcoal",
+     "caption": "The same recorded session. Marks along the edge show where the matches are.",
+     "alt": "Screenshot of Terminal in warm charcoal. A copper outline picks out the second warning in the left pane and yellow marks show the match positions."}
   ]
 }

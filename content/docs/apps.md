@@ -1,25 +1,25 @@
 ---
 title: App suite
-summary: The apps that come with Alder, one page each: Groves, Files, Terminal, Editor and Monitor. Groves 0.1 is built; the others are designs.
+summary: Screenshots of Files, Editor, Terminal and Groves, and the designs for Alder’s apps.
 nav: App suite
 ---
 
-The App suite is the set of apps that ship in the Alder image and share its design: one type, one set of colours, one motion. Groves and Monitor are Alder's own; the rest of the desk is chosen, not written.
+Files, Editor and Terminal now run as early GTK apps. Their screenshots show sample data in a headless Wayland session, without the rest of the desktop. Groves runs on Linux. These are development builds, not a release of Alder.
 
-> **What is built.** Groves 0.1 is built, and its pictures here are screenshots of the real app. Every other picture in the suite is a design mockup: the app it shows has not been built yet. Each is labelled.
+{{gallery files-home-light editor-preview-light terminal-search-light groves-all}}
 
 ## The suite
 
-| App | What it is | State |
+Open an app’s page to compare the running build with the design. Files, Terminal and Editor each have screenshots in light and warm charcoal.
+
+| App | What it does | What runs today |
 | --- | --- | --- |
-| [Groves](/docs/groves/) | Development environments, as cards. | Groves 0.1 is built. |
-| [Files](/docs/files/) | The file manager. | Designed; not built. |
-| [Terminal](/docs/terminal/) | Alder Terminal, coming. | Designed; not built. |
-| [Editor](/docs/editor/) | The text editor. | Designed; not built. |
-| [Monitor](/docs/monitor/) | What the computer is doing, by app and by grove. | Designed; not built. |
+| [Groves](/docs/groves/) | Development environments, as cards. | Groves 0.1. |
+| [Files](/docs/files/) | Browse folders and open files. | Local folders, grid and list views. |
+| [Terminal](/docs/terminal/) | Run shells side by side. | Host shells, tabs, splits and search. |
+| [Editor](/docs/editor/) | Write notes and edit code. | Tabs, syntax highlighting, outline and Markdown preview with sample documents. |
+| [Monitor](/docs/monitor/) | See what the computer is doing, by app and by grove. | Design mockups. |
 
 ## The rest of the desk
 
-The everyday apps are GNOME's: Calendar, Calculator, the image and document viewers, the media player and the rest. Apps come from Flathub, and Bazaar is the store. The terminal is Alder Terminal, which is coming; the image has none until it ships. The [default apps RFC]({{rfcs}}/2026-12-10-default-apps.md) lists the set and where each app comes from.
-
-{{gallery 08-groves 14-monitor-overview}}
+[Settings](/docs/settings/) covers the desktop, hardware and accounts. The [default apps RFC]({{rfcs}}/2026-12-10-default-apps.md) describes the plans for the other everyday apps. See [Status](/docs/status/) for what has run in an Alder image.
