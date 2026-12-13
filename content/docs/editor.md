@@ -1,6 +1,6 @@
 ---
 title: Editor
-summary: See a Markdown note in Alder Editor, with a live preview, a clickable outline and independent undo in each tab.
+summary: Preview a Markdown note and follow a Rust function in Alder Editor’s outline.
 ---
 
 Write Markdown in the middle and see the page take shape on the right. Click a heading in the outline to jump to it. As you move through the note, a copper line marks the current section in the preview.
@@ -8,6 +8,14 @@ Write Markdown in the middle and see the page take shape on the right. Click a h
 {{gallery editor-preview-light editor-preview-dark}}
 
 These [headless screenshots]({{repo}}/blob/f1af6307a4a6398253bb6f5969b0f11b9cef349f/docs/evidence/apps/editor/README.md) show a sample note open in the running GTK app. The preview updates as you type. You can hide it, switch tabs and undo edits in each tab separately. [Opening and saving real files]({{issues}}/382) is still in development.
+
+## Find a function
+
+Click a name in the outline to jump to its definition. In this example the cursor is on line 27, inside `apply`. The outline highlights the function and shows where it starts, on line 15.
+
+{{gallery editor-rust-light editor-rust-dark}}
+
+The [running Editor]({{repo}}/blob/9e6693ceee5dd00597692ecb19d7aa29827a640f/docs/evidence/apps/editor/README.md) builds the outline from sample Rust code. It also recognises TOML tables. The `rust` grove is simulated. Choosing **Open folder in VS Code** in this example records the request without starting another app.
 
 ## The design
 

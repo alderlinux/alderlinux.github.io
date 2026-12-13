@@ -7,7 +7,7 @@ Alder is **pre-alpha**, in **Phase 0**. There is no public image to install. The
 
 ## Running apps
 
-[Files](/docs/files/) browses local folders. [Editor](/docs/editor/) shows a live Markdown preview for sample notes. [Terminal](/docs/terminal/) runs host shells in separate panes and searches their output.
+[Files](/docs/files/) browses local folders and shows Git status. [Editor](/docs/editor/) shows a live Markdown preview and a code outline for sample documents. [Terminal](/docs/terminal/) runs host shells in separate panes and searches their output.
 
 The [app screenshots](/docs/apps/) show the running GTK windows with sample data in a headless Wayland session. They do not show an installed desktop. The [capture notes]({{repo}}/tree/f1af6307a4a6398253bb6f5969b0f11b9cef349f/docs/evidence/apps) explain what was tested separately.
 
