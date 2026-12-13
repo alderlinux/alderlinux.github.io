@@ -679,5 +679,41 @@
    960,
    1300
   ]
+ },
+ "files-project-light": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "files-project-dark": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "editor-rust-light": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "editor-rust-dark": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
  }
 }
