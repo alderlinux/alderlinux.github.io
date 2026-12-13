@@ -17,7 +17,7 @@ Open an app’s page to compare the running build with the design. Files, Termin
 | [Groves](/docs/groves/) | Development environments, as cards. | Groves 0.1. |
 | [Files](/docs/files/) | Browse folders and open files. | Local folders, grid and list views, read-only Git status. |
 | [Terminal](/docs/terminal/) | Run shells side by side. | Host shells, tabs, splits and search. |
-| [Editor](/docs/editor/) | Write notes and edit code. | Tabs, syntax highlighting, code outlines and Markdown preview with sample documents. |
+| [Editor](/docs/editor/) | Write notes and edit code. | Tabs, syntax highlighting, code outlines, find and replace, and Markdown preview with sample documents. |
 | [Monitor](/docs/monitor/) | See what the computer is doing, by app and by grove. | Design mockups. |
 
 ## The rest of the desk
