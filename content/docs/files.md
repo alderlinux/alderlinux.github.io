@@ -17,6 +17,14 @@ Open the top folder of a Git checkout to see the branch. In the sample below, `M
 
 These screenshots use a sample project. The buttons don’t open other apps in this example. The [read-only status checks]({{repo}}/blob/974a15b6bfbb4b06ea1e0f40e219b4a66626c383/docs/evidence/apps/files/README.md) also used a temporary local checkout. Large projects may show just the branch instead of an incomplete count.
 
+## Open a folder in its grove
+
+The banner at the top of a grove’s home shows whether it’s running. Right-click a folder or press the Menu key to see where you can open it. Here the menu offers to open `scratch` in Terminal or VS Code inside the `rust` grove.
+
+{{gallery files-grove-light files-grove-dark}}
+
+This [running build]({{repo}}/blob/2856a7837f6c836568b863b4fa915bc1ec88016a/docs/evidence/apps/files/README.md) uses a simulated Groves service. The resource limits and storage figures are examples. Choosing an app records the request without launching it.
+
 ## The design
 
 The mockups also show plans for recent files on Home, search inside files and a choice of what to keep when a copy meets another file with the same name.
