@@ -9,7 +9,7 @@ Not yet. Alder is pre-alpha, in Phase 0. The first image will include [Groves](/
 
 ## Are the pictures screenshots?
 
-No. They are design mockups, labelled as such, and they are the contract for what will be built. A mockup is replaced by a screenshot of the real thing when there is one.
+Check the caption. **Design mockup** shows the intended design. **Screenshot** shows running software, including the [early app builds](/docs/apps/) with sample data. **Screenshot in a VM** shows software running in a virtual machine. None of these means an image is ready to install.
 
 ## Is Alder a new Linux distribution?
 

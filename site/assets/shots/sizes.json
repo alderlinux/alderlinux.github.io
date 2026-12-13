@@ -625,5 +625,59 @@
  "20f-files-trust-certificate-dark": {
   "width": 1920,
   "height": 1200
+ },
+ "files-home-light": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "files-home-dark": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "editor-preview-light": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "editor-preview-dark": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "terminal-search-light": {
+  "width": 1300,
+  "height": 852,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "terminal-search-dark": {
+  "width": 1300,
+  "height": 852,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
  }
 }

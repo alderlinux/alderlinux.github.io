@@ -14,18 +14,21 @@ The website of [Alder Linux](https://github.com/alderlinux/alder), published by 
 | [`site/assets/`](site/assets) | `tokens.css`, the mark, wallpapers and fonts are copied from `alderlinux/alder`'s `design/` folder and must not be edited here; `shots/` holds the optimised mockups. `DESIGN_COMMIT` records the commit they came from. |
 | [`tools/build.py`](tools/build.py) | Content to pages. Standard library only. `--check` reports stale output. |
 | [`tools/check.py`](tools/check.py) | Links, anchors, ids, images, off-origin requests and budgets. Run by CI on every pull request and before every deploy. |
-| [`tools/sync-design.py`](tools/sync-design.py) | Refreshes `site/assets/` from a checkout of `alderlinux/alder`, then runs [`make-images.py`](tools/make-images.py) (AVIF and WebP at up to four widths; run it by hand with `--groves=` and `--evidence=` folders to add screenshots) and [`make-fonts.py`](tools/make-fonts.py) (WOFF2). These two need `pip install Pillow fonttools brotli`. |
+| [`tools/sync-design.py`](tools/sync-design.py) | Refreshes `site/assets/` from a checkout of `alderlinux/alder`, then runs [`make-images.py`](tools/make-images.py) (AVIF and WebP at up to four widths; run it by hand with `--groves=`, `--evidence=` or `--apps=` folders to add screenshots) and [`make-fonts.py`](tools/make-fonts.py) (WOFF2). These two need `pip install Pillow fonttools brotli`. |
 | [`.github/workflows/`](.github/workflows) | `pages.yml` publishes `site/` on every push to `main`; `check.yml` runs the checks on pull requests. |
 
 ## Working on it
 
 ```sh
+python3 tools/make-images.py ../alder/design/mockups --apps=../alder/docs/evidence/apps  # new app shots
 python3 tools/build.py                           # after editing content/
 python3 tools/check.py                           # what CI runs
 python3 -m http.server --directory site 8000     # then open http://localhost:8000
 python3 tools/sync-design.py ../alder            # after the design changes (needs Pillow, fonttools, brotli)
 python3 tools/sync-config.py ../alder                # after `cargo xtask config-docs` changes the reference
 ```
+
+For app screenshots, use the Alder revision recorded in `content/shots.json`. The `file` stem is relative to `docs/evidence/apps/`. Give new captures new IDs so the incremental image build does not reuse old files. Link each app page to its capture notes and distinguish sample data from live integration.
 
 A new docs page is a new `content/docs/<slug>.md` and a line in `content/nav.json`. In Markdown, `{{shot 08-groves}}` places a mockup from `shots.json`, `{{gallery id id ...}}` places several as a small gallery that enlarges on click (a mockup is labelled a design, a `"kind": "screenshot"` or `"vm"` entry a screenshot), and `{{repo}}`, `{{rfcs}}`, `{{docsrc}}`, `{{designsrc}}` and `{{issues}}` name places in `alderlinux/alder`. Link to the RFCs and issues there rather than copying them: the docs pages summarise and point.
 
@@ -34,7 +37,7 @@ Rules:
 - Colours, radii and type come from `site/assets/tokens.css`. `site.css` names no colour of its own.
 - The homepage stays short: the pitch, the slider, a few reasons and links. Everything else is a docs page.
 - The site says only what is true today. Mockups are labelled as mockups, in the caption and in the alternative text; nothing is called available before it is. A picture of the desktop is a mockup until a screenshot of the real thing replaces it.
-- No trackers, no third-party requests. The site works without JavaScript; the scripts (`site.js`, `slider.js`, `search.js`) only add the colour-scheme switch, the slider's controls and autoplay, and search. Autoplay never runs under `prefers-reduced-motion`.
+- No trackers, no third-party requests. The site works without JavaScript; the scripts (`site.js`, `slider.js`, `gallery.js`, `search.js`) only add the colour-scheme switch, the slider's controls and autoplay, the picture viewer and search. Autoplay never runs under `prefers-reduced-motion`.
 - The custom domain, `alderlinux.dev`, is configured in the repository's Pages settings (it is deployed from Actions, so a `CNAME` file would be ignored, and `check.py` refuses one).
 - Pages deploys only from `main`, so a pull request has no live preview; use the local server above.
 

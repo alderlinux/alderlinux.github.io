@@ -1,12 +1,16 @@
 ---
 title: Terminal
-summary: The terminal of the Alder desk: tabs in the host or in any grove, splits, a palette and a quick terminal. Built on VTE; coming.
+summary: Alder Terminal runs shells in tabs and split panes. See search in a running build and the designs for the rest of the app.
 ---
 
-The terminal is where commands run: on the host for the system, and in a [grove](/docs/groves/) for development. A new tab opens in the host or in any grove from one list, and a tab is named for the grove it runs in. Splits put a build, a watcher and a server side by side. The palette starts a tab, a split or an update, or repeats a command from this shell's history. The quick terminal drops down over any window from a shortcut. A compiler error in the output is underlined and opens the file at that line.
+Split a tab to keep a build, a watcher and a server in view. Press **Ctrl+Shift+F** to search the focused pane. The marks on the edge show where to look, and Enter takes you to the next match.
 
-Alder Terminal is the terminal of the desk, and it is coming. Until it ships the image has no terminal. It is built on VTE, GTK 4's terminal widget, with Alder's tabs, splits and palette around it. New windows open in your default grove, and the host is one entry away. Groves opens a grove in this same terminal.
+{{gallery terminal-search-light terminal-search-dark}}
 
-> **A design, not an app.** The terminal described here is drawn in the mockups below and has not been built.
+These [headless screenshots]({{repo}}/blob/f1af6307a4a6398253bb6f5969b0f11b9cef349f/docs/evidence/apps/terminal/README.md) show the GTK app replaying recorded output in VTE. The search results are real. Separate tests ran Bash in independent panes on the host. The [grove](/docs/groves/) names here are examples; [live grove sessions]({{issues}}/439) are still to come.
+
+## The design
+
+The plans include a command palette, a quick terminal that drops down over a window, and links from compiler errors to the line in [Editor](/docs/editor/).
 
 {{gallery 16-terminal 16b-terminal-splits-dark 16c-terminal-new-tab 16d-terminal-settings 16e-terminal-palette 16f-terminal-quick-dark 16g-terminal-first-run}}
