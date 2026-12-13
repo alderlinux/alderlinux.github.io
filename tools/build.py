@@ -476,6 +476,9 @@ def build_all() -> dict[str, str]:
     files = {"index.html": build_home(shots)}
     docs, pages = build_docs(shots)
     files.update(docs)
+    # AppStream advertises /groves. Serve the same page without JavaScript,
+    # retaining /docs/groves/ as the single canonical and searchable URL.
+    files["groves/index.html"] = docs["docs/groves/index.html"]
     files["404.html"] = (
         head("Not found", "The page you asked for does not exist.", "/404.html", robots='<meta name="robots" content="noindex">\n')
         + header("") + """<main id="main" class="wrap narrow" tabindex="-1">

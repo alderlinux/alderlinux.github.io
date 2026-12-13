@@ -1,47 +1,37 @@
 ---
 title: Groves
-summary: The app for development environments. Groves 0.1 is built, and its pictures here are screenshots of the real app.
+summary: Alder’s Linux app for creating and managing development environments with rootless Podman.
 ---
 
-A **grove** is a development environment: its own Linux (Ubuntu, Fedora, Arch or Debian) in a rootless Podman container that shares the host's kernel, with its own packages and, by default, its own home. Several stand side by side without touching the ground they share.
+Keep a Fedora toolchain for one project and an Ubuntu toolchain for another. Each **grove** is a container with its own packages and, by default, a separate home under `~/Groves/`. The containers share the host’s Linux kernel.
 
-**Groves** is the app that makes this a product instead of a set of commands. Each grove is a card with the two things people do most, open a terminal in it and open VS Code attached to it, plus its state, size, an update button, a way to rebuild it without losing work, and a way to delete it.
+Groves is part of the Alder project. In the app, each environment has a card showing its state. Open a terminal, check for updates or stop a grove you’re not using.
 
-> **Groves 0.1 is built.** The screenshots below are of the real app, running on Linux. Groves has also [run in a development image]({{docsrc}}/evidence/m2/README.md) in a virtual machine. The source, the design specification and what runs so far are in [the Groves source in the Alder repository](https://github.com/alderlinux/alder/tree/main/apps/groves).
+## Try the development build
+
+Groves has run in an [Alder development image]({{docsrc}}/evidence/m2/README.md). There’s no public Alder image or Flathub release to install yet.
+
+On another Linux desktop you can build from the [Alder repository]({{repo}}). You’ll need a Rust toolchain, the GTK 4 and libadwaita development files, and rootless Podman with its user socket available. See the [build instructions]({{repo}}/tree/main/apps/groves#readme) for the prerequisites. From the repository root, run `cargo run --locked -p groves` to build and start the app.
 
 ## Screenshots
 
+These are windows from the running 0.1 development build. The [capture notes]({{repo}}/blob/main/apps/groves/docs/parity.md) explain the differences from the designs. The sample groves used Alpine Linux, even where their names suggest another distribution.
+
 {{gallery groves-all groves-creating groves-terminal groves-detail groves-new groves-update groves-exported-apps groves-error groves-first-run}}
 
-## Built in
+## What’s been tested
 
-Groves is part of the Alder image from M1. The host has no package manager, so compilers, runtimes and tools live in groves.
-
-## What it does
-
-- **A real application.** Groves talks to Podman's API directly and never runs the `distrobox` command, so a card changes the moment the state does and creating a grove shows real progress. A terminal is built in. See the [engine RFC]({{rfcs}}/2026-12-10-groves-engine.md).
-- **Your boxes, untouched.** Environments you already made with Distrobox appear as cards. Groves opens, updates and deletes them and never changes how they are set up.
-- **Reset without loss.** Rebuilding a grove keeps its home and your projects. That is a stated claim about the code, to be proved, not a hope.
-- **Plain diagnosis.** When Podman is missing or misconfigured, Groves says so in plain words.
-
-Groves is for development environments. Bazaar is for apps. They do not overlap.
+The team created, started, updated and removed groves using rootless Podman 5.7. They also installed a compiler inside a grove and checked that a running grove was still there after reopening the app. See the [test record]({{repo}}/blob/main/apps/groves/docs/status.md) for the hosts and limitations. A button in a screenshot doesn’t establish that the integration works on every desktop.
 
 ## The designs
 
-The design mockups go beyond 0.1: the card anatomy and its states, and Groves on the desk of the Alder image.
+These mockups show the intended card layout, the different states of a grove and how Groves fits into the Alder desktop.
 
 {{gallery 08-groves 08b-grove-detail 08c-grove-create 08g-groves-first-run 08h-groves-states 08i-groves-in-the-shell}}
 
-## Releases
-
-- **Groves 0.1:** create a grove from the curated list or any image, open it in the embedded terminal, see its states, update it, delete it, adopt existing Distrobox boxes.
-- **Groves 1.0:** export apps to the host, open VS Code attached, reset and recovery, limits, translations, an accessibility pass.
-- **In the image:** included from M1, and in M2 the shell names the grove a window runs in.
-
-The plan is on the [roadmap](/docs/roadmap/#groves).
-
 ## Read more
 
+- [Roadmap](/docs/roadmap/#groves)
 - [Groves RFC]({{rfcs}}/2026-12-10-groves.md) and [engine RFC]({{rfcs}}/2026-12-10-groves-engine.md)
 - [The design specification]({{designsrc}}/groves.md)
-- [Groves source](https://github.com/alderlinux/alder/tree/main/apps/groves)
+- [Groves source]({{repo}}/tree/main/apps/groves)
