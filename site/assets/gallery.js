@@ -1,7 +1,8 @@
 /* alderlinux.dev: enlarge a gallery picture in a dialog. Without script each thumbnail is a link to the large picture. */
 (function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll("[data-gallery] a[data-full]"));
-  if (!links.length || typeof HTMLDialogElement === "undefined") return;
+  var galleries = document.querySelectorAll("[data-gallery]");
+  if (!galleries.length || typeof HTMLDialogElement === "undefined") return;
+  var links, active;
   var dialog = document.createElement("dialog");
   dialog.className = "lightbox";
   dialog.setAttribute("aria-label", "Enlarged picture");
@@ -36,13 +37,18 @@
     caption.appendChild(full);
     count.textContent = (index + 1) + " of " + links.length;
   }
-  links.forEach(function (a, i) {
-    a.addEventListener("click", function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      show(i);
-      dialog.showModal();
-      dialog.querySelector(".lb-close").focus();
+  galleries.forEach(function (gallery) {
+    var group = gallery.querySelectorAll('a[data-full]');
+    group.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        active = gallery;
+        links = group;
+        show(i);
+        dialog.showModal();
+        dialog.querySelector(".lb-close").focus();
+      });
     });
   });
   dialog.querySelector(".lb-prev").addEventListener("click", function () { show(index - 1); });
@@ -53,5 +59,8 @@
     if (e.key === "ArrowLeft") { show(index - 1); e.preventDefault(); }
     if (e.key === "ArrowRight") { show(index + 1); e.preventDefault(); }
   });
-  dialog.addEventListener("close", function () { links[index].focus(); });
+  dialog.addEventListener("close", function () {
+    active.dispatchEvent(new CustomEvent('show-slide', {detail: index}));
+    links[index].focus();
+  });
 })();
