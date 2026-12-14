@@ -751,5 +751,39 @@
    960,
    1300
   ]
+ },
+ "launcher-grove-light": {
+  "width": 840,
+  "height": 390,
+  "widths": [
+   480,
+   840
+  ]
+ },
+ "launcher-grove-dark": {
+  "width": 840,
+  "height": 390,
+  "widths": [
+   480,
+   840
+  ]
+ },
+ "launcher-grid-light": {
+  "width": 1440,
+  "height": 900,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "launcher-grid-dark": {
+  "width": 1440,
+  "height": 900,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
  }
 }
