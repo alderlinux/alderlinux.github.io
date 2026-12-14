@@ -5,9 +5,9 @@ summary: Browse local folders and see which files have changed in a Git project.
 
 Files opens your home folder as a grid. Switch to a list to sort by name, size or date without losing your selection. The folder updates when you add, rename or remove a file in another app.
 
-{{gallery files-home-light files-home-dark}}
+{{gallery files-home-teal-light files-home-teal-dark}}
 
-These [headless screenshots]({{repo}}/blob/f1af6307a4a6398253bb6f5969b0f11b9cef349f/docs/evidence/apps/files/README.md) show the GTK app with sample folders, drives and [groves](/docs/groves/). Browsing and opening files have also been tested with real local folders. The Groves section stays hidden without a service; [connecting it to live groves]({{issues}}/440) is separate work.
+These [headless screenshots]({{repo}}/blob/f002a617098fe99bd7f8ea2149ed30a1851c1606/docs/evidence/apps/files/README.md) show the GTK app with sample folders, drives and [groves](/docs/groves/). Browsing and opening files have also been tested with real local folders. The Groves section stays hidden without a service; [connecting it to live groves]({{issues}}/440) is separate work.
 
 ## See what changed
 
