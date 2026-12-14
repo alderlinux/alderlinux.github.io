@@ -1,11 +1,11 @@
 ---
 title: Lock and login
-summary: The lock screen and the login screen of the Alder desk: a clock in the brand serif, one card, one field. Designs; neither is built.
+summary: The lock and login designs pair a large clock with one card and one password field.
 ---
 
-The lock screen and the login screen share one look: the wallpaper dimmed, a large clock in Alder's serif, and one card with the avatar, the name and a password field. The login screen adds the session, the keyboard layout and sleep, restart and shut down. Both are built from the same tokens as the desk, so nothing flashes between them.
+The clock and date use dark green against the pale dawn sky and light lettering at dusk. The login design adds a session picker, a keyboard layout switch and power controls.
 
-> **Designs, not screens.** These pictures are design mockups. Neither screen is built yet.
+> **Design mockups.** An earlier Alder lock screen [ran in a development VM]({{repo}}/blob/23f95fee377421c331abe00f6e3f13a4912afdb3/docs/evidence/m2/README.md). These drawings show the [revised design]({{issues}}/984), not that build.
 
 {{gallery 19-lock-screen 19b-lock-screen-wrong-dark 19c-login-screen 19d-login-screen-dark 19e-lock-screen-states 19f-login-screen-controls}}
 
