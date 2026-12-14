@@ -1,10 +1,26 @@
 ---
 title: Launcher
-summary: A search panel in the middle of the screen and a full-screen grid of apps.
+summary: Search from the keyboard or browse a full-screen grid of apps.
 ---
 
-The launcher opens from the Alder mark or with `Super`. It is a search field and a panel in the middle of the screen, over a blurred desk, that finds apps, settings, files and open windows. The grid button beside the mark opens every installed app as a full-screen grid, in pages.
+Press `Super` or click the Alder mark to open the launcher. Start typing to look for apps, files, settings and open windows. Use the arrow keys to choose a result, Enter to open it and Escape to close the panel.
 
-> **Design, and a first running form.** The mockups are the design. The screenshots are of the launcher as built so far, in a virtual machine, with live results.
+## Find a grove
 
-{{gallery 04-launcher 04b-launcher-fullscreen ev-launcher-search ev-launcher-grid}}
+Search for `rust` in the example below. The first result is the grove itself. The second is Builder, an app from that grove. Press Tab to move through the filters, or Shift+Tab to go back. If the Groves service doesn’t answer, the launcher skips its filter.
+
+{{gallery launcher-grove-light launcher-grove-dark}}
+
+## Browse all apps
+
+Click the grid button beside the Alder mark to see all apps. Look for a small letter on the corner of an icon. Here **R** connects Builder to the `rust` grove, and **W** connects Sketch to `work`.
+
+{{gallery launcher-grid-light launcher-grid-dark}}
+
+These [running launcher screenshots]({{repo}}/blob/5141a1ea889ec5e74b2d51f5de89b3e0c53ab7f1/docs/evidence/shell/2026-12-14-954-launcher.md) use sample app entries and a simulated Groves service in a headless Wayland session. The search images are cropped to the panel area. This check didn’t launch or export any apps.
+
+## Earlier builds and the design
+
+The first pair shows an earlier build in a virtual machine with live results. The last two pictures are designs, including the blurred desktop behind the launcher.
+
+{{gallery ev-launcher-search ev-launcher-grid 04-launcher 04b-launcher-fullscreen}}

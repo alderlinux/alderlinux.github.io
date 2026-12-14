@@ -14,13 +14,14 @@ The website of [Alder Linux](https://github.com/alderlinux/alder), published by 
 | [`site/assets/`](site/assets) | `tokens.css`, the mark, wallpapers and fonts are copied from `alderlinux/alder`'s `design/` folder and must not be edited here; `shots/` holds the optimised mockups. `DESIGN_COMMIT` records the commit they came from. |
 | [`tools/build.py`](tools/build.py) | Content to pages. Standard library only. `--check` reports stale output. |
 | [`tools/check.py`](tools/check.py) | Links, anchors, ids, images, off-origin requests and budgets. Run by CI on every pull request and before every deploy. |
-| [`tools/sync-design.py`](tools/sync-design.py) | Refreshes `site/assets/` from a checkout of `alderlinux/alder`, then runs [`make-images.py`](tools/make-images.py) (AVIF and WebP at up to four widths; run it by hand with `--groves=`, `--evidence=` or `--apps=` folders to add screenshots) and [`make-fonts.py`](tools/make-fonts.py) (WOFF2). These two need `pip install Pillow fonttools brotli`. |
+| [`tools/sync-design.py`](tools/sync-design.py) | Refreshes `site/assets/` from a checkout of `alderlinux/alder`, then runs [`make-images.py`](tools/make-images.py) (AVIF and WebP at up to four widths; run it by hand with `--groves=`, `--evidence=`, `--shell=` or `--apps=` folders to add screenshots) and [`make-fonts.py`](tools/make-fonts.py) (WOFF2). These two need `pip install Pillow fonttools brotli`. |
 | [`.github/workflows/`](.github/workflows) | `pages.yml` publishes `site/` on every push to `main`; `check.yml` runs the checks on pull requests. |
 
 ## Working on it
 
 ```sh
 python3 tools/make-images.py ../alder/design/mockups --apps=../alder/docs/evidence/apps  # new app shots
+python3 tools/make-images.py ../alder/design/mockups --shell=../alder/docs/evidence/shell  # launcher shots
 python3 tools/build.py                           # after editing content/
 python3 tools/check.py                           # what CI runs
 python3 -m http.server --directory site 8000     # then open http://localhost:8000

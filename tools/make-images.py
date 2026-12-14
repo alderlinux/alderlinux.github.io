@@ -3,7 +3,8 @@
 
     python3 tools/make-images.py <alder>/design/mockups [--groves=<groves>/docs/screenshots]
                                     [--evidence=<a folder with the PNGs of alder's docs/evidence/m1 and m2>]
-                                    [--apps=<alder>/docs/evidence/apps] [--all]
+                                    [--apps=<alder>/docs/evidence/apps]
+                                    [--shell=<alder>/docs/evidence/shell] [--all]
 
 The mockups are 3456 x 2160 PNGs, 1 to 3 MB each. For every picture in
 content/shots.json this writes AVIF and WebP at four widths into
@@ -11,7 +12,7 @@ site/assets/shots/, with the height every width shares recorded in
 site/assets/shots/sizes.json so pages can reserve the space before the picture
 loads. Nothing is cropped or recoloured. Only pictures that are not in sizes.json yet are made,
 so adding a shot leaves the others byte for byte as they were; --all makes again every one whose source folder is given. A shot
-with a "from" key is a screenshot from that folder (Groves, shell VM or headless apps);
+with a "from" key is a screenshot from that folder (Groves, VM, shell or headless apps);
 it gets only the widths it can fill. "file"
 names its PNG when that differs from the id. It also writes the social-card image.
 
@@ -43,6 +44,8 @@ def main() -> int:
             src["evidence"] = pathlib.Path(a.split("=", 1)[1])
         elif a.startswith("--apps="):
             src["apps"] = pathlib.Path(a.split("=", 1)[1])
+        elif a.startswith("--shell="):
+            src["shell"] = pathlib.Path(a.split("=", 1)[1])
     shots = json.loads((ROOT / "content" / "shots.json").read_text(encoding="utf-8"))["shots"]
     OUT.mkdir(parents=True, exist_ok=True)
     sizes_path = OUT / "sizes.json"
