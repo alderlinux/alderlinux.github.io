@@ -3,9 +3,9 @@ title: Design language
 summary: Alder's design language v3, picture by picture. Quiet by default, light first, one taskbar, and mockups that are the contract for what ships.
 ---
 
-Design language v3 was approved by the owner on 10 December 2026. It is written in [v3.md]({{designsrc}}/v3.md) and drawn in 38 mockups; the milestones are drawn again, image by image, in [milestones.md]({{designsrc}}/milestones.md). This page is the short tour.
+[Design language v3]({{designsrc}}/v3.md) sets the direction for the desktop. The [milestone guide]({{designsrc}}/milestones.md) describes each screen and what to check in a running build.
 
-> **Every picture here is a design mockup, not a screenshot.** Nothing in them runs yet. The browser and the editor in them are other projects' apps, drawn as stand-ins.
+> **Every picture here is a design mockup.** For screenshots of running software, see the [app tour](/docs/apps/) and [development status](/docs/status/).
 
 ## The language in a paragraph
 
@@ -32,28 +32,18 @@ Quiet by default: nothing moves, badges or glows unless it carries information y
 
 Opened by the Alder mark or by `Super`. A full-screen grid of the same apps is one button away.
 
-{{shot 04-launcher}}
-
-{{shot 04b-launcher-fullscreen}}
+{{gallery 04-launcher 04b-launcher-fullscreen}}
 
 ## Quick settings, notifications and the overview
 
-{{shot 05-quick-settings}}
-
-{{shot 06-notifications}}
-
-{{shot 07-overview}}
+{{gallery 05-quick-settings 06-notifications 07-overview}}
 
 ## Light and dark
 
 Light is the hero. Dark is one theme, warm charcoal, and none of it is green.
 
 
-{{shot 10-desk-dark}}
-
-{{shot 10b-quick-settings-dark}}
-
-{{shot 13-settings-appearance}}
+{{gallery 10-desk-dark 10b-quick-settings-dark 13-settings-appearance}}
 
 ## Type and colour
 
@@ -61,9 +51,11 @@ Inter for the interface, JetBrains Mono for code. The serif, Fraunces, is for th
 
 {{shot 01-design-language}}
 
-## What is not drawn yet
+## Reading the small details
 
-The lock and login screens, the decorated frame of a KDE or X11 window, several monitors, and the empty, waiting and failed states of every surface but Groves are not drawn in v3 and so are not yet a contract. Each has an issue that draws it before it is built.
+In [Groves](/docs/groves/) and [Monitor](/docs/monitor/), a limit or a timestamp can matter as much as the number above it. They use a stronger text colour. In [Files](/docs/files/), shorter action labels keep the project controls in view beside a preview. On the [lock screen](/docs/lock-and-login/), the clock changes colour with the sky.
+
+{{gallery 08-groves 08e-groves-launcher 14b-monitor-overview-dark 15b-files-project-list 19-lock-screen}}
 
 ## Read more
 

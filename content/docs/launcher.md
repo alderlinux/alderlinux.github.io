@@ -21,6 +21,6 @@ These [running launcher screenshots]({{repo}}/blob/5141a1ea889ec5e74b2d51f5de89b
 
 ## Earlier builds and the design
 
-The first pair shows an earlier build in a virtual machine with live results. The last two pictures are designs, including the blurred desktop behind the launcher.
+The first pair shows an earlier build in a virtual machine with live results. The next three pictures are designs. Compare the planned actions for a grove with the [running search panel](#find-a-grove) above.
 
-{{gallery ev-launcher-search ev-launcher-grid 04-launcher 04b-launcher-fullscreen}}
+{{gallery ev-launcher-search ev-launcher-grid 04-launcher 04b-launcher-fullscreen 08e-groves-launcher}}
