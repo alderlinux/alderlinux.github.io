@@ -785,5 +785,41 @@
    960,
    1440
   ]
+ },
+ "files-home-teal-light": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "files-home-teal-dark": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "terminal-blocks-light": {
+  "width": 1300,
+  "height": 852,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "terminal-blocks-dark": {
+  "width": 1300,
+  "height": 852,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
  }
 }
