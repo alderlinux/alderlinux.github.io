@@ -31,6 +31,34 @@ python3 tools/sync-config.py ../alder                # after `cargo xtask config
 
 For app screenshots, use the Alder revision recorded in `content/shots.json`. The `file` stem is relative to `docs/evidence/apps/`. Give new captures new IDs so the incremental image build does not reuse old files. Link each app page to its capture notes and distinguish sample data from live integration.
 
+### High-density app originals
+
+The lightbox and Full size links can use a separate, lossless 3× rendering. `content/native.json` pins its Alder revision and maps the site IDs (before the scheme suffix) to fixtures. The normal `srcset` and app notes still refer to the original 1× evidence. Don't upscale those images. To reproduce from the pinned Alder checkout, in the Fedora dev environment with at least 512 MiB of container shared memory available (`--shm-size=512m`):
+
+```bash
+export XDG_DATA_DIRS="$PWD/image/rootfs/usr/share:/usr/local/share:/usr/share"
+cargo build --locked -p alder-files -p alder-editor -p alder-terminal --features fixture
+mkdir -p target/native
+for pair in files:home files:project files:grove-rust editor:lisbon editor:rust-code editor:find-open terminal:search-open terminal:three-tabs; do
+  app=${pair%:*}; scene=${pair#*:}; size=1300x828; args=()
+  case $app in
+    files) args=(--bus) ;;
+    editor) args=(--with 'wtype -s 60000') ;;
+    terminal) size=1300x852 ;;
+  esac
+  if [[ $scene == grove-rust ]]; then
+    args+=(--then 'wtype -k Shift_L -s 100 -k Left -s 110 -k Right -s 120 -k Menu' --type '')
+  fi
+  for theme in light dark; do
+    cargo xtask shot --out "target/native/$scene-$theme.png" --size "$size" --scale 3 --timeout 50 "${args[@]}" -- "target/debug/alder-$app" --fixture "$scene" --scheme "$theme"
+  done
+done
+```
+
+From this website checkout, run `python3 tools/make-images.py --native=../alder/target/native` then rebuild and check. Compare the visible state with the original evidence; glyphs, caret and wrapping can vary at another scale. This is headless Sway, not a VM or hardware test.
+
+### Adding pages
+
 A new docs page is a new `content/docs/<slug>.md` and a line in `content/nav.json`. In Markdown, `{{shot 08-groves}}` places a mockup from `shots.json`, `{{gallery id id ...}}` places several in a scrollable strip with a local full-size viewer, previous/next buttons, a title picker, arrow keys and Home/End (a mockup is labelled a design, a `"kind": "screenshot"` or `"vm"` entry a screenshot), and `{{repo}}`, `{{rfcs}}`, `{{docsrc}}`, `{{designsrc}}` and `{{issues}}` name places in `alderlinux/alder`. Link to the RFCs and issues there rather than copying them: the docs pages summarise and point.
 
 Rules:
