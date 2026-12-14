@@ -42,9 +42,8 @@ VARS = {
     "issues": f"{REPO}/issues",
 }
 TAGLINE = "A calm, coherent Linux desktop"
-DESCRIPTION = ("Alder Linux is a desktop operating system for people who build things: one signed image that "
-               "updates atomically and rolls back with one click, one design finished on named hardware, and "
-               "development environments as first-class objects. Pre-alpha: the pictures are design mockups.")
+DESCRIPTION = ("Alder Linux is a pre-alpha desktop built on Fedora bootc, with separate Linux environments "
+               "for your projects. Explore the desktop designs and screenshots of early app builds.")
 WIDTHS = (480, 960, 1440, 1920)
 
 esc = html.escape
@@ -107,40 +106,29 @@ def figure(shot: dict) -> str:
     )
 
 
-def gallery(ids: list[str], shots: dict[str, dict]) -> str:
-    """A grid of small pictures. Each links to the large one; gallery.js opens it in a dialog."""
+def gallery(ids: list[str], shots: dict[str, dict], *, tour: bool = False) -> str:
+    """A scrollable strip with real links. Scripts add controls and a local lightbox."""
+    label = 'Desktop design tour' if tour else 'Gallery: ' + attr(shots[ids[0]]['title'])
     items = []
-    for sid in ids:
+    for i, sid in enumerate(ids):
         s = shots[sid]
         full = largest(s)
         items.append(
-            f'<li><figure class="thumb"><a href="{full}" data-full="{full}" data-w="{s["width"]}" data-h="{s["height"]}" '
+            f'<figure class="slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(ids)}">'
+            f'<a href="{full}" data-full="{full}" data-w="{s["width"]}" data-h="{s["height"]}" '
             f'data-title="{attr(s["title"])}" data-caption="{attr(s["caption"])}" data-tag="{tag(s)}" '
             f'aria-label="Enlarge: {attr(s["title"])}">'
-            f'{picture(s, "(min-width: 1180px) 340px, (min-width: 640px) 45vw, 100vw")}</a>'
-            f'<figcaption><span class="tag">{tag(s)}</span> <b>{esc(s["title"])}</b><br>{esc(s["caption"])}</figcaption></figure></li>'
+            f'{picture(s, "(min-width: 820px) 680px, 95vw", eager=tour and i == 0)}</a>'
+            f'<figcaption><span class="tag">{tag(s)}</span> <b>{esc(s["title"])}</b> '
+            f'<a href="{full}">Full size</a><br>{esc(s["caption"])}</figcaption></figure>'
         )
-    return '<ul class="gallery" data-gallery>' + "".join(items) + "</ul>"
+    return (f'<section class="slider" data-slider data-gallery aria-roledescription="carousel" aria-label="{label}">'
+            '<div class="slides" data-slides tabindex="0" role="group" aria-label="Scroll sideways or use the arrow keys">'
+            + '\n'.join(items) + '</div></section>')
 
 
 def slider(shots: dict[str, dict]) -> str:
-    slides = [s for s in shots.values() if s.get("slider")]
-    n = len(slides)
-    parts = [
-        '<section class="slider" data-slider role="region" aria-roledescription="carousel" '
-        'aria-label="Design mockups of the Alder desktop">',
-        '<div class="slides" id="slider-track" data-slides tabindex="0" aria-label="Mockups. Scroll sideways, or use the arrow keys.">',
-    ]
-    for i, s in enumerate(slides):
-        parts.append(
-            f'<figure class="slide" id="slide-{i + 1}" role="group" aria-roledescription="slide" '
-            f'aria-label="{i + 1} of {n}: {attr(s["title"])}">'
-            f'{picture(s, "(min-width: 1130px) 1032px, 100vw", eager=(i == 0))}'
-            f'<figcaption><span class="tag">{tag(s)}</span> {esc(s["caption"])}</figcaption></figure>'
-        )
-    parts.append("</div>")
-    parts.append("</section>")
-    return "\n".join(parts)
+    return gallery([sid for sid, s in shots.items() if s.get('slider')], shots, tour=True)
 
 
 # ---------------------------------------------------------------- markdown
@@ -463,7 +451,7 @@ def build_docs(shots: dict[str, dict]) -> tuple[dict[str, str], list[dict]]:
 {toc}
 </div>
 {FOOTER}<script src="/assets/search.js" defer></script>
-{'<script src="/assets/gallery.js" defer></script>' if 'data-gallery' in body else ''}
+{'<script src="/assets/slider.js" defer></script><script src="/assets/gallery.js" defer></script>' if 'data-gallery' in body else ''}
 </body>
 </html>
 """

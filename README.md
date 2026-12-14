@@ -31,14 +31,14 @@ python3 tools/sync-config.py ../alder                # after `cargo xtask config
 
 For app screenshots, use the Alder revision recorded in `content/shots.json`. The `file` stem is relative to `docs/evidence/apps/`. Give new captures new IDs so the incremental image build does not reuse old files. Link each app page to its capture notes and distinguish sample data from live integration.
 
-A new docs page is a new `content/docs/<slug>.md` and a line in `content/nav.json`. In Markdown, `{{shot 08-groves}}` places a mockup from `shots.json`, `{{gallery id id ...}}` places several as a small gallery that enlarges on click (a mockup is labelled a design, a `"kind": "screenshot"` or `"vm"` entry a screenshot), and `{{repo}}`, `{{rfcs}}`, `{{docsrc}}`, `{{designsrc}}` and `{{issues}}` name places in `alderlinux/alder`. Link to the RFCs and issues there rather than copying them: the docs pages summarise and point.
+A new docs page is a new `content/docs/<slug>.md` and a line in `content/nav.json`. In Markdown, `{{shot 08-groves}}` places a mockup from `shots.json`, `{{gallery id id ...}}` places several in a scrollable strip with a local full-size viewer, previous/next buttons, a title picker, arrow keys and Home/End (a mockup is labelled a design, a `"kind": "screenshot"` or `"vm"` entry a screenshot), and `{{repo}}`, `{{rfcs}}`, `{{docsrc}}`, `{{designsrc}}` and `{{issues}}` name places in `alderlinux/alder`. Link to the RFCs and issues there rather than copying them: the docs pages summarise and point.
 
 Rules:
 
 - Colours, radii and type come from `site/assets/tokens.css`. `site.css` names no colour of its own.
 - The homepage stays short: the pitch, the slider, a few reasons and links. Everything else is a docs page.
 - The site says only what is true today. Mockups are labelled as mockups, in the caption and in the alternative text; nothing is called available before it is. A picture of the desktop is a mockup until a screenshot of the real thing replaces it.
-- No trackers, no third-party requests. The site works without JavaScript; the scripts (`site.js`, `slider.js`, `gallery.js`, `search.js`) only add the colour-scheme switch, the slider's controls and autoplay, the picture viewer and search. Autoplay never runs under `prefers-reduced-motion`.
+- No trackers, no third-party requests. The site works without JavaScript; the scripts (`site.js`, `slider.js`, `gallery.js`, `search.js`) only add the colour-scheme switch, the slider controls, the picture viewer and search. Slides never advance on their own. The illustrated workstation in `content/home.html` uses both Fen wallpapers unmodified; it is an illustration, not an OS screenshot.
 - The custom domain, `alderlinux.dev`, is configured in the repository's Pages settings (it is deployed from Actions, so a `CNAME` file would be ignored, and `check.py` refuses one).
 - Pages deploys only from `main`, so a pull request has no live preview; use the local server above.
 
