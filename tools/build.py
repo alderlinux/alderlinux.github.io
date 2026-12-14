@@ -59,13 +59,15 @@ def load_shots() -> dict[str, dict]:
     raw = json.loads((CONTENT / "shots.json").read_text(encoding="utf-8"))["shots"]
     sizes = json.loads((SITE / "assets/shots/sizes.json").read_text(encoding="utf-8"))
     native = json.loads((CONTENT / 'native.json').read_text())
+    revisions = {base: rev for rev, captures in native['revisions'].items() for base in captures}
     out = {}
     for shot in raw:
         shot = dict(shot)
         shot.update(sizes[shot["id"]])
-        if shot.get('from') == 'apps' and shot['id'].rsplit('-', 1)[0] in native['fixtures']:
+        base = shot['id'].rsplit('-', 1)[0]
+        if shot.get('from') == 'apps' and base in revisions:
             shot['scale'] = native['scale']
-            shot['revision'] = native['revision']
+            shot['revision'] = revisions[base]
         out[shot["id"]] = shot
     return out
 

@@ -7,9 +7,9 @@ Alder is **pre-alpha**, in **Phase 0**. There is no public image to install. The
 
 ## Running apps
 
-[Files](/docs/files/) browses local folders and shows Git status. [Editor](/docs/editor/) supports find and replace, a live Markdown preview and a code outline in sample documents. [Terminal](/docs/terminal/) runs host shells in separate panes, searches their output and shows command status when the shell provides it.
+[Files](/docs/files/) browses local folders and shows Git status. [Editor](/docs/editor/) supports focus mode, find and replace, a live Markdown preview and a code outline in sample documents. [Terminal](/docs/terminal/) runs host shells in separate panes, searches their output and shows command status when the shell provides it.
 
-The [app screenshots](/docs/apps/) show the running GTK windows with sample data in a headless Wayland session. They do not show an installed desktop. The [capture notes]({{repo}}/tree/f002a617098fe99bd7f8ea2149ed30a1851c1606/docs/evidence/apps) explain what was tested separately.
+The [app screenshots](/docs/apps/) show the running GTK windows with sample data in a headless Wayland session. They do not show an installed desktop. The [capture notes]({{repo}}/tree/5a8410f02e3fcbfee7a48af894d11778a507836b/docs/evidence/apps) explain what was tested separately.
 
 ## What has run, in a virtual machine
 

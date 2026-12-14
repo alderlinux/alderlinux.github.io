@@ -33,7 +33,9 @@ For app screenshots, use the Alder revision recorded in `content/shots.json`. Th
 
 ### High-density app originals
 
-The lightbox and Full size links can use a separate, lossless 3× rendering. `content/native.json` pins its Alder revision and maps the site IDs (before the scheme suffix) to fixtures. The normal `srcset` and app notes still refer to the original 1× evidence. Don't upscale those images. To reproduce from the pinned Alder checkout, in the Fedora dev environment with at least 512 MiB of container shared memory available (`--shm-size=512m`):
+The lightbox and Full size links can use a separate, lossless 3× rendering. `content/native.json` groups captures by Alder commit, mapping site IDs to PNG stems (both without the scheme suffix). The normal `srcset` and app notes still refer to the original 1× evidence. Don't upscale those images. Run each recipe in its own pinned Alder checkout, in the Fedora dev environment with `--shm-size=512m` and `CARGO_BUILD_JOBS=2`.
+
+**Files, Editor preview, Rust and Find, and Terminal** (`f002a617098fe99bd7f8ea2149ed30a1851c1606`):
 
 ```bash
 export XDG_DATA_DIRS="$PWD/image/rootfs/usr/share:/usr/local/share:/usr/share"
@@ -55,7 +57,26 @@ for pair in files:home files:project files:grove-rust editor:lisbon editor:rust-
 done
 ```
 
-From this website checkout, run `python3 tools/make-images.py --native=../alder/target/native` then rebuild and check. Compare the visible state with the original evidence; glyphs, caret and wrapping can vary at another scale. This is headless Sway, not a VM or hardware test.
+**Editor focus mode** (`5a8410f02e3fcbfee7a48af894d11778a507836b`):
+
+```bash
+export XDG_DATA_DIRS="$PWD/image/rootfs/usr/share:/usr/local/share:/usr/share"
+cargo build --locked -p alder-editor --features fixture
+mkdir -p target/native
+for theme in light dark; do
+  cargo xtask shot --out "target/native/lisbon-focus-$theme.png" --size 1300x828 --scale 3 --timeout 50 \
+    --with 'wtype -s 60000' --then 'wtype -k F11' -- target/debug/alder-editor --fixture lisbon --scheme "$theme"
+done
+```
+
+From this website checkout, run the following for each set, pointing `alder` to its checkout:
+
+```bash
+alder=../alder
+python3 tools/make-images.py --native="$alder/target/native" --revision="$(git -C "$alder" rev-parse HEAD)"
+```
+
+Omit `--revision` only if the folder contains all sets from their respective builds. Rebuild and check the site. Compare the visible state with the original evidence; glyphs, caret and wrapping can vary at another scale. This is headless Sway, not a VM or hardware test.
 
 ### Adding pages
 

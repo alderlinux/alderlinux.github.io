@@ -1,14 +1,18 @@
 {
-  "revision": "f002a617098fe99bd7f8ea2149ed30a1851c1606",
   "scale": 3,
-  "fixtures": {
-    "files-home-teal": "home",
-    "files-project": "project",
-    "files-grove": "grove-rust",
-    "editor-preview": "lisbon",
-    "editor-rust": "rust-code",
-    "editor-find": "find-open",
-    "terminal-search": "search-open",
-    "terminal-blocks": "three-tabs"
+  "revisions": {
+    "f002a617098fe99bd7f8ea2149ed30a1851c1606": {
+      "files-home-teal": "home",
+      "files-project": "project",
+      "files-grove": "grove-rust",
+      "editor-preview": "lisbon",
+      "editor-rust": "rust-code",
+      "editor-find": "find-open",
+      "terminal-search": "search-open",
+      "terminal-blocks": "three-tabs"
+    },
+    "5a8410f02e3fcbfee7a48af894d11778a507836b": {
+      "editor-focus": "lisbon-focus"
+    }
   }
 }
