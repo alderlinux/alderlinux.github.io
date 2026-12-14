@@ -58,10 +58,14 @@ def attr(s: str) -> str:
 def load_shots() -> dict[str, dict]:
     raw = json.loads((CONTENT / "shots.json").read_text(encoding="utf-8"))["shots"]
     sizes = json.loads((SITE / "assets/shots/sizes.json").read_text(encoding="utf-8"))
+    native = json.loads((CONTENT / 'native.json').read_text())
     out = {}
     for shot in raw:
         shot = dict(shot)
         shot.update(sizes[shot["id"]])
+        if shot.get('from') == 'apps' and shot['id'].rsplit('-', 1)[0] in native['fixtures']:
+            shot['scale'] = native['scale']
+            shot['revision'] = native['revision']
         out[shot["id"]] = shot
     return out
 
@@ -112,15 +116,19 @@ def gallery(ids: list[str], shots: dict[str, dict], *, tour: bool = False) -> st
     items = []
     for i, sid in enumerate(ids):
         s = shots[sid]
-        full = largest(s)
+        scale = s.get('scale', 1)
+        width, height = s['width'] * scale, s['height'] * scale
+        full = largest(s) if scale == 1 else f'/assets/shots/{sid}-{width}.webp'
+        label_full = 'Full size' if scale == 1 else f'Full size ({width} px)'
+        details = '' if scale == 1 else f' · <a href="{REPO}/tree/{s["revision"]}">{scale}× source</a>'
         items.append(
             f'<figure class="slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(ids)}">'
-            f'<a href="{full}" data-full="{full}" data-w="{s["width"]}" data-h="{s["height"]}" '
+            f'<a href="{full}" data-full="{full}" data-w="{width}" data-h="{height}" '
             f'data-title="{attr(s["title"])}" data-caption="{attr(s["caption"])}" data-tag="{tag(s)}" '
             f'aria-label="Enlarge: {attr(s["title"])}">'
             f'{picture(s, "(min-width: 820px) 680px, 95vw", eager=tour and i == 0)}</a>'
             f'<figcaption><span class="tag">{tag(s)}</span> <b>{esc(s["title"])}</b> '
-            f'<a href="{full}">Full size</a><br>{esc(s["caption"])}</figcaption></figure>'
+            f'<a href="{full}">{label_full}</a>{details}<br>{esc(s["caption"])}</figcaption></figure>'
         )
     return (f'<section class="slider" data-slider data-gallery aria-roledescription="carousel" aria-label="{label}">'
             '<div class="slides" data-slides tabindex="0" role="group" aria-label="Scroll sideways or use the arrow keys">'
