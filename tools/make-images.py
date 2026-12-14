@@ -6,6 +6,7 @@
                                     [--apps=<alder>/docs/evidence/apps]
                                     [--shell=<alder>/docs/evidence/shell] [--all]
     python3 tools/make-images.py --native=<folder of separately rendered high-density app PNGs>
+                                [--revision=<full Alder commit for just one capture set>]
 
 The mockups are 3456 x 2160 PNGs, 1 to 3 MB each. For every picture in
 content/shots.json this writes AVIF and WebP at four widths into
@@ -19,6 +20,9 @@ names its PNG when that differs from the id. It also writes the social-card imag
 
 Needs Pillow with AVIF support (Pillow 11.3 or later):  pip install Pillow
 """
+from __future__ import annotations
+
+import argparse
 import json
 import pathlib
 import sys
@@ -31,16 +35,22 @@ WIDTHS = (480, 960, 1440, 1920)
 AVIF_QUALITY, WEBP_QUALITY = 52, 80
 
 
-def native(folder: pathlib.Path) -> None:
+def native(folder: pathlib.Path, revision: str | None) -> None:
     """Keep original pixels out of regular srcsets and the incremental thumbnail build."""
     spec = json.loads((ROOT / 'content/native.json').read_text())
     sizes = json.loads((OUT / 'sizes.json').read_text())
-    for base, fixture in spec['fixtures'].items():
+    revisions = spec['revisions']
+    if revision is not None and revision not in revisions:
+        raise SystemExit(f'No native captures pinned to {revision}')
+    captures = revisions[revision] if revision is not None else {
+        base: stem for group in revisions.values() for base, stem in group.items()
+    }
+    for base, stem in captures.items():
         for scheme in ('light', 'dark'):
             sid = f'{base}-{scheme}'
             size = sizes[sid]
             expected = (size['width'] * spec['scale'], size['height'] * spec['scale'])
-            with Image.open(folder / f'{fixture}-{scheme}.png') as image:
+            with Image.open(folder / f'{stem}-{scheme}.png') as image:
                 if image.size != expected:
                     raise ValueError(f'{sid}: expected {expected}, got {image.size}')
                 dest = OUT / f'{sid}-{image.width}.webp'
@@ -49,8 +59,12 @@ def native(folder: pathlib.Path) -> None:
 
 
 def main() -> int:
-    if len(sys.argv) == 2 and sys.argv[1].startswith('--native='):
-        native(pathlib.Path(sys.argv[1].split('=', 1)[1]))
+    if any(arg.partition('=')[0] == '--native' for arg in sys.argv[1:]):
+        parser = argparse.ArgumentParser()
+        parser.add_argument('--native', type=pathlib.Path, required=True)
+        parser.add_argument('--revision')
+        options = parser.parse_args()
+        native(options.native, options.revision)
         return 0
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     everything = "--all" in sys.argv[1:]

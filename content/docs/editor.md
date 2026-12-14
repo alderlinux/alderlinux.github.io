@@ -1,6 +1,6 @@
 ---
 title: Editor
-summary: Preview a Markdown note and follow a Rust function in Alder Editor’s outline.
+summary: Write in focus mode, preview a Markdown note and follow a Rust function in Alder Editor’s outline.
 ---
 
 Write Markdown in the middle and see the page take shape on the right. Click a heading in the outline to jump to it. As you move through the note, a copper line marks the current section in the preview.
@@ -25,8 +25,16 @@ Press **Ctrl+F** to find text in the current tab or **Ctrl+H** to replace it. Yo
 
 In this [sample file]({{repo}}/blob/62c9422e7c21fc837e076a960632e9ba75c593cf/docs/evidence/apps/editor/README.md), the outline around `focused` marks the third of four matches. **Replace** changes just that one. **All 4** changes all four, and one Undo reverses the batch.
 
+## Focus mode
+
+Press **F11** to hide the tabs, outline and preview. You’re still editing the Markdown source. The paragraph with the cursor stays at full contrast while the rest of the note fades. Press **Escape** or **F11** to return.
+
+{{gallery editor-focus-light editor-focus-dark}}
+
+In these [headless screenshots]({{repo}}/blob/5a8410f02e3fcbfee7a48af894d11778a507836b/docs/evidence/apps/editor/README.md#focus-mode-390), the cursor is on the Saturday trip to Sintra in **Lisbon in March**. “Saved” is the sample note’s initial status. This build can’t save edits to disk.
+
 ## The design
 
-The mockups also show plans for focus mode, comparing changes on disk and reviewing a system file before saving it.
+The mockups show focus mode with a different note, plus plans for comparing changes on disk and reviewing a system file before saving it.
 
 {{gallery 17-editor 17b-editor-code-dark 17c-editor-palette 17d-editor-changed-on-disk 17e-editor-system-file-dark 17f-editor-find-dark 17g-editor-focus 17h-editor-folder 17i-editor-menu 17j-editor-preferences-dark 17k-editor-read-only 17l-editor-large-file 17m-editor-binary-dark 17n-editor-encoding 17o-editor-split-dark 17p-editor-save-failed}}

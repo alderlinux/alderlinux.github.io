@@ -821,5 +821,23 @@
    960,
    1300
   ]
+ },
+ "editor-focus-light": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "editor-focus-dark": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
  }
 }

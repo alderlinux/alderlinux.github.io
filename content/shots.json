@@ -1,5 +1,5 @@
 {
-  "_comment": "Mockups come from design/mockups. Screenshots name their kind, source folder and PNG stem. The apps source is docs/evidence/apps at alderlinux/alder f002a617098fe99bd7f8ea2149ed30a1851c1606. The slider uses only the designs marked slider, in order.",
+  "_comment": "Mockups come from design/mockups. Screenshots name their kind, source folder and PNG stem. The apps source is docs/evidence/apps at alderlinux/alder f002a617098fe99bd7f8ea2149ed30a1851c1606, except editor-focus at 5a8410f02e3fcbfee7a48af894d11778a507836b. The slider uses only the designs marked slider, in order.",
   "shots": [
     {"id": "02-desk", "slider": true, "title": "The desk",
      "caption": "The desk, in the light style: one taskbar along the bottom edge and Alder's own wallpaper.",
@@ -478,6 +478,12 @@
     {"id": "editor-find-dark", "kind": "screenshot", "from": "apps", "file": "editor/find-open-dark", "title": "Editor · Find in warm charcoal",
      "caption": "The replacement is ready. The sample text hasn’t changed yet.",
      "alt": "Screenshot of Editor in warm charcoal. The replacement field contains active. The buttons beside it read Replace and All 4."},
+    {"id": "editor-focus-light", "kind": "screenshot", "from": "apps", "file": "editor/lisbon-focus-light", "title": "Editor · Focus mode",
+     "caption": "Saturday’s train to Sintra stands out in the Lisbon checklist.",
+     "alt": "Screenshot of Editor in light mode. Lisbon in March is a single column of Markdown with every paragraph dimmed except the unchecked task for Sintra on Saturday."},
+    {"id": "editor-focus-dark", "kind": "screenshot", "from": "apps", "file": "editor/lisbon-focus-dark", "title": "Editor · Focus in warm charcoal",
+     "caption": "The word count and a reminder to press Escape sit below the note.",
+     "alt": "Screenshot of Editor in warm charcoal. The Sintra task stands out in the dimmed Lisbon note. The bar below reads 169 words, Saved and Esc leaves focus."},
     {"id": "terminal-search-light", "kind": "screenshot", "from": "apps", "file": "terminal/search-open-light", "title": "Terminal · Search",
      "caption": "Three panes, with the second of four matches for “warning” selected on the left.",
      "alt": "Screenshot of Terminal in light mode. A search field and four highlighted matches appear in the left pane of a recorded build session. Two smaller panes are stacked on the right."},
