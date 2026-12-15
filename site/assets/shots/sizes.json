@@ -27,10 +27,6 @@
   "width": 1920,
   "height": 1200
  },
- "08-groves": {
-  "width": 1920,
-  "height": 1200
- },
  "10-desk-dark": {
   "width": 1920,
   "height": 1200
@@ -39,27 +35,7 @@
   "width": 1920,
   "height": 1200
  },
- "08b-grove-detail": {
-  "width": 1920,
-  "height": 1200
- },
- "08c-grove-create": {
-  "width": 1920,
-  "height": 1200
- },
- "08h-groves-states": {
-  "width": 1920,
-  "height": 1200
- },
  "06b-toast": {
-  "width": 1920,
-  "height": 1200
- },
- "08g-groves-first-run": {
-  "width": 1920,
-  "height": 1200
- },
- "08i-groves-in-the-shell": {
   "width": 1920,
   "height": 1200
  },
@@ -82,87 +58,6 @@
  "14e-monitor-end-dark": {
   "width": 1920,
   "height": 1200
- },
- "groves-all": {
-  "width": 1356,
-  "height": 780,
-  "widths": [
-   480,
-   960,
-   1356
-  ]
- },
- "groves-creating": {
-  "width": 1320,
-  "height": 780,
-  "widths": [
-   480,
-   960,
-   1320
-  ]
- },
- "groves-terminal": {
-  "width": 900,
-  "height": 560,
-  "widths": [
-   480,
-   900
-  ]
- },
- "groves-detail": {
-  "width": 1356,
-  "height": 780,
-  "widths": [
-   480,
-   960,
-   1356
-  ]
- },
- "groves-new": {
-  "width": 1356,
-  "height": 780,
-  "widths": [
-   480,
-   960,
-   1356
-  ]
- },
- "groves-update": {
-  "width": 1320,
-  "height": 780,
-  "widths": [
-   480,
-   960,
-   1320
-  ]
- },
- "groves-exported-apps": {
-  "width": 1356,
-  "height": 780,
-  "widths": [
-   480,
-   960,
-   1356
-  ]
- },
- "groves-error": {
-  "width": 1534,
-  "height": 780,
-  "widths": [
-   480,
-   960,
-   1440,
-   1534
-  ]
- },
- "groves-first-run": {
-  "width": 1320,
-  "height": 780,
-  "widths": [
-   480,
-   960,
-   1320
-  ]
  },
  "ev-taskbar": {
   "width": 1440,
@@ -843,78 +738,6 @@
  "08e-groves-launcher": {
   "width": 1920,
   "height": 1200
- },
- "groves-cards-light": {
-  "width": 1440,
-  "height": 840,
-  "widths": [
-   480,
-   960,
-   1440
-  ]
- },
- "groves-cards-dark": {
-  "width": 1440,
-  "height": 840,
-  "widths": [
-   480,
-   960,
-   1440
-  ]
- },
- "groves-create-light": {
-  "width": 1440,
-  "height": 840,
-  "widths": [
-   480,
-   960,
-   1440
-  ]
- },
- "groves-create-dark": {
-  "width": 1440,
-  "height": 840,
-  "widths": [
-   480,
-   960,
-   1440
-  ]
- },
- "groves-rust-light": {
-  "width": 1440,
-  "height": 840,
-  "widths": [
-   480,
-   960,
-   1440
-  ]
- },
- "groves-rust-dark": {
-  "width": 1440,
-  "height": 840,
-  "widths": [
-   480,
-   960,
-   1440
-  ]
- },
- "groves-start-light": {
-  "width": 1440,
-  "height": 840,
-  "widths": [
-   480,
-   960,
-   1440
-  ]
- },
- "groves-start-dark": {
-  "width": 1440,
-  "height": 840,
-  "widths": [
-   480,
-   960,
-   1440
-  ]
  },
  "launcher-results-light": {
   "width": 840,
