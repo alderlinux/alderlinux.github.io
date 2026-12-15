@@ -1,10 +1,12 @@
 {
   "scale": 3,
   "revisions": {
+    "c1374a6be0d6e0306925627b7fb708ae47aa510a": {
+      "groves-inside": "detail"
+    },
     "a9af81234a17c97a50c0f971ebb81550d9f8dbee": {
       "groves-overview": "cards",
       "groves-first": "empty",
-      "groves-inside": "detail",
       "groves-sheet": "new"
     },
     "f002a617098fe99bd7f8ea2149ed30a1851c1606": {

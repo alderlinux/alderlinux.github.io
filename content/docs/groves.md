@@ -13,7 +13,7 @@ These are the current Groves windows in light and warm charcoal. The GTK app is 
 
 The copper outline shows keyboard focus on `rust-dev`. It doesn’t change the default grove, `work`. A dash means a reading isn’t available. Open a card to see its image, home and shared folders. To start a new grove, choose one of six distributions or enter another image.
 
-See the keyboard and narrow-window checks for [All groves and first run]({{repo}}/tree/a9af81234a17c97a50c0f971ebb81550d9f8dbee/docs/evidence/groves/1047), [grove details]({{repo}}/tree/a9af81234a17c97a50c0f971ebb81550d9f8dbee/docs/evidence/groves/1050) and [New grove]({{repo}}/tree/a9af81234a17c97a50c0f971ebb81550d9f8dbee/docs/evidence/groves/1051).
+See the keyboard and narrow-window checks for [All groves and first run]({{repo}}/tree/a9af81234a17c97a50c0f971ebb81550d9f8dbee/docs/evidence/groves/1047), [grove details]({{repo}}/tree/c1374a6be0d6e0306925627b7fb708ae47aa510a/docs/evidence/groves/1057) and [New grove validation]({{repo}}/tree/53c65645a272c93e7d9b87416a27d37c1e3c6bbd/docs/evidence/groves/1056).
 
 ## Try the development build
 
@@ -27,7 +27,7 @@ The team created, started, updated and removed groves using rootless Podman 5.7.
 
 ## The designs
 
-Compare the [running windows](#screenshots) with these [approved designs]({{repo}}/blob/26c17709e6ede737806ecbfa74fdef717953127a/design/milestones.md#native-groves-windows) in the same order. The app uses a back button and the grove name where the detail design shows a longer path.
+Compare the [running windows](#screenshots) with these [approved designs]({{repo}}/blob/26c17709e6ede737806ecbfa74fdef717953127a/design/milestones.md#native-groves-windows) in the same order.
 
 {{gallery 08j-groves-overview 08k-groves-first-run 08l-groves-detail 08m-groves-new 08j-groves-overview-dark 08k-groves-first-run-dark 08l-groves-detail-dark 08m-groves-new-dark}}
 
