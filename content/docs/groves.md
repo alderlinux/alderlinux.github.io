@@ -9,11 +9,11 @@ Keep a Fedora toolchain for one project and an Ubuntu toolchain for another. Eac
 
 These are the current Groves windows in light and warm charcoal. The GTK app is running with **sample data**. The resource readings aren’t live measurements, and we opened the New grove dialog without creating a container.
 
-{{gallery groves-cards-light groves-create-light groves-rust-light groves-start-light groves-cards-dark groves-create-dark groves-rust-dark groves-start-dark}}
+{{gallery groves-overview-light groves-first-light groves-inside-light groves-sheet-light groves-overview-dark groves-first-dark groves-inside-dark groves-sheet-dark}}
 
-In All groves, a dash means a reading isn’t available. Open a card to see its image, home and shared folders. To start a new grove, choose one of six distributions or enter another image.
+The copper outline shows keyboard focus on `rust-dev`. It doesn’t change the default grove, `work`. A dash means a reading isn’t available. Open a card to see its image, home and shared folders. To start a new grove, choose one of six distributions or enter another image.
 
-See the [card comparison]({{repo}}/tree/cd14b988d4c1d044bf6547db94f4518ae1e35f61/docs/evidence/groves/991) and [New grove layout checks]({{repo}}/tree/cd14b988d4c1d044bf6547db94f4518ae1e35f61/docs/evidence/groves/1001) for details of the headless Wayland tests.
+See the keyboard and narrow-window checks for [All groves and first run]({{repo}}/tree/a9af81234a17c97a50c0f971ebb81550d9f8dbee/docs/evidence/groves/1047), [grove details]({{repo}}/tree/a9af81234a17c97a50c0f971ebb81550d9f8dbee/docs/evidence/groves/1050) and [New grove]({{repo}}/tree/a9af81234a17c97a50c0f971ebb81550d9f8dbee/docs/evidence/groves/1051).
 
 ## Try the development build
 
@@ -33,7 +33,13 @@ These [older screenshots]({{repo}}/blob/cd14b988d4c1d044bf6547db94f4518ae1e35f61
 
 ## The designs
 
-These mockups show the intended card layout, the different states of a grove and how Groves fits into the Alder desktop. The distribution choices in the New grove design differ from those in the [running app](#screenshots).
+Compare the [running windows](#screenshots) with these [approved designs]({{repo}}/blob/26c17709e6ede737806ecbfa74fdef717953127a/design/milestones.md#native-groves-windows) in the same order. The app uses a back button and the grove name where the detail design shows a longer path.
+
+{{gallery 08j-groves-overview 08k-groves-first-run 08l-groves-detail 08m-groves-new 08j-groves-overview-dark 08k-groves-first-run-dark 08l-groves-detail-dark 08m-groves-new-dark}}
+
+### Earlier desktop designs
+
+These scenes show other card states and how Groves fits into the desktop. The older New grove mockup shows different distributions.
 
 {{gallery 08-groves 08b-grove-detail 08c-grove-create 08g-groves-first-run 08h-groves-states 08i-groves-in-the-shell}}
 

@@ -931,5 +931,109 @@
    480,
    840
   ]
+ },
+ "08j-groves-overview": {
+  "width": 1920,
+  "height": 1120
+ },
+ "08j-groves-overview-dark": {
+  "width": 1920,
+  "height": 1120
+ },
+ "08k-groves-first-run": {
+  "width": 1920,
+  "height": 1120
+ },
+ "08k-groves-first-run-dark": {
+  "width": 1920,
+  "height": 1120
+ },
+ "08l-groves-detail": {
+  "width": 1920,
+  "height": 1120
+ },
+ "08l-groves-detail-dark": {
+  "width": 1920,
+  "height": 1120
+ },
+ "08m-groves-new": {
+  "width": 1920,
+  "height": 1120
+ },
+ "08m-groves-new-dark": {
+  "width": 1920,
+  "height": 1120
+ },
+ "groves-overview-light": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-overview-dark": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-first-light": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-first-dark": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-inside-light": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-inside-dark": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-sheet-light": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-sheet-dark": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
  }
 }
