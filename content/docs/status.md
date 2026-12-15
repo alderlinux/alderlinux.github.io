@@ -3,11 +3,11 @@ title: Status
 summary: What exists today, what is only a plan, and where each piece is tracked. Alder is pre-alpha and in Phase 0.
 ---
 
-Alder is **pre-alpha**, in **Phase 0**. There is no public image to install. These are results from development builds, not a release checklist.
+Alder is **pre-alpha**, in **Phase 0**. There is no public image to install. A [private ISO](/download/) reached the installer’s review screen offline. We cancelled before installation and verified that both virtual disks were unchanged. The development builds below are separate tests.
 
 ## Running apps
 
-[Files](/docs/files/) browses local folders and shows Git status. [Editor](/docs/editor/) supports focus mode, find and replace, a live Markdown preview and a code outline in sample documents. [Terminal](/docs/terminal/) runs host shells in separate panes, searches their output and shows command status when the shell provides it.
+[Files](/docs/files/) browses local folders and shows Git status. [Editor](/docs/editor/) supports focus mode, find and replace, a live Markdown preview and a code outline in sample documents. [Terminal](/docs/terminal/) runs host shells in separate panes, searches their output and shows command status when the shell provides it. It [asks before closing]({{repo}}/blob/7cfca89d4a1f700f925eb207fb2a5c56fa8aae83/docs/evidence/apps/terminal/README.md#confirm-before-closing-759) when work might still be running.
 
 The [app screenshots](/docs/apps/) show the running GTK windows with sample data in a headless Wayland session. They do not show an installed desktop. The [capture notes]({{repo}}/tree/5a8410f02e3fcbfee7a48af894d11778a507836b/docs/evidence/apps) explain what was tested separately.
 

@@ -324,6 +324,7 @@ def header(current: str) -> str:
       {link("/docs/apps/", "Apps", "apps").replace("<a ", '<a class="opt" ')}
       {link("/docs/roadmap/", "Roadmap", "roadmap").replace("<a ", '<a class="opt" ')}
       {link("/docs/design/", "Design", "design").replace("<a ", '<a class="opt" ')}
+      {link("/download/", "ISO status", "download").replace("<a ", '<a class="opt" ')}
       <a href="{REPO}">GitHub<span class="sr"> (opens the repository)</span></a>
       <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
     </nav>
@@ -334,7 +335,7 @@ def header(current: str) -> str:
 
 FOOTER = f"""<div class="wrap">
   <footer>
-    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="{REPO}">Source</a> · <a href="{REPO}/issues">Issues</a> · <a href="{REPO}/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="{REPO}/security/policy">Security</a></p>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/download/">ISO status</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="{REPO}">Source</a> · <a href="{REPO}/issues">Issues</a> · <a href="{REPO}/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="{REPO}/security/policy">Security</a></p>
     <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
     <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
   </footer>
@@ -363,7 +364,7 @@ def parse_front(text: str) -> tuple[dict[str, str], str]:
 def nav_key(page: dict) -> str:
     """Which link of the top bar is current on this docs page."""
     top = page["slug"] if page["parent"] is None else page["parent"]
-    return top if top in ("apps", "roadmap", "design") else "docs"
+    return top if top in ("apps", "roadmap", "design", "download") else "docs"
 
 
 def crumbs(page: dict, pages: dict[str, dict]) -> str:
@@ -399,6 +400,8 @@ def build_docs(shots: dict[str, dict]) -> tuple[dict[str, str], list[dict]]:
         raise SystemExit(f"nav.json and content/docs disagree: {sorted(set(listed) ^ set(pages))}")
 
     def url(slug: str) -> str:
+        if slug == "download":
+            return "/download/"
         return "/docs/" if slug == "index" else f"/docs/{slug}/"
 
     out: dict[str, str] = {}
@@ -441,7 +444,7 @@ def build_docs(shots: dict[str, dict]) -> tuple[dict[str, str], list[dict]]:
             pager.append(f'<a class="next" href="{p["url"]}" rel="next"><span>Next</span>{esc(p["meta"]["title"])}</a>')
         # the page's own h1 is not in the Markdown: the front matter title is it
         body = page["body"]
-        edit = f"{REPO.replace('/alder', '/alderlinux.github.io')}/edit/main/content/docs/{slug}.md"
+        edit = f"{REPO.removesuffix('/alder')}/alderlinux.github.io/edit/main/content/docs/{slug}.md"
         doc = f"""{head(title, summary, page["url"], og_type="article")}{header(nav_key(page))}
 <div class="wrap docs">
 <input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
@@ -465,7 +468,7 @@ def build_docs(shots: dict[str, dict]) -> tuple[dict[str, str], list[dict]]:
 </body>
 </html>
 """
-        out["docs/index.html" if slug == "index" else f"docs/{slug}/index.html"] = doc
+        out[page["url"].lstrip("/") + "index.html"] = doc
     return out, list(pages.values())
 
 
@@ -502,7 +505,7 @@ def build_all() -> dict[str, str]:
     return files
 
 
-GENERATED_DIRS = ("docs",)
+GENERATED_DIRS = ("docs", "download")
 GENERATED_FILES = ("index.html", "404.html", "sitemap.xml", "robots.txt", "assets/search.json")
 
 

@@ -1,11 +1,13 @@
 ---
 title: Updates and rollback
-summary: One signed image, staged in the background, with the previous one kept and one click to go back.
+summary: How Alder plans to update in place, what rollback should preserve and what the virtual machine test showed.
 ---
 
 On Alder the operating system is one image, not a pile of packages. Updating it replaces the whole image, and the old one stays.
 
 ## How an update works
+
+This is the intended experience. A signed update on a system installed from the [Alder ISO](/download/) still needs testing.
 
 1. **Fetch and stage.** `alder-update` asks bootc to download the new image from the registry and stage it in the background.
 2. **Verify.** The image's signature is checked before it is staged, not after.
@@ -27,7 +29,7 @@ How each claim is proved, modelled or tested is in [verification]({{docsrc}}/ver
 
 ## Releases
 
-The flow is: build a candidate, sign its digest, qualify that exact digest in a virtual machine, then promote the same digest to the stable tag. Promotions are serialised, so a slower job cannot supersede a newer release. Details are in the [Releases and signing RFC]({{rfcs}}/2026-12-10-releases-and-signing.md).
+The proposed release process is to build a candidate, sign its digest, qualify that exact digest in a virtual machine, then promote the same digest to the stable tag. The proposal serialises promotions so a slower job cannot supersede a newer release. Details are in the draft [Releases and signing RFC]({{rfcs}}/2026-12-10-releases-and-signing.md).
 
 ## What has been tried
 
@@ -35,4 +37,4 @@ A development image on the same base (Fedora bootc 45) was installed with `bootc
 
 ## Boot chain
 
-Now: bootc with GRUB and bootupd, as Fedora Atomic ships and supports it. Secure Boot works through Fedora's shim and signed kernel, with no key enrolment by the user, and disk encryption is LUKS2 set up by the installer. Later, when Fedora ships it by default: a signed unified kernel image, systemd-boot and bootc's composefs backend, which seals the root filesystem digest into the boot chain.
+The private installer booted with plain UEFI. That does not prove Secure Boot works with Alder’s kernel modules. Encryption appeared in the storage plan, but [the installation tests]({{issues}}/997) still need to verify the disk layout and unlock it on a cold boot.

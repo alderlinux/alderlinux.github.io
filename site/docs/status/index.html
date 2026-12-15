@@ -32,6 +32,7 @@
       <a class="opt" href="/docs/apps/">Apps</a>
       <a class="opt" href="/docs/roadmap/">Roadmap</a>
       <a class="opt" href="/docs/design/">Design</a>
+      <a class="opt" href="/download/">ISO status</a>
       <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
       <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
     </nav>
@@ -46,10 +47,11 @@
 <nav class="side" id="docnav" aria-label="Documentation">
 <details class="side-group" open><summary class="side-title">Alder</summary><ul>
 <li><a href="/docs/">Overview</a></li>
+<li><a href="/download/">ISO download status</a></li>
 <li><a href="/docs/status/" aria-current="page">Status</a></li>
 <li><a href="/docs/roadmap/">Roadmap</a></li>
 <li><a href="/docs/faq/">FAQ</a></li>
-<li><a href="/docs/out-of-the-box/">What works out of the box</a></li>
+<li><a href="/docs/out-of-the-box/">Out-of-the-box support plan</a></li>
 <li><a href="/docs/architecture/">Architecture</a></li>
 <li><a href="/docs/updates/">Updates and rollback</a></li>
 </ul></details>
@@ -71,9 +73,9 @@
 <p class="crumbs"><a href="/docs/">Docs</a> / Alder</p>
 <h1>Status</h1>
 <p class="summary">What exists today, what is only a plan, and where each piece is tracked. Alder is pre-alpha and in Phase 0.</p>
-<p>Alder is <strong>pre-alpha</strong>, in <strong>Phase 0</strong>. There is no public image to install. These are results from development builds, not a release checklist.</p>
+<p>Alder is <strong>pre-alpha</strong>, in <strong>Phase 0</strong>. There is no public image to install. A <a href="/download/">private ISO</a> reached the installer’s review screen offline. We cancelled before installation and verified that both virtual disks were unchanged. The development builds below are separate tests.</p>
 <h2 id="running-apps">Running apps <a class="anchor" href="#running-apps" aria-label="Link to this section">#</a></h2>
-<p><a href="/docs/files/">Files</a> browses local folders and shows Git status. <a href="/docs/editor/">Editor</a> supports focus mode, find and replace, a live Markdown preview and a code outline in sample documents. <a href="/docs/terminal/">Terminal</a> runs host shells in separate panes, searches their output and shows command status when the shell provides it.</p>
+<p><a href="/docs/files/">Files</a> browses local folders and shows Git status. <a href="/docs/editor/">Editor</a> supports focus mode, find and replace, a live Markdown preview and a code outline in sample documents. <a href="/docs/terminal/">Terminal</a> runs host shells in separate panes, searches their output and shows command status when the shell provides it. It <a href="https://github.com/alderlinux/alder/blob/7cfca89d4a1f700f925eb207fb2a5c56fa8aae83/docs/evidence/apps/terminal/README.md#confirm-before-closing-759">asks before closing</a> when work might still be running.</p>
 <p>The <a href="/docs/apps/">app screenshots</a> show the running GTK windows with sample data in a headless Wayland session. They do not show an installed desktop. The <a href="https://github.com/alderlinux/alder/tree/5a8410f02e3fcbfee7a48af894d11778a507836b/docs/evidence/apps">capture notes</a> explain what was tested separately.</p>
 <h2 id="what-has-run-in-a-virtual-machine">What has run, in a virtual machine <a class="anchor" href="#what-has-run-in-a-virtual-machine" aria-label="Link to this section">#</a></h2>
 <p>These tests used QEMU/KVM with software rendering. They do not replace the checks on reference hardware.</p>
@@ -85,14 +87,14 @@
 <ul><li><strong>Reference hardware.</strong> VM captures cannot establish text quality, motion, display scaling or sleep and wake behaviour on a laptop.</li><li><strong>App replacement.</strong> The image checks for <a href="https://github.com/alderlinux/alder/issues/410">Files</a>, <a href="https://github.com/alderlinux/alder/issues/394">Editor</a> and <a href="https://github.com/alderlinux/alder/issues/377">Terminal</a> are separate from running each app on its own.</li><li><strong>Release.</strong> The <a href="https://github.com/alderlinux/alder/issues/16">Phase 0 gates</a> still need evidence before Alder moves on.</li></ul>
 <h2 id="how-to-follow-progress">How to follow progress <a class="anchor" href="#how-to-follow-progress" aria-label="Link to this section">#</a></h2>
 <ul><li>The <a href="https://github.com/alderlinux/alder/milestone/1">Phase 0 milestone</a> lists the open work in pickup order.</li><li><a href="https://github.com/alderlinux/alder/issues">Issues</a> are the only intake channel and the only backlog.</li><li>Decisions that are costly to reverse are written up as <a href="https://github.com/alderlinux/alder/blob/main/docs/rfcs/README.md">RFCs</a> first.</li></ul>
-<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/" rel="prev"><span>Previous</span>Alder Linux documentation</a><a class="next" href="/docs/roadmap/" rel="next"><span>Next</span>Roadmap</a></nav>
-<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/status.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/download/" rel="prev"><span>Previous</span>Download Alder Linux</a><a class="next" href="/docs/roadmap/" rel="next"><span>Next</span>Roadmap</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux/alderlinux.github.io/edit/main/content/docs/status.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
 </main>
 <nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#running-apps">Running apps</a></li><li class="l2"><a href="#what-has-run-in-a-virtual-machine">What has run, in a virtual machine</a></li><li class="l2"><a href="#what-else-exists">What else exists</a></li><li class="l2"><a href="#what-has-not-been-done">What has not been done</a></li><li class="l2"><a href="#how-to-follow-progress">How to follow progress</a></li></ul></nav>
 </div>
 <div class="wrap">
   <footer>
-    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/download/">ISO status</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
     <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
     <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
   </footer>

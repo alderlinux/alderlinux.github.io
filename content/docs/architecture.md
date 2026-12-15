@@ -25,9 +25,9 @@ The rule that shapes everything: **Alder owns what the user sees, touches and fe
 
 ## Base
 
-Alder is built on Fedora bootc: the recipe starts `FROM quay.io/fedora/fedora-bootc` and adds the desktop packages and Alder's own binaries. Fedora supplies the kernel, Mesa and firmware updates, SELinux policy, security updates and a boot chain firmware already trusts. Fedora's branding is removed.
+Alder is built on Fedora bootc: the recipe starts `FROM quay.io/fedora/fedora-bootc` and adds the desktop packages and Alder's own binaries. Fedora supplies the kernel, Mesa and firmware updates, SELinux policy, security updates and signed boot components. The private installer still shows Fedora’s name at review. [Installer identification]({{issues}}/1043) is a separate task from branding the installed system.
 
-The image includes the NVIDIA driver and the proprietary Wi-Fi and Bluetooth drivers, so hardware works without installing anything. (In progress; see [status](/docs/status/).)
+The aim is to include the drivers a machine needs without extra setup. Real hardware and Secure Boot checks are still outstanding. See [status](/docs/status/).
 
 ## Compositor
 
