@@ -17,7 +17,7 @@ of site/ and a pull request shows exactly what visitors will get. tools/check.py
 
 Markdown here is the small subset these pages use: headings, paragraphs, lists, tables, block quotes
 (rendered as callouts), fenced code, inline code, links, emphasis, and raw HTML blocks. Beyond that:
-  {{shot 08-groves}}   a figure with the mockup, its caption, and a link to the full size
+  {{shot 08j-groves-overview}}   a figure with the mockup, its caption, and a link to the full size
   {{gallery 14-a 14-b}}   a small gallery of those pictures; a click enlarges one (gallery.js)
   {{repo}} {{rfcs}} {{docsrc}} {{issues}}   the GitHub locations of Alder's repository
 """
@@ -65,7 +65,7 @@ def load_shots() -> dict[str, dict]:
         shot = dict(shot)
         shot.update(sizes[shot["id"]])
         base = shot['id'].rsplit('-', 1)[0]
-        if shot.get('from') in ('apps', 'groves-current', 'groves-native') and base in revisions:
+        if shot.get('from') in ('apps', 'groves-native') and base in revisions:
             shot['scale'] = native['scale']
             shot['revision'] = revisions[base]
         out[shot["id"]] = shot
@@ -81,8 +81,6 @@ def largest(shot: dict) -> str:
 
 
 def tag(shot: dict) -> str:
-    if shot.get('from') in ('groves', 'groves-current'):
-        return 'Screenshot · Earlier build'
     return {"screenshot": "Screenshot", "vm": "Screenshot in a VM"}.get(shot.get("kind"), "Design mockup")
 
 

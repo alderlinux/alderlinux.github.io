@@ -25,23 +25,11 @@ On another Linux desktop you can build from the [Alder repository]({{repo}}). Yo
 
 The team created, started, updated and removed groves using rootless Podman 5.7. They also installed a compiler inside a grove and checked that a running grove was still there after reopening the app. See the [test record]({{repo}}/blob/main/apps/groves/docs/status.md) for the hosts and limitations. A button in a screenshot doesn’t establish that the integration works on every desktop.
 
-### Earlier build with live Podman containers
-
-These [older screenshots]({{repo}}/blob/cd14b988d4c1d044bf6547db94f4518ae1e35f61/apps/groves/docs/parity.md) show the previous layout, including a built-in terminal that Groves no longer has. The containers ran Alpine Linux, regardless of their names. Today Groves asks a separate [Terminal](/docs/terminal/) to open a tab.
-
-{{gallery groves-creating groves-update groves-exported-apps groves-error groves-all groves-detail groves-new groves-first-run groves-terminal}}
-
 ## The designs
 
 Compare the [running windows](#screenshots) with these [approved designs]({{repo}}/blob/26c17709e6ede737806ecbfa74fdef717953127a/design/milestones.md#native-groves-windows) in the same order. The app uses a back button and the grove name where the detail design shows a longer path.
 
 {{gallery 08j-groves-overview 08k-groves-first-run 08l-groves-detail 08m-groves-new 08j-groves-overview-dark 08k-groves-first-run-dark 08l-groves-detail-dark 08m-groves-new-dark}}
-
-### Earlier desktop designs
-
-These scenes show other card states and how Groves fits into the desktop. The older New grove mockup shows different distributions.
-
-{{gallery 08-groves 08b-grove-detail 08c-grove-create 08g-groves-first-run 08h-groves-states 08i-groves-in-the-shell}}
 
 ## Read more
 

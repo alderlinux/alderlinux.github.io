@@ -55,7 +55,7 @@ Inter for the interface, JetBrains Mono for code. The serif, Fraunces, is for th
 
 In [Groves](/docs/groves/) and [Monitor](/docs/monitor/), a limit or a timestamp can matter as much as the number above it. They use a stronger text colour. In [Files](/docs/files/), shorter action labels keep the project controls in view beside a preview. On the [lock screen](/docs/lock-and-login/), the clock changes colour with the sky.
 
-{{gallery 08-groves 08e-groves-launcher 14b-monitor-overview-dark 15b-files-project-list 19-lock-screen}}
+{{gallery 08j-groves-overview 08e-groves-launcher 14b-monitor-overview-dark 15b-files-project-list 19-lock-screen}}
 
 ## Read more
 

@@ -14,7 +14,7 @@ The website of [Alder Linux](https://github.com/alderlinux/alder), published by 
 | [`site/assets/`](site/assets) | `tokens.css`, the mark, wallpapers and fonts are copied from `alderlinux/alder`'s `design/` folder and must not be edited here; `shots/` holds the optimised mockups. `DESIGN_COMMIT` records the commit they came from. |
 | [`tools/build.py`](tools/build.py) | Content to pages. Standard library only. `--check` reports stale output. |
 | [`tools/check.py`](tools/check.py) | Links, anchors, ids, images, off-origin requests and budgets. Run by CI on every pull request and before every deploy. |
-| [`tools/sync-design.py`](tools/sync-design.py) | Refreshes `site/assets/` from a checkout of `alderlinux/alder`, then runs [`make-images.py`](tools/make-images.py) (AVIF and WebP at up to four widths; run it by hand with `--groves=` (historical Podman), `--groves-current=` (earlier GTK), `--groves-native=` (current GTK), `--evidence=`, `--shell=` or `--apps=` folders to add screenshots) and [`make-fonts.py`](tools/make-fonts.py) (WOFF2). These two need `pip install Pillow fonttools brotli`. |
+| [`tools/sync-design.py`](tools/sync-design.py) | Refreshes `site/assets/` from a checkout of `alderlinux/alder`, then runs [`make-images.py`](tools/make-images.py) (AVIF and WebP at up to four widths; run it by hand with `--groves-native=` (GTK), `--evidence=`, `--shell=` or `--apps=` folders to add screenshots) and [`make-fonts.py`](tools/make-fonts.py) (WOFF2). These two need `pip install Pillow fonttools brotli`. |
 | [`.github/workflows/`](.github/workflows) | `pages.yml` publishes `site/` on every push to `main`; `check.yml` runs the checks on pull requests. |
 
 ## Working on it
@@ -69,13 +69,13 @@ for theme in light dark; do
 done
 ```
 
-**Groves** (use the revision containing `groves-overview` in [native.json](content/native.json), or `cd14b988d4c1d044bf6547db94f4518ae1e35f61` for the earlier `groves-cards` set): build `cargo build --locked -p groves` from `/src` in the Fedora environment. Use the [New grove capture setup](https://github.com/alderlinux/alder/tree/cd14b988d4c1d044bf6547db94f4518ae1e35f61/docs/evidence/groves/1001) with fresh offline sessions, `/src/apps/groves` and `/src/crates/alder-ui/icons` available for icon lookup, Cairo and no blur. Tile one window with `default_border none` in headless Sway. Run separately at `1440x840 scale 1` and `4320x2520 scale 3`, using `grim` to save the full output to `target/normal` and `target/native` respectively. Use `GROVES_DARK=1` for dark only. Save each as `<stem>-<light|dark>.png`:
+**Groves** (use the revision containing `groves-overview` in [native.json](content/native.json)): build `cargo build --locked -p groves` from `/src` in the Fedora environment. Use the [New grove capture setup](https://github.com/alderlinux/alder/tree/cd14b988d4c1d044bf6547db94f4518ae1e35f61/docs/evidence/groves/1001) with fresh offline sessions, `/src/apps/groves` and `/src/crates/alder-ui/icons` available for icon lookup, Cairo and no blur. Tile one window with `default_border none` in headless Sway. Run separately at `1440x840 scale 1` and `4320x2520 scale 3`, using `grim` to save the full output to `target/normal` and `target/native` respectively. Use `GROVES_DARK=1` for dark only. Save each as `<stem>-<light|dark>.png`:
 
 - For the current set keep `wtype -s 60000` running from before launch. `cards`: `GROVES_FIXTURE=1`; after startup press Tab four times, then Down to focus `rust-dev`. For the earlier set omit these keys and connect the keyboard only for `new`.
 - `detail`: `GROVES_FIXTURE=1 GROVES_SHOW=rust-dev`, no keys.
 - `empty`: `GROVES_FIXTURE=empty`; `new`: same, then `wtype -M ctrl -k n -m ctrl`. Do not submit.
 
-Generate the 1× variants from this website checkout with `python3 tools/make-images.py ../alder/design/mockups --groves-native=../alder/target/normal --shell=../alder/docs/evidence/shell`. For the earlier GTK set use `--groves-current=` instead. The 3× command requires `--revision` because the two sets share filenames. The 08j–08m **designs** come from [the approved reference set](https://github.com/alderlinux/alder/tree/26c17709e6ede737806ecbfa74fdef717953127a/design/mockups), not the capture directories. The Launcher search pair is from [these committed crops](https://github.com/alderlinux/alder/blob/ffad277b2049b33d2218c55c8e72617a00ed1588/docs/evidence/shell/2026-12-14-985-context.md), not a new 3× rendering.
+Generate the 1× variants from this website checkout with `python3 tools/make-images.py ../alder/design/mockups --groves-native=../alder/target/normal --shell=../alder/docs/evidence/shell`. Use `--revision` to pin the 3× originals to the same build. The 08j–08m **designs** come from [the approved reference set](https://github.com/alderlinux/alder/tree/26c17709e6ede737806ecbfa74fdef717953127a/design/mockups), not the capture directories. The Launcher search pair is from [these committed crops](https://github.com/alderlinux/alder/blob/ffad277b2049b33d2218c55c8e72617a00ed1588/docs/evidence/shell/2026-12-14-985-context.md), not a new 3× rendering.
 
 From this website checkout, run the following for each set, pointing `alder` to its checkout:
 
@@ -88,7 +88,7 @@ Omit `--revision` only if the folder contains all sets from their respective bui
 
 ### Adding pages
 
-A new docs page is a new `content/docs/<slug>.md` and a line in `content/nav.json`. In Markdown, `{{shot 08-groves}}` places a mockup from `shots.json`, `{{gallery id id ...}}` places several in a scrollable strip with a local full-size viewer, previous/next buttons, a title picker, arrow keys and Home/End (a mockup is labelled a design, a `"kind": "screenshot"` or `"vm"` entry a screenshot), and `{{repo}}`, `{{rfcs}}`, `{{docsrc}}`, `{{designsrc}}` and `{{issues}}` name places in `alderlinux/alder`. Link to the RFCs and issues there rather than copying them: the docs pages summarise and point.
+A new docs page is a new `content/docs/<slug>.md` and a line in `content/nav.json`. In Markdown, `{{shot 08j-groves-overview}}` places a mockup from `shots.json`, `{{gallery id id ...}}` places several in a scrollable strip with a local full-size viewer, previous/next buttons, a title picker, arrow keys and Home/End (a mockup is labelled a design, a `"kind": "screenshot"` or `"vm"` entry a screenshot), and `{{repo}}`, `{{rfcs}}`, `{{docsrc}}`, `{{designsrc}}` and `{{issues}}` name places in `alderlinux/alder`. Link to the RFCs and issues there rather than copying them: the docs pages summarise and point.
 
 Rules:
 

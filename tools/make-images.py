@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Make the site's pictures from the design v3 mockups.
 
-    python3 tools/make-images.py <alder>/design/mockups [--groves=<groves>/docs/screenshots]
+    python3 tools/make-images.py <alder>/design/mockups
                                     [--evidence=<a folder with the PNGs of alder's docs/evidence/m1 and m2>]
-                                    [--apps=<alder>/docs/evidence/apps] [--groves-current=<earlier fixtures>]
+                                    [--apps=<alder>/docs/evidence/apps]
                                     [--groves-native=<native window fixtures>]
                                     [--shell=<alder>/docs/evidence/shell] [--all]
     python3 tools/make-images.py --native=<folder of separately rendered high-density app PNGs>
@@ -72,11 +72,7 @@ def main() -> int:
         return 2
     src = {"mockups": pathlib.Path(args[0])}
     for a in sys.argv[1:]:
-        if a.startswith("--groves="):
-            src["groves"] = pathlib.Path(a.split("=", 1)[1])
-        elif a.startswith("--groves-current="):
-            src["groves-current"] = pathlib.Path(a.split("=", 1)[1])
-        elif a.startswith("--groves-native="):
+        if a.startswith("--groves-native="):
             src["groves-native"] = pathlib.Path(a.split("=", 1)[1])
         elif a.startswith("--evidence="):
             src["evidence"] = pathlib.Path(a.split("=", 1)[1])
