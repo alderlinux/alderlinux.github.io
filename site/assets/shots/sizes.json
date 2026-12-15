@@ -843,5 +843,93 @@
  "08e-groves-launcher": {
   "width": 1920,
   "height": 1200
+ },
+ "groves-cards-light": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-cards-dark": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-create-light": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-create-dark": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-rust-light": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-rust-dark": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-start-light": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "groves-start-dark": {
+  "width": 1440,
+  "height": 840,
+  "widths": [
+   480,
+   960,
+   1440
+  ]
+ },
+ "launcher-results-light": {
+  "width": 840,
+  "height": 390,
+  "widths": [
+   480,
+   840
+  ]
+ },
+ "launcher-results-dark": {
+  "width": 840,
+  "height": 390,
+  "widths": [
+   480,
+   840
+  ]
  }
 }

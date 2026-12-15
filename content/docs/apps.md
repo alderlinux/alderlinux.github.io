@@ -4,9 +4,9 @@ summary: Screenshots of Files, Editor, Terminal and Groves, and the designs for 
 nav: App suite
 ---
 
-Files, Editor and Terminal now run as early GTK apps. Their screenshots show sample data in a headless Wayland session, without the rest of the desktop. Groves runs on Linux. These are development builds, not a release of Alder.
+Files, Editor, Terminal and Groves are running GTK apps. These screenshots show development builds with sample data in a headless Wayland session, without the rest of the desktop.
 
-{{gallery files-home-teal-light editor-preview-light terminal-search-light groves-all}}
+{{gallery files-home-teal-light editor-preview-light terminal-search-light groves-cards-light}}
 
 ## The suite
 
