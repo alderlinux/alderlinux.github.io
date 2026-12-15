@@ -2,7 +2,7 @@
   "groups": [
     {
       "title": "Alder",
-      "pages": ["index", "status", "roadmap", "faq", "out-of-the-box", "architecture", "updates"]
+      "pages": ["index", "download", "status", "roadmap", "faq", "out-of-the-box", "architecture", "updates"]
     },
     {
       "title": "App suite",

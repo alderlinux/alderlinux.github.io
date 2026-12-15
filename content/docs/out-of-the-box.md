@@ -1,9 +1,9 @@
 ---
-title: What works out of the box
-summary: What is already in the Alder image on the first boot: codecs, drivers, firmware, file systems, printing, Bluetooth, sharing and fonts.
+title: Out-of-the-box support plan
+summary: What Alder aims to support on first boot, from graphics and wireless to printing and fonts.
 ---
 
-Alder is one image, and the image has no package manager. Everything below is in it, and nothing needs installing or configuring on the first boot. The list is checked by the image's tests; what needs a real device (a printer, a phone, a graphics card) has not yet run on real machines, because nothing has. See [status](/docs/status/).
+> **These are goals, not verified hardware support.** The [image recipe]({{repo}}/blob/main/image/Containerfile) includes packages for many of these tasks. A package check does not establish that a device works on an installed desktop. See [status](/docs/status/) for results.
 
 ## Video and audio
 

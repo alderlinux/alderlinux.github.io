@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What works out of the box · Alder Linux</title>
-<meta name="description" content="What is already in the Alder image on the first boot: codecs, drivers, firmware, file systems, printing, Bluetooth, sharing and fonts.">
+<title>Out-of-the-box support plan · Alder Linux</title>
+<meta name="description" content="What Alder aims to support on first boot, from graphics and wireless to printing and fonts.">
 <link rel="canonical" href="https://alderlinux.dev/docs/out-of-the-box/">
-<meta property="og:title" content="What works out of the box · Alder Linux">
-<meta property="og:description" content="What is already in the Alder image on the first boot: codecs, drivers, firmware, file systems, printing, Bluetooth, sharing and fonts.">
+<meta property="og:title" content="Out-of-the-box support plan · Alder Linux">
+<meta property="og:description" content="What Alder aims to support on first boot, from graphics and wireless to printing and fonts.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://alderlinux.dev/docs/out-of-the-box/">
 <meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
@@ -32,6 +32,7 @@
       <a class="opt" href="/docs/apps/">Apps</a>
       <a class="opt" href="/docs/roadmap/">Roadmap</a>
       <a class="opt" href="/docs/design/">Design</a>
+      <a class="opt" href="/download/">ISO status</a>
       <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
       <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
     </nav>
@@ -46,10 +47,11 @@
 <nav class="side" id="docnav" aria-label="Documentation">
 <details class="side-group" open><summary class="side-title">Alder</summary><ul>
 <li><a href="/docs/">Overview</a></li>
+<li><a href="/download/">ISO download status</a></li>
 <li><a href="/docs/status/">Status</a></li>
 <li><a href="/docs/roadmap/">Roadmap</a></li>
 <li><a href="/docs/faq/">FAQ</a></li>
-<li><a href="/docs/out-of-the-box/" aria-current="page">What works out of the box</a></li>
+<li><a href="/docs/out-of-the-box/" aria-current="page">Out-of-the-box support plan</a></li>
 <li><a href="/docs/architecture/">Architecture</a></li>
 <li><a href="/docs/updates/">Updates and rollback</a></li>
 </ul></details>
@@ -69,9 +71,9 @@
 </aside>
 <main id="main" class="doc" tabindex="-1">
 <p class="crumbs"><a href="/docs/">Docs</a> / Alder</p>
-<h1>What works out of the box</h1>
-<p class="summary">What is already in the Alder image on the first boot: codecs, drivers, firmware, file systems, printing, Bluetooth, sharing and fonts.</p>
-<p>Alder is one image, and the image has no package manager. Everything below is in it, and nothing needs installing or configuring on the first boot. The list is checked by the image's tests; what needs a real device (a printer, a phone, a graphics card) has not yet run on real machines, because nothing has. See <a href="/docs/status/">status</a>.</p>
+<h1>Out-of-the-box support plan</h1>
+<p class="summary">What Alder aims to support on first boot, from graphics and wireless to printing and fonts.</p>
+<aside class="callout"><p><strong>These are goals, not verified hardware support.</strong> The <a href="https://github.com/alderlinux/alder/blob/main/image/Containerfile">image recipe</a> includes packages for many of these tasks. A package check does not establish that a device works on an installed desktop. See <a href="/docs/status/">status</a> for results.</p></aside>
 <h2 id="video-and-audio">Video and audio <a class="anchor" href="#video-and-audio" aria-label="Link to this section">#</a></h2>
 <ul><li>H.264, H.265, AV1, VP9, AAC, MP3, Opus, AC-3 and the other common formats play, in the apps that come with Alder and in Flatpak apps.</li><li>Hardware video decoding and encoding for AMD, Intel and NVIDIA graphics.</li><li>Bluetooth audio in SBC, AAC, aptX, LDAC and LC3, and headset calls.</li></ul>
 <h2 id="pictures">Pictures <a class="anchor" href="#pictures" aria-label="Link to this section">#</a></h2>
@@ -89,13 +91,13 @@
 <h2 id="not-yet">Not yet <a class="anchor" href="#not-yet" aria-label="Link to this section">#</a></h2>
 <ul><li>Settings pages for Bluetooth (pairing, and sending and receiving files), sharing, printers and firmware. The services run; the pages are <a href="https://github.com/alderlinux/alder/issues/585">planned</a>.</li><li>Sharing from Files, which is <a href="https://github.com/alderlinux/alder/issues/584">planned</a>.</li><li>Typing Chinese, Japanese, Korean and Indic scripts.</li></ul>
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/faq/" rel="prev"><span>Previous</span>FAQ</a><a class="next" href="/docs/architecture/" rel="next"><span>Next</span>Architecture</a></nav>
-<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/out-of-the-box.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+<p class="meta"><a href="https://github.com/alderlinux/alderlinux.github.io/edit/main/content/docs/out-of-the-box.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
 </main>
 <nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#video-and-audio">Video and audio</a></li><li class="l2"><a href="#pictures">Pictures</a></li><li class="l2"><a href="#drives-archives-and-phones">Drives, archives and phones</a></li><li class="l2"><a href="#printers-and-scanners">Printers and scanners</a></li><li class="l2"><a href="#sharing">Sharing</a></li><li class="l2"><a href="#hardware">Hardware</a></li><li class="l2"><a href="#fonts">Fonts</a></li><li class="l2"><a href="#not-yet">Not yet</a></li></ul></nav>
 </div>
 <div class="wrap">
   <footer>
-    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/download/">ISO status</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
     <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
     <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
   </footer>

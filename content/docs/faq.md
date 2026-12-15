@@ -5,7 +5,7 @@ summary: Short answers about what Alder is, what it is built from, and when you 
 
 ## Can I install it?
 
-Not yet. Alder is pre-alpha, in Phase 0. The first image will include [Groves](/docs/groves/). See [status](/docs/status/).
+Not yet. Alder is in pre-alpha. The [ISO download page](/download/) tracks the installation tests and what remains before a public release.
 
 ## Are the pictures screenshots?
 
@@ -21,7 +21,7 @@ Fedora bootc for the base, KWin as the compositor, and its own shell and apps in
 
 ## Do I need to install drivers?
 
-No. The one image includes the NVIDIA driver and the proprietary Wi-Fi and Bluetooth drivers, so graphics and wireless work out of the box. So do video and audio codecs, printers, Bluetooth, file systems and fonts: see [what works out of the box](/docs/out-of-the-box/). Some of this is still being added to the image; see [status](/docs/status/).
+We can’t say yet. The [hardware support plan](/docs/out-of-the-box/) includes graphics, wireless and peripherals. Building a driver is different from testing it on a machine with Secure Boot enabled.
 
 ## What if the plan does not work?
 
@@ -41,7 +41,7 @@ Groves shows existing Distrobox boxes as cards and opens, updates and deletes th
 
 ## Which hardware will it support?
 
-Alder is tuned and measured on two or three named reference machines. Other hardware runs what Fedora runs, with the included drivers.
+No machines are qualified yet. The [roadmap](/docs/roadmap/) calls for testing on named reference machines before making hardware recommendations.
 
 ## What are the licences?
 

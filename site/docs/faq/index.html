@@ -32,6 +32,7 @@
       <a class="opt" href="/docs/apps/">Apps</a>
       <a class="opt" href="/docs/roadmap/">Roadmap</a>
       <a class="opt" href="/docs/design/">Design</a>
+      <a class="opt" href="/download/">ISO status</a>
       <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
       <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
     </nav>
@@ -46,10 +47,11 @@
 <nav class="side" id="docnav" aria-label="Documentation">
 <details class="side-group" open><summary class="side-title">Alder</summary><ul>
 <li><a href="/docs/">Overview</a></li>
+<li><a href="/download/">ISO download status</a></li>
 <li><a href="/docs/status/">Status</a></li>
 <li><a href="/docs/roadmap/">Roadmap</a></li>
 <li><a href="/docs/faq/" aria-current="page">FAQ</a></li>
-<li><a href="/docs/out-of-the-box/">What works out of the box</a></li>
+<li><a href="/docs/out-of-the-box/">Out-of-the-box support plan</a></li>
 <li><a href="/docs/architecture/">Architecture</a></li>
 <li><a href="/docs/updates/">Updates and rollback</a></li>
 </ul></details>
@@ -72,7 +74,7 @@
 <h1>FAQ</h1>
 <p class="summary">Short answers about what Alder is, what it is built from, and when you can use it.</p>
 <h2 id="can-i-install-it">Can I install it? <a class="anchor" href="#can-i-install-it" aria-label="Link to this section">#</a></h2>
-<p>Not yet. Alder is pre-alpha, in Phase 0. The first image will include <a href="/docs/groves/">Groves</a>. See <a href="/docs/status/">status</a>.</p>
+<p>Not yet. Alder is in pre-alpha. The <a href="/download/">ISO download page</a> tracks the installation tests and what remains before a public release.</p>
 <h2 id="are-the-pictures-screenshots">Are the pictures screenshots? <a class="anchor" href="#are-the-pictures-screenshots" aria-label="Link to this section">#</a></h2>
 <p>Check the caption. <strong>Design mockup</strong> shows the intended design. <strong>Screenshot</strong> shows running software, including the <a href="/docs/apps/">early app builds</a> with sample data. <strong>Screenshot in a VM</strong> shows software running in a virtual machine. None of these means an image is ready to install.</p>
 <h2 id="is-alder-a-new-linux-distribution">Is Alder a new Linux distribution? <a class="anchor" href="#is-alder-a-new-linux-distribution" aria-label="Link to this section">#</a></h2>
@@ -80,7 +82,7 @@
 <h2 id="what-is-alder-built-on">What is Alder built on? <a class="anchor" href="#what-is-alder-built-on" aria-label="Link to this section">#</a></h2>
 <p>Fedora bootc for the base, KWin as the compositor, and its own shell and apps in Rust on GTK 4 and libadwaita. See <a href="/docs/architecture/">architecture</a>.</p>
 <h2 id="do-i-need-to-install-drivers">Do I need to install drivers? <a class="anchor" href="#do-i-need-to-install-drivers" aria-label="Link to this section">#</a></h2>
-<p>No. The one image includes the NVIDIA driver and the proprietary Wi-Fi and Bluetooth drivers, so graphics and wireless work out of the box. So do video and audio codecs, printers, Bluetooth, file systems and fonts: see <a href="/docs/out-of-the-box/">what works out of the box</a>. Some of this is still being added to the image; see <a href="/docs/status/">status</a>.</p>
+<p>We can’t say yet. The <a href="/docs/out-of-the-box/">hardware support plan</a> includes graphics, wireless and peripherals. Building a driver is different from testing it on a machine with Secure Boot enabled.</p>
 <h2 id="what-if-the-plan-does-not-work">What if the plan does not work? <a class="anchor" href="#what-if-the-plan-does-not-work" aria-label="Link to this section">#</a></h2>
 <p>Phase 0 exists to find out. If a KWin session without Plasma's shell, or a GTK taskbar on it, does not work, the fallback is Plasma arranged as a taskbar in Alder's look. See the <a href="/docs/roadmap/#the-five-gates">gate review</a>.</p>
 <h2 id="how-do-i-install-software">How do I install software? <a class="anchor" href="#how-do-i-install-software" aria-label="Link to this section">#</a></h2>
@@ -90,19 +92,19 @@
 <h2 id="will-it-work-with-my-distrobox-boxes">Will it work with my Distrobox boxes? <a class="anchor" href="#will-it-work-with-my-distrobox-boxes" aria-label="Link to this section">#</a></h2>
 <p>Groves shows existing Distrobox boxes as cards and opens, updates and deletes them without changing how they are set up.</p>
 <h2 id="which-hardware-will-it-support">Which hardware will it support? <a class="anchor" href="#which-hardware-will-it-support" aria-label="Link to this section">#</a></h2>
-<p>Alder is tuned and measured on two or three named reference machines. Other hardware runs what Fedora runs, with the included drivers.</p>
+<p>No machines are qualified yet. The <a href="/docs/roadmap/">roadmap</a> calls for testing on named reference machines before making hardware recommendations.</p>
 <h2 id="what-are-the-licences">What are the licences? <a class="anchor" href="#what-are-the-licences" aria-label="Link to this section">#</a></h2>
 <p>Alder's code is GPL-3.0-only, design tokens are MIT and artwork is CC BY-SA 4.0. See <a href="/docs/licences/">licences</a>.</p>
 <h2 id="where-do-i-ask-something-else">Where do I ask something else? <a class="anchor" href="#where-do-i-ask-something-else" aria-label="Link to this section">#</a></h2>
 <p>Open an <a href="https://github.com/alderlinux/alder/issues">issue</a>. Issues are the only intake channel.</p>
-<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/roadmap/" rel="prev"><span>Previous</span>Roadmap</a><a class="next" href="/docs/out-of-the-box/" rel="next"><span>Next</span>What works out of the box</a></nav>
-<p class="meta"><a href="https://github.com/alderlinux.github.iolinux/alderlinux.github.io/edit/main/content/docs/faq.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/roadmap/" rel="prev"><span>Previous</span>Roadmap</a><a class="next" href="/docs/out-of-the-box/" rel="next"><span>Next</span>Out-of-the-box support plan</a></nav>
+<p class="meta"><a href="https://github.com/alderlinux/alderlinux.github.io/edit/main/content/docs/faq.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
 </main>
 <nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#can-i-install-it">Can I install it?</a></li><li class="l2"><a href="#are-the-pictures-screenshots">Are the pictures screenshots?</a></li><li class="l2"><a href="#is-alder-a-new-linux-distribution">Is Alder a new Linux distribution?</a></li><li class="l2"><a href="#what-is-alder-built-on">What is Alder built on?</a></li><li class="l2"><a href="#do-i-need-to-install-drivers">Do I need to install drivers?</a></li><li class="l2"><a href="#what-if-the-plan-does-not-work">What if the plan does not work?</a></li><li class="l2"><a href="#how-do-i-install-software">How do I install software?</a></li><li class="l2"><a href="#what-is-groves">What is Groves?</a></li><li class="l2"><a href="#will-it-work-with-my-distrobox-boxes">Will it work with my Distrobox boxes?</a></li><li class="l2"><a href="#which-hardware-will-it-support">Which hardware will it support?</a></li><li class="l2"><a href="#what-are-the-licences">What are the licences?</a></li><li class="l2"><a href="#where-do-i-ask-something-else">Where do I ask something else?</a></li></ul></nav>
 </div>
 <div class="wrap">
   <footer>
-    <p class="links"><a href="/docs/">Docs</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+    <p class="links"><a href="/docs/">Docs</a> · <a href="/download/">ISO status</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
     <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
     <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
   </footer>
