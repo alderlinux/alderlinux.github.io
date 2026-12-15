@@ -1,9 +1,9 @@
 ---
 title: Configuration reference
-summary: Every setting Alder has, in plain text files in one folder: its type, default and meaning.
+summary: Alder’s desktop configuration keys, their types and defaults, and how the TOML files fit together.
 ---
 
-Alder's whole desktop lives in `~/.config/alder`: one small TOML file per area. Any dotfiles tool can carry that folder from one machine to another. Settings writes the same files, so a change made in either place shows in the other, and Settings keeps your comments.
+Alder reads desktop preferences from `~/.config/alder/`, one TOML file per area. You can keep these files in a dotfiles repository. For example, to set taskbar pins and window behaviour, use `desk.toml`:
 
 ```toml
 # ~/.config/alder/desk.toml
@@ -16,13 +16,11 @@ double_click = "maximize"
 focus = "click"
 ```
 
-- **Every key is optional.** A key you leave out has its default.
-- **Layers.** `~/.config/alder/` is yours, `/etc/alder/` is an administrator's, and the image's defaults are in `/usr/share/alder/defaults/`. Yours wins.
-- **A mistake is named, not fatal.** A wrong value is ignored and the desk keeps the last good one. Alder says which file, line and key.
-- **Changes apply live.** Save the file and the desk follows.
-- **Keep the TOML.** The derived files at the end of this page are rewritten at sign-in and on every change; leave them out of a dotfiles repository.
+- **Every key is optional.** Your value takes precedence over `/etc/alder/`, then `/usr/share/alder/defaults/`, then the built-in default. A list replaces the list beneath it.
+- **On reload**, an invalid value keeps its last good setting. If the file cannot be parsed, the previous settings stay in effect.
+- **Keep the TOML**, not the derived files listed below. Alder can regenerate those files.
 
-Alder is pre-alpha. These keys are not stable until a release reads them. The page is generated from the schemas the desk validates with, so it matches the code; the source is [`docs/reference/configuration.md`]({{repo}}/blob/main/docs/reference/configuration.md).
+Alder is in pre-alpha. These keys can change. The tables come from [Alder’s configuration schemas]({{repo}}/blob/main/docs/reference/configuration.md). A key listed here does not guarantee a Settings control or live reload in every app.
 
 ## appearance.toml
 
@@ -52,7 +50,7 @@ file = ""
 
 | Key | Type | Default | What it does | Earlier names |
 | --- | --- | --- | --- | --- |
-| `style` | one of `light`, `dark` | `"light"` | The colour style of the desk and every app: "light" or "dark". |  |
+| `style` | one of `light`, `dark`, `auto` | `"light"` | The colour style of the desk and every app: "light", "dark", or "auto" to follow the sun (dark from an hour before sunset to sunrise). |  |
 | `accent` | the name of an accent | `"copper"` | The accent colour, by name. |  |
 | `icon_theme` | text | `"breeze"` | The icon theme, by its folder name under /usr/share/icons. |  |
 | `fonts.interface` | font, `Family Size` | `"Inter 11"` | The font of controls and menus, with its size in points. |  |
@@ -73,14 +71,17 @@ file = ""
 ```toml
 [taskbar]
 pins = ["systemsettings"]
+grid_button = true
+pager_names = false
 
 [launcher]
 files = true
+recents = true
 windows = true
 groves = true
 
 [quick_settings]
-tiles = ["wifi", "bluetooth", "power_profile"]
+tiles = ["wifi", "bluetooth", "do_not_disturb", "night_light", "dark_style", "power_profile"]
 
 [windows]
 buttons_left = ["menu", "on_all_desktops"]
@@ -94,10 +95,13 @@ snapping = true
 | Key | Type | Default | What it does | Earlier names |
 | --- | --- | --- | --- | --- |
 | `taskbar.pins` | list of application id | `["systemsettings"]` | The apps pinned to the taskbar, in order, by application id. |  |
+| `taskbar.grid_button` | true or false | `true` | Whether the taskbar has the grid button that opens the full-screen grid of every app. |  |
+| `taskbar.pager_names` | true or false | `false` | Whether the taskbar's pager names every workspace instead of showing the others as dots. |  |
 | `launcher.files` | true or false | `true` | Whether the launcher searches your files. |  |
+| `launcher.recents` | true or false | `true` | Whether the launcher's start page shows the files you opened recently, from the desktop's recent-files list. Off, the start page shows only open windows. |  |
 | `launcher.windows` | true or false | `true` | Whether the launcher lists open windows. |  |
 | `launcher.groves` | true or false | `true` | Whether the launcher lists your groves and what each can open. |  |
-| `quick_settings.tiles` | list of one of `wifi`, `bluetooth`, `power_profile` | `["wifi", "bluetooth", "power_profile"]` | The tiles of the quick settings panel, in order. |  |
+| `quick_settings.tiles` | list of one of `wifi`, `bluetooth`, `do_not_disturb`, `night_light`, `dark_style`, `power_profile` | `["wifi", "bluetooth", "do_not_disturb", "night_light", "dark_style", "power_profile"]` | The tiles of the quick settings panel, in order. |  |
 | `windows.buttons_left` | list of one of `menu`, `on_all_desktops`, `keep_above`, `keep_below`, `shade`, `help`, `minimize`, `maximize`, `close` | `["menu", "on_all_desktops"]` | The title-bar buttons on the left, in order. |  |
 | `windows.buttons_right` | list of one of `menu`, `on_all_desktops`, `keep_above`, `keep_below`, `shade`, `help`, `minimize`, `maximize`, `close` | `["minimize", "maximize", "close"]` | The title-bar buttons on the right, in order. |  |
 | `windows.double_click` | one of `maximize`, `minimize`, `shade`, `lower`, `none` | `"maximize"` | What double-clicking a title bar does. |  |

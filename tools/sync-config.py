@@ -15,10 +15,10 @@ PAGE = ROOT / "content/docs/configuration.md"
 
 INTRO = """---
 title: Configuration reference
-summary: Every setting Alder has, in plain text files in one folder: its type, default and meaning.
+summary: Alder’s desktop configuration keys, their types and defaults, and how the TOML files fit together.
 ---
 
-Alder's whole desktop lives in `~/.config/alder`: one small TOML file per area. Any dotfiles tool can carry that folder from one machine to another. Settings writes the same files, so a change made in either place shows in the other, and Settings keeps your comments.
+Alder reads desktop preferences from `~/.config/alder/`, one TOML file per area. You can keep these files in a dotfiles repository. For example, to set taskbar pins and window behaviour, use `desk.toml`:
 
 ```toml
 # ~/.config/alder/desk.toml
@@ -31,13 +31,11 @@ double_click = "maximize"
 focus = "click"
 ```
 
-- **Every key is optional.** A key you leave out has its default.
-- **Layers.** `~/.config/alder/` is yours, `/etc/alder/` is an administrator's, and the image's defaults are in `/usr/share/alder/defaults/`. Yours wins.
-- **A mistake is named, not fatal.** A wrong value is ignored and the desk keeps the last good one. Alder says which file, line and key.
-- **Changes apply live.** Save the file and the desk follows.
-- **Keep the TOML.** The derived files at the end of this page are rewritten at sign-in and on every change; leave them out of a dotfiles repository.
+- **Every key is optional.** Your value takes precedence over `/etc/alder/`, then `/usr/share/alder/defaults/`, then the built-in default. A list replaces the list beneath it.
+- **On reload**, an invalid value keeps its last good setting. If the file cannot be parsed, the previous settings stay in effect.
+- **Keep the TOML**, not the derived files listed below. Alder can regenerate those files.
 
-Alder is pre-alpha. These keys are not stable until a release reads them. The page is generated from the schemas the desk validates with, so it matches the code; the source is [`docs/reference/configuration.md`]({{repo}}/blob/main/docs/reference/configuration.md).
+Alder is in pre-alpha. These keys can change. The tables come from [Alder’s configuration schemas]({{repo}}/blob/main/docs/reference/configuration.md). A key listed here does not guarantee a Settings control or live reload in every app.
 
 """
 
