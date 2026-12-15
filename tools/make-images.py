@@ -3,10 +3,11 @@
 
     python3 tools/make-images.py <alder>/design/mockups [--groves=<groves>/docs/screenshots]
                                     [--evidence=<a folder with the PNGs of alder's docs/evidence/m1 and m2>]
-                                    [--apps=<alder>/docs/evidence/apps] [--groves-current=<fixture screenshots>]
+                                    [--apps=<alder>/docs/evidence/apps] [--groves-current=<earlier fixtures>]
+                                    [--groves-native=<native window fixtures>]
                                     [--shell=<alder>/docs/evidence/shell] [--all]
     python3 tools/make-images.py --native=<folder of separately rendered high-density app PNGs>
-                                [--revision=<full Alder commit for just one capture set>]
+                                --revision=<full Alder commit for one capture set>
 
 The mockups are 3456 x 2160 PNGs, 1 to 3 MB each. For every picture in
 content/shots.json this writes AVIF and WebP at four widths into
@@ -35,17 +36,15 @@ WIDTHS = (480, 960, 1440, 1920)
 AVIF_QUALITY, WEBP_QUALITY = 52, 80
 
 
-def native(folder: pathlib.Path, revision: str | None) -> None:
+def native(folder: pathlib.Path, revision: str) -> None:
     """Keep original pixels out of regular srcsets and the incremental thumbnail build."""
     spec = json.loads((ROOT / 'content/native.json').read_text())
     sizes = json.loads((OUT / 'sizes.json').read_text())
     revisions = spec['revisions']
-    if revision is not None and revision not in revisions:
+    if revision not in revisions:
         raise SystemExit(f'No native captures pinned to {revision}')
-    captures = revisions[revision] if revision is not None else {
-        base: stem for group in revisions.values() for base, stem in group.items()
-    }
-    for base, stem in captures.items():
+    # Multiple builds share PNG stems. Never use one folder for all revisions.
+    for base, stem in revisions[revision].items():
         for scheme in ('light', 'dark'):
             sid = f'{base}-{scheme}'
             size = sizes[sid]
@@ -62,7 +61,7 @@ def main() -> int:
     if any(arg.partition('=')[0] == '--native' for arg in sys.argv[1:]):
         parser = argparse.ArgumentParser()
         parser.add_argument('--native', type=pathlib.Path, required=True)
-        parser.add_argument('--revision')
+        parser.add_argument('--revision', required=True)
         options = parser.parse_args()
         native(options.native, options.revision)
         return 0
@@ -77,6 +76,8 @@ def main() -> int:
             src["groves"] = pathlib.Path(a.split("=", 1)[1])
         elif a.startswith("--groves-current="):
             src["groves-current"] = pathlib.Path(a.split("=", 1)[1])
+        elif a.startswith("--groves-native="):
+            src["groves-native"] = pathlib.Path(a.split("=", 1)[1])
         elif a.startswith("--evidence="):
             src["evidence"] = pathlib.Path(a.split("=", 1)[1])
         elif a.startswith("--apps="):

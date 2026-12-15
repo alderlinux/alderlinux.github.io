@@ -65,7 +65,7 @@ def load_shots() -> dict[str, dict]:
         shot = dict(shot)
         shot.update(sizes[shot["id"]])
         base = shot['id'].rsplit('-', 1)[0]
-        if shot.get('from') in ('apps', 'groves-current') and base in revisions:
+        if shot.get('from') in ('apps', 'groves-current', 'groves-native') and base in revisions:
             shot['scale'] = native['scale']
             shot['revision'] = revisions[base]
         out[shot["id"]] = shot
@@ -81,7 +81,7 @@ def largest(shot: dict) -> str:
 
 
 def tag(shot: dict) -> str:
-    if shot.get('from') == 'groves':
+    if shot.get('from') in ('groves', 'groves-current'):
         return 'Screenshot · Earlier build'
     return {"screenshot": "Screenshot", "vm": "Screenshot in a VM"}.get(shot.get("kind"), "Design mockup")
 
