@@ -7,7 +7,7 @@ Each phase ends in something a person can use, and each has an exit test: an act
 
 | Milestone | Ends when |
 | --- | --- |
-| [Groves 0.1](#groves) | Groves works end to end on a development machine. |
+| [Groves 0.1](#groves) | Groves works in the Alder release image and passes separate tests on five Linux hosts. |
 | [Phase 0: prove it](#phase-0-prove-it) | The five gates are answered, and the update drill passes. |
 | [M1: alpha](#m1-alpha) | The author uses Alder as their only desktop for two weeks, on the first reference laptop. |
 | [M2: public beta](#m2-public-beta) | A stranger installs it on a reference machine and is still using it a week later; every budget is met on two machines. |
@@ -21,7 +21,7 @@ Every milestone carries mockups of what it builds, and a milestone cannot close 
 
 Groves, the app for development environments, is built into the image and is developed in parallel with Phase 0. See [Groves](/docs/groves/).
 
-**Exit test.** Create an Ubuntu grove; watch real progress; open a terminal in it and install a compiler; close the app and reopen it to the same state; adopt an existing Distrobox box without changing it; delete the grove and find its home in the Trash only when asked.
+**Two tests.** In a release build of Alder, create an Ubuntu grove, open it in Alder Terminal and run a compiler. Reopen Groves, check that it follows changes made outside the app, adopt an existing Distrobox box without changing it and verify what happens to files when a grove is deleted. Separately, test creation, entry, updates and deletion on Fedora Workstation, Fedora Silverblue, Ubuntu, Arch and Debian. These are five hosts, not five containers. See the [working test plan]({{docsrc}}/roadmap.md#groves-01-working-test-plan).
 
 ## Phase 0: prove it
 
@@ -41,7 +41,7 @@ In the virtual machine, gate 1 passed with KWin 6.8.4 and no `plasmashell`, and 
 
 ### And the image
 
-The image boots and updates itself in CI, signed; an A to B to A drill passes in a virtual machine; and the workspace's strict checks are green from day one.
+A development image passed an [update and rollback drill](/docs/updates/#what-has-been-tried) in a virtual machine. The release test still needs a signed image, verification in CI and a rollback on a system installed from the ISO. The next [installer checkpoint](/download/) is a fresh offline install that boots without the installer.
 
 ## M1: alpha
 

@@ -37,4 +37,4 @@ A development image on the same base (Fedora bootc 45) was installed with `bootc
 
 ## Boot chain
 
-The private installer booted with plain UEFI. That does not prove Secure Boot works with Alder’s kernel modules. Encryption appeared in the storage plan, but [the installation tests]({{issues}}/997) still need to verify the disk layout and unlock it on a cold boot.
+The private installer booted with plain UEFI. That does not prove Secure Boot works with Alder’s kernel modules. The [offline installation](/download/) failed after encrypted storage setup. We still need to verify the installed disk layout, unlock it on a cold boot and check which image it will follow for updates.
