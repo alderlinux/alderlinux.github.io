@@ -3,7 +3,7 @@ title: Status
 summary: What exists today, what is only a plan, and where each piece is tracked. Alder is pre-alpha and in Phase 0.
 ---
 
-Alder is **pre-alpha**, in **Phase 0**. There is no public image to install. The [private installer](/download/) passed the cancellation test. In a separate attempt, installation failed after encrypted storage setup. The disk we didn’t select still booted, but the target disk didn’t. The development builds below are separate tests.
+Alder is **pre-alpha**, in **Phase 0**. There is no public image to install. A [private offline installation](/download/) reached the Alder desktop twice without the installer attached. The other disk stayed intact. We tried Welcome, the launcher, Calculator and Quick Settings. The same ISO failed with less memory, and we found problems with storage and the default login session. The development builds below are separate tests.
 
 ## Running apps
 
