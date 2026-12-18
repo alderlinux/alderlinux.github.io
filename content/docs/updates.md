@@ -37,4 +37,4 @@ A development image on the same base (Fedora bootc 45) was installed with `bootc
 
 ## Boot chain
 
-The private installer booted with plain UEFI. That does not prove Secure Boot works with Alder’s kernel modules. The [offline installation](/download/) failed after encrypted storage setup. We still need to verify the installed disk layout, unlock it on a cold boot and check which image it will follow for updates.
+In a [private offline installation](/download/) with plain UEFI, we unlocked the encrypted disk and signed in twice. The installed system matched the image embedded in the ISO and named the intended test channel for updates. We didn’t contact that channel or install an update. The home folder kept its test file across a shutdown, but [filesystem compression was missing]({{issues}}/1110). Secure Boot and rollback on this installation are still untested.
