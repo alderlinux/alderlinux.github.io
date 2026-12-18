@@ -95,7 +95,7 @@ Rules:
 - Colours, radii and type come from `site/assets/tokens.css`. `site.css` names no colour of its own.
 - The homepage stays short: the pitch, the slider, a few reasons and links. Everything else is a docs page.
 - The site says only what is true today. Mockups are labelled as mockups, in the caption and in the alternative text; nothing is called available before it is. A picture of the desktop is a mockup until a screenshot of the real thing replaces it.
-- No trackers, no third-party requests. The site works without JavaScript; the scripts (`site.js`, `slider.js`, `gallery.js`, `search.js`) only add the colour-scheme switch, the slider controls, the picture viewer and search. Slides never advance on their own. The illustrated workstation in `content/home.html` uses both Fen wallpapers unmodified; it is an illustration, not an OS screenshot.
+- No trackers, no third-party requests. The site works without JavaScript; the scripts (`site.js`, `slider.js`, `gallery.js`, `search.js`) only add the colour-scheme switch, the slider controls, the picture viewer and search. Slides never advance on their own. `fen-retreat.webp` and `fen-retreat-small.webp` are original illustrations for the homepage (CC BY-SA 4.0), not desktop screenshots or part of the design sync. Keep both sizes in sync. The tour uses each slide’s short `tab` label on wide screens and its full title in the narrow picker.
 - The custom domain, `alderlinux.dev`, is configured in the repository's Pages settings (it is deployed from Actions, so a `CNAME` file would be ignored, and `check.py` refuses one).
 - Pages deploys only from `main`, so a pull request has no live preview; use the local server above.
 
