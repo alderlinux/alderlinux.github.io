@@ -17,8 +17,16 @@ A red bar marks the failed test. Its exit status is on the right. The next run p
 
 These [recorded examples]({{repo}}/blob/39a1ba6b2e9323c19e64a20b6735f1cb95e97e0a/docs/evidence/apps/terminal/README.md) use sample timings. In a live shell, Terminal relies on the marks VTE receives. When it can identify the output reliably, hover over the block and choose **Copy output**. Without marks, the gutter stays empty.
 
+## Follow a compiler error
+
+Point at the underlined path. Terminal offers to open `preview.rs` at line 112 in [Editor](/docs/editor/). It only asks another app to open the file when you hold **Ctrl** and click.
+
+{{gallery terminal-path-light terminal-path-dark}}
+
+The [test]({{repo}}/blob/784ced6ff1d901d03924437a8763c9ee505c5e93/docs/evidence/apps/terminal/README.md#paths-in-output-373) checked the file, line and column in the request. It used recorded output and a stand-in for the receiving app. It didn’t open a real file. Terminal leaves out the link when it can’t verify the path, including in a grove’s shared Projects folder.
+
 ## The design
 
-The first drawing shows a **Run again** button that was dropped from the design. Terminal never runs commands from displayed text. The plans include a command palette, a quick terminal that drops down over a window, and links from compiler errors to the line in [Editor](/docs/editor/).
+The first drawing shows a **Run again** button that was dropped from the design. Terminal never runs commands from displayed text. The plans include a command palette and a quick terminal that drops down over a window.
 
 {{gallery 16-terminal 16b-terminal-splits-dark 16c-terminal-new-tab 16d-terminal-settings 16e-terminal-palette 16f-terminal-quick-dark 16g-terminal-first-run}}

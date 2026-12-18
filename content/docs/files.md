@@ -9,6 +9,14 @@ Files opens your home folder as a grid. Switch to a list to sort by name, size o
 
 These [headless screenshots]({{repo}}/blob/f002a617098fe99bd7f8ea2149ed30a1851c1606/docs/evidence/apps/files/README.md) show the GTK app with sample folders, drives and [groves](/docs/groves/). Browsing and opening files have also been tested with real local folders. The Groves section stays hidden without a service; [connecting it to live groves]({{issues}}/440) is separate work.
 
+## Keep your place
+
+Press **Ctrl+T** to open Home in a new tab. Go to Downloads, then use **Ctrl+PageUp** to return to the project. Your selection and scroll position are where you left them. Back and Forward follow the history of just the active tab.
+
+{{gallery files-tabs-light files-tabs-dark}}
+
+In the [tab test]({{repo}}/blob/784ced6ff1d901d03924437a8763c9ee505c5e93/docs/evidence/apps/files/README.md#independent-tabs-1025), the sample project stays in list view while the other tabs show Downloads and the rust grove.
+
 ## See what changed
 
 Open the top folder of a Git checkout to see the branch. In the sample below, `M` marks the two modified files, `A` marks a new file added to the index, and a dot beside a folder means something changed inside. Files dims the `target` folder because Git ignores it.

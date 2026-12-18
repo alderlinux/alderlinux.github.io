@@ -858,5 +858,95 @@
    960,
    1440
   ]
+ },
+ "monitor-build-light": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "monitor-build-dark": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "monitor-apps-light": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "monitor-apps-dark": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "files-tabs-light": {
+  "width": 1300,
+  "height": 880,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "files-tabs-dark": {
+  "width": 1300,
+  "height": 880,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "editor-quick-light": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "editor-quick-dark": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "terminal-path-light": {
+  "width": 1300,
+  "height": 852,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "terminal-path-dark": {
+  "width": 1300,
+  "height": 852,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
  }
 }
