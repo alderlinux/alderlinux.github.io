@@ -9,7 +9,9 @@ Alder is **pre-alpha**, in **Phase 0**. There is no public image to install. The
 
 [Files](/docs/files/) browses local folders and shows Git status. [Editor](/docs/editor/) supports focus mode, find and replace, a live Markdown preview and a code outline in sample documents. [Terminal](/docs/terminal/) runs host shells in separate panes, searches their output and shows command status when the shell provides it. It [asks before closing]({{repo}}/blob/7cfca89d4a1f700f925eb207fb2a5c56fa8aae83/docs/evidence/apps/terminal/README.md#confirm-before-closing-759) when work might still be running.
 
-The [app screenshots](/docs/apps/) show the running GTK windows with sample data in a headless Wayland session. They do not show an installed desktop. The [capture notes]({{repo}}/tree/5a8410f02e3fcbfee7a48af894d11778a507836b/docs/evidence/apps) explain what was tested separately.
+[Monitor](/docs/monitor/) reads processor, memory, network and storage figures on a development machine. Its Apps & groves page can search, sort and expand groups. The groves in the screenshots are simulated.
+
+The [app screenshots](/docs/apps/) show the running GTK windows with sample data in a headless Wayland session. They do not show an installed desktop. The [capture notes]({{repo}}/tree/784ced6ff1d901d03924437a8763c9ee505c5e93/docs/evidence/apps) explain what was tested separately.
 
 ## What has run, in a virtual machine
 
@@ -36,7 +38,7 @@ The gates and their evidence are tracked in the [gate issues]({{repo}}/issues?q=
 ## What has not been done
 
 - **Reference hardware.** VM captures cannot establish text quality, motion, display scaling or sleep and wake behaviour on a laptop.
-- **App replacement.** The image checks for [Files]({{issues}}/410), [Editor]({{issues}}/394) and [Terminal]({{issues}}/377) are separate from running each app on its own.
+- **App replacement.** The image checks for [Files]({{issues}}/410), [Editor]({{issues}}/394), [Terminal]({{issues}}/377) and [Monitor]({{issues}}/360) are separate from running each app on its own.
 - **Release.** The [Phase 0 gates]({{issues}}/16) still need evidence before Alder moves on.
 
 ## How to follow progress

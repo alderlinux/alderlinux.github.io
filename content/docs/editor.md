@@ -9,6 +9,14 @@ Write Markdown in the middle and see the page take shape on the right. Click a h
 
 These [headless screenshots]({{repo}}/blob/f1af6307a4a6398253bb6f5969b0f11b9cef349f/docs/evidence/apps/editor/README.md) show a sample note open in the running GTK app. The preview updates as you type. You can hide it, switch tabs and undo edits in each tab separately. [Opening and saving real files]({{issues}}/382) is still in development.
 
+## Quick open
+
+Press **Ctrl+P** and type part of a file name. Start with `@` to find a heading or symbol in this tab, `:` to jump to a line, or `>` to look up a command.
+
+{{gallery editor-quick-light editor-quick-dark}}
+
+The [running build]({{repo}}/blob/784ced6ff1d901d03924437a8763c9ee505c5e93/docs/evidence/apps/editor/README.md#quick-open-391-partial) can switch to an open tab and jump within it. The files and groves shown here are examples. Opening a new file from disk or splitting the view to show it beside the current tab isn’t available yet.
+
 ## Find a function
 
 Click a name in the outline to jump to its definition. In this example the cursor is on line 27, inside `apply`. The outline highlights the function and shows where it starts, on line 15.

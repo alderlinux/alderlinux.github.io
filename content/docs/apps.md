@@ -1,24 +1,24 @@
 ---
 title: App suite
-summary: Screenshots of Files, Editor, Terminal and Groves, and the designs for Alder’s apps.
+summary: See running builds of Files, Editor, Terminal, Groves and Monitor alongside the designs.
 nav: App suite
 ---
 
-Files, Editor, Terminal and Groves are running GTK apps. These screenshots show development builds with sample data in a headless Wayland session, without the rest of the desktop.
+These five GTK apps are running with sample data in a headless Wayland session. The pictures show development builds, not an installed Alder desktop.
 
-{{gallery files-home-teal-light editor-preview-light terminal-search-light groves-overview-light}}
+{{gallery monitor-build-light files-tabs-light editor-quick-light terminal-path-light groves-overview-light}}
 
 ## The suite
 
-Open an app’s page to compare the running build with the design. Files, Terminal, Editor and Groves each have screenshots in light and warm charcoal.
+Open an app’s page to compare the running build with the design. Each guide has screenshots in light and warm charcoal.
 
 | App | What it does | What runs today |
 | --- | --- | --- |
 | [Groves](/docs/groves/) | Development environments, as cards. | Grove cards, resource details and a New grove dialog. |
-| [Files](/docs/files/) | Browse folders and open files. | Local folders, grid and list views, read-only Git status. |
-| [Terminal](/docs/terminal/) | Run shells side by side. | Host shells, tabs, splits, search and command status. |
-| [Editor](/docs/editor/) | Write notes and edit code. | Tabs, syntax highlighting, code outlines, find and replace, Markdown preview and focus mode with sample documents. |
-| [Monitor](/docs/monitor/) | See what the computer is doing, by app and by grove. | Design mockups. |
+| [Files](/docs/files/) | Browse folders and open files. | Independent tabs, grid and list views, read-only Git status. |
+| [Terminal](/docs/terminal/) | Run shells side by side. | Host shells, tabs, splits, search, command status and file path hints. |
+| [Editor](/docs/editor/) | Write notes and edit code. | Quick open, outlines, find and replace, Markdown preview and focus mode with sample documents. |
+| [Monitor](/docs/monitor/) | See what the computer is doing, by app and by grove. | Live machine readings, searchable groups and simulated groves. |
 
 ## The rest of the desk
 
