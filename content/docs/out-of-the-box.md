@@ -7,6 +7,10 @@ summary: What Alder aims to support on first boot, from graphics and wireless to
 
 ## Video and audio
 
+**Tested offline.** In the [private installation]({{repo}}/blob/ad793fe5243eec4f7ed1520ab3743684c057abe9/docs/evidence/first-boot/deployment.md#offline-spot-checks-not-a-desktop-pass), we used FFmpeg to make and decode short samples of H.264, H.265, AV1, VP9, AAC, FLAC, MP3, Opus and AC-3. All nine worked in software. We didn’t play them in a graphical app, and the extra Flatpak codecs hadn’t been downloaded.
+
+**Still to test:**
+
 - H.264, H.265, AV1, VP9, AAC, MP3, Opus, AC-3 and the other common formats play, in the apps that come with Alder and in Flatpak apps.
 - Hardware video decoding and encoding for AMD, Intel and NVIDIA graphics.
 - Bluetooth audio in SBC, AAC, aptX, LDAC and LC3, and headset calls.

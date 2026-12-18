@@ -75,6 +75,8 @@
 <p class="summary">What Alder aims to support on first boot, from graphics and wireless to printing and fonts.</p>
 <aside class="callout"><p><strong>These are goals, not verified hardware support.</strong> The <a href="https://github.com/alderlinux/alder/blob/main/image/Containerfile">image recipe</a> includes packages for many of these tasks. A package check does not establish that a device works on an installed desktop. See <a href="/docs/status/">status</a> for results.</p></aside>
 <h2 id="video-and-audio">Video and audio <a class="anchor" href="#video-and-audio" aria-label="Link to this section">#</a></h2>
+<p><strong>Tested offline.</strong> In the <a href="https://github.com/alderlinux/alder/blob/ad793fe5243eec4f7ed1520ab3743684c057abe9/docs/evidence/first-boot/deployment.md#offline-spot-checks-not-a-desktop-pass">private installation</a>, we used FFmpeg to make and decode short samples of H.264, H.265, AV1, VP9, AAC, FLAC, MP3, Opus and AC-3. All nine worked in software. We didn’t play them in a graphical app, and the extra Flatpak codecs hadn’t been downloaded.</p>
+<p><strong>Still to test:</strong></p>
 <ul><li>H.264, H.265, AV1, VP9, AAC, MP3, Opus, AC-3 and the other common formats play, in the apps that come with Alder and in Flatpak apps.</li><li>Hardware video decoding and encoding for AMD, Intel and NVIDIA graphics.</li><li>Bluetooth audio in SBC, AAC, aptX, LDAC and LC3, and headset calls.</li></ul>
 <h2 id="pictures">Pictures <a class="anchor" href="#pictures" aria-label="Link to this section">#</a></h2>
 <ul><li>HEIC from an iPhone, AVIF, JPEG XL and WebP open, and show as thumbnails.</li></ul>

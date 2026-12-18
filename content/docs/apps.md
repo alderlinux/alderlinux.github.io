@@ -18,7 +18,7 @@ Open an app’s page to compare the running build with the design. Each guide ha
 | [Files](/docs/files/) | Browse folders and open files. | Independent tabs, grid and list views, read-only Git status. |
 | [Terminal](/docs/terminal/) | Run shells side by side. | Host shells, tabs, splits, search, command status and file path hints. |
 | [Editor](/docs/editor/) | Write notes and edit code. | Quick open, outlines, find and replace, Markdown preview and focus mode with sample documents. |
-| [Monitor](/docs/monitor/) | See what the computer is doing, by app and by grove. | Live machine readings, searchable groups and simulated groves. |
+| [Monitor](/docs/monitor/) | See what the computer is doing, by app and by grove. | Live machine readings, searchable groups and a [minute of processor use](/docs/monitor/#where-the-minute-went) with simulated groves. |
 
 ## The rest of the desk
 

@@ -9,7 +9,7 @@ Alder is **pre-alpha**, in **Phase 0**. There is no public image to install. A [
 
 [Files](/docs/files/) browses local folders and shows Git status. [Editor](/docs/editor/) supports focus mode, find and replace, a live Markdown preview and a code outline in sample documents. [Terminal](/docs/terminal/) runs host shells in separate panes, searches their output and shows command status when the shell provides it. It [asks before closing]({{repo}}/blob/7cfca89d4a1f700f925eb207fb2a5c56fa8aae83/docs/evidence/apps/terminal/README.md#confirm-before-closing-759) when work might still be running.
 
-[Monitor](/docs/monitor/) reads processor, memory, network and storage figures on a development machine. Its Apps & groves page can search, sort and expand groups. The groves in the screenshots are simulated.
+[Monitor](/docs/monitor/) reads processor, memory, network and storage figures on a development machine. Its Apps & groves page can search, sort and expand groups. The new [Processor page](/docs/monitor/#where-the-minute-went) shows how the last minute breaks down by grove, apps and system. The groves in the screenshots are simulated.
 
 The [app screenshots](/docs/apps/) show the running GTK windows with sample data in a headless Wayland session. They do not show an installed desktop. The [capture notes]({{repo}}/tree/784ced6ff1d901d03924437a8763c9ee505c5e93/docs/evidence/apps) explain what was tested separately.
 
