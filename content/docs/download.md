@@ -20,6 +20,10 @@ On 18 December 2026, we installed Alder in a virtual machine with no network ada
 
 The [same ISO]({{repo}}/blob/ad793fe5243eec4f7ed1520ab3743684c057abe9/docs/evidence/first-boot/deployment.md) worked with 32 GiB of virtual machine memory but [failed during installation]({{issues}}/1065) with 6 GiB. We don’t yet know why. **That’s not a minimum memory requirement.** We haven’t tested this installer on a physical computer.
 
+## What worked after sign-in
+
+We opened Calculator from the launcher, used Quick Settings to reach the Bluetooth page and [decoded nine video and audio formats](/docs/out-of-the-box/#video-and-audio) without a network connection. The [app screenshots](/docs/apps/) show separate development builds. This installation didn’t include Alder Terminal, Files or Editor yet.
+
 ## What we’ll test next
 
 - **[Fix the first login]({{issues}}/1111).** The login screen offered Plasma first. You had to choose Alder yourself.
@@ -27,5 +31,9 @@ The [same ISO]({{repo}}/blob/ad793fe5243eec4f7ed1520ab3743684c057abe9/docs/evide
 - **[Use the desktop]({{issues}}/1105).** Open apps, edit a file, run a command, lock the screen and reboot. For each bug, repeat the failing steps on a fresh installation of the fix.
 - **[Update and roll back](/docs/updates/#what-has-been-tried).** On the installed system, verify a signed update, reject an untrusted one and roll back without losing the file. The earlier development test is separate.
 - **[Qualify the release]({{issues}}/158).** Check Secure Boot, test the exact candidate on reference hardware and verify its checksum and signature before publication.
+
+## When a download appears here
+
+We’ll link to the full installer, its checksum, its signature and the steps for checking both. The checksum tells you whether your copy matches. The signature lets you check who signed it. We’ll [test that download]({{issues}}/1120) without a project account, using the same instructions you’ll see here.
 
 Follow [First Boot]({{issues}}/998) or see [what runs today](/docs/status/).

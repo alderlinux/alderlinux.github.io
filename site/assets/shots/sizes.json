@@ -948,5 +948,23 @@
    960,
    1300
   ]
+ },
+ "monitor-cpu-light": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
+ },
+ "monitor-cpu-dark": {
+  "width": 1300,
+  "height": 828,
+  "widths": [
+   480,
+   960,
+   1300
+  ]
  }
 }

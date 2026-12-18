@@ -1,5 +1,5 @@
 {
-  "_comment": "Mockups come from design/mockups. Screenshots name their kind, source folder and PNG stem. The apps source is docs/evidence/apps at alderlinux/alder f002a617098fe99bd7f8ea2149ed30a1851c1606, except editor-focus at 5a8410f02e3fcbfee7a48af894d11778a507836b. The slider uses only the designs marked slider, in order.",
+  "_comment": "Mockups come from design/mockups. Screenshots name their kind, source folder and PNG stem. The apps source is docs/evidence/apps at alderlinux/alder f002a617098fe99bd7f8ea2149ed30a1851c1606, except editor-focus at 5a8410f02e3fcbfee7a48af894d11778a507836b, monitor-build, monitor-apps, files-tabs, editor-quick and terminal-path at 784ced6ff1d901d03924437a8763c9ee505c5e93, and monitor-cpu at 3a62e3c2ff058f81ba1208b4d05b4c0535363a2e. The slider uses only the designs marked slider, in order.",
   "shots": [
     {"id": "02-desk", "slider": true, "tab": "Desk", "title": "The desk",
      "caption": "The desk, in the light style: one taskbar along the bottom edge and Alder's own wallpaper.",
@@ -73,6 +73,12 @@
     {"id": "monitor-build-dark", "kind": "screenshot", "from": "apps", "file": "monitor/overview-building-charcoal", "title": "Monitor · Overview in warm charcoal",
      "caption": "The same sample build, with processor and graphics traces for the last minute.",
      "alt": "Screenshot of Monitor in warm charcoal. The sample rust grove heads the list of consumers, ahead of Chrome and VS Code."},
+    {"id": "monitor-cpu-light", "kind": "screenshot", "from": "apps", "file": "monitor/processor-building-light", "title": "Monitor · Processor",
+     "caption": "As the build gets going, the chart climbs. In this sample, the rust grove uses 50% of the processor, other apps 6% and the system 2%.",
+     "alt": "Screenshot of the running Processor page in light mode. A stacked chart rises when cargo starts. Six of the twelve core graphs below it carry the rust grove’s badge."},
+    {"id": "monitor-cpu-dark", "kind": "screenshot", "from": "apps", "file": "monitor/processor-building-charcoal", "title": "Monitor · Processor in warm charcoal",
+     "caption": "Six busy cores, six nearly idle. The badges show which cores this sample grove is allowed to use, not just how busy they are.",
+     "alt": "Screenshot of Monitor in warm charcoal. The sample processor is 58% busy, with 214 processes. A separate trace shows the last minute of activity on each core."},
     {"id": "monitor-apps-light", "kind": "screenshot", "from": "apps", "file": "monitor/apps-rust-open-light", "title": "Monitor · Inside a grove",
      "caption": "Eight compiler processes share one row inside the sample rust grove.",
      "alt": "Screenshot of Monitor in light mode. Apps and groves shows the rust grove expanded, with rustc, rust-analyzer and cargo among its 16 processes."},
