@@ -14,11 +14,32 @@ document.querySelectorAll('[data-slider]').forEach(function (slider) {
   });
   slider.prepend(bar);
 
+  // The wide desktop tour can show every choice at once. Both controls
+  // follow the same scroll position, including swipes and lightbox changes.
+  const buttons = [];
+  const kind = document.createElement('span');
+  if (slides.every(slide => slide.dataset.tourLabel)) {
+    const row = document.createElement('div');
+    row.className = 'tour-choices';
+    slides.forEach(function (slide, i) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = slide.dataset.tourLabel;
+      button.onclick = () => go(i);
+      row.appendChild(button);
+      buttons.push(button);
+    });
+    row.appendChild(kind);
+    slider.prepend(row);
+  }
+
   let current = -1;
   function select(i) {
     if (current === i) return;
     current = i;
     choices.selectedIndex = i;
+    buttons.forEach((button, j) => button.setAttribute('aria-pressed', String(i === j)));
+    if (buttons.length) kind.textContent = slides[i].querySelector('[data-full]').dataset.tag;
     counter.textContent = (i + 1) + ' / ' + slides.length;
     slides.forEach(function (slide, j) {
       slide.querySelectorAll('a').forEach(function (link) { link.tabIndex = i === j ? 0 : -1; });

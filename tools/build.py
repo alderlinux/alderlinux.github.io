@@ -115,6 +115,7 @@ def figure(shot: dict) -> str:
 def gallery(ids: list[str], shots: dict[str, dict], *, tour: bool = False) -> str:
     """A scrollable strip with real links. Scripts add controls and a local lightbox."""
     label = 'Desktop design tour' if tour else 'Gallery: ' + attr(shots[ids[0]]['title'])
+    sizes = '(min-width: 1200px) 1152px, 96vw' if tour else '(min-width: 820px) 680px, 95vw'
     items = []
     for i, sid in enumerate(ids):
         s = shots[sid]
@@ -123,12 +124,13 @@ def gallery(ids: list[str], shots: dict[str, dict], *, tour: bool = False) -> st
         full = largest(s) if scale == 1 else f'/assets/shots/{sid}-{width}.webp'
         label_full = 'Full size' if scale == 1 else f'Full size ({width} px)'
         details = '' if scale == 1 else f' · <a href="{REPO}/tree/{s["revision"]}">{scale}× source</a>'
+        tab = f' data-tour-label="{attr(s.get("tab", s["title"]))}"' if tour else ''
         items.append(
-            f'<figure class="slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(ids)}">'
+            f'<figure class="slide"{tab} role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(ids)}">'
             f'<a href="{full}" data-full="{full}" data-w="{width}" data-h="{height}" '
             f'data-title="{attr(s["title"])}" data-caption="{attr(s["caption"])}" data-tag="{tag(s)}" '
             f'aria-label="Enlarge: {attr(s["title"])}">'
-            f'{picture(s, "(min-width: 820px) 680px, 95vw", eager=tour and i == 0)}</a>'
+            f'{picture(s, sizes, eager=tour and i == 0)}</a>'
             f'<figcaption><span class="tag">{tag(s)}</span> <b>{esc(s["title"])}</b> '
             f'<a href="{full}">{label_full}</a>{details}<br>{esc(s["caption"])}</figcaption></figure>'
         )
