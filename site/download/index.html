@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Alder Linux · Alder Linux</title>
-<meta name="description" content="Alder is in pre-alpha. There’s no public ISO to download yet.">
+<meta name="description" content="There’s no public ISO yet. Our latest offline installation failed after the installer set up encrypted storage.">
 <link rel="canonical" href="https://alderlinux.dev/download/">
 <meta property="og:title" content="Download Alder Linux · Alder Linux">
-<meta property="og:description" content="Alder is in pre-alpha. There’s no public ISO to download yet.">
+<meta property="og:description" content="There’s no public ISO yet. Our latest offline installation failed after the installer set up encrypted storage.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://alderlinux.dev/download/">
 <meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
@@ -72,14 +72,15 @@
 <main id="main" class="doc" tabindex="-1">
 <p class="crumbs"><a href="/docs/">Docs</a> / Alder</p>
 <h1>Download Alder Linux</h1>
-<p class="summary">Alder is in pre-alpha. There’s no public ISO to download yet.</p>
-<p>When a release is ready, this is where you’ll find the installer, its checksum and signature, and instructions for verifying them. There’s no release date yet.</p>
-<h2 id="the-first-installer-boot">The first installer boot <a class="anchor" href="#the-first-installer-boot" aria-label="Link to this section">#</a></h2>
-<p>On 15 December 2026, we booted a private Alder ISO in a virtual machine with no network adapter. Fedora’s Anaconda installer took us all the way to <strong>Review and install</strong>. It showed the disk we chose, an encryption plan and a local account.</p>
-<p>We deliberately stopped there. We chose <strong>Reboot</strong> instead of erasing the disk. Both virtual disks were byte-for-byte unchanged afterwards. We discarded the test image. <a href="https://github.com/alderlinux/alder/blob/cd14b988d4c1d044bf6547db94f4518ae1e35f61/docs/evidence/first-boot/media.md">Read the test notes</a>.</p>
-<h2 id="before-you-can-install-it">Before you can install it <a class="anchor" href="#before-you-can-install-it" aria-label="Link to this section">#</a></h2>
-<ul><li><strong>Start from the installed disk.</strong> Finish an offline installation, remove the ISO, unlock the disk and sign in to a working desktop. Check that a second disk can still boot on its own.</li><li><strong>Update without reinstalling.</strong> Test a signed update and roll back on the installed system, keeping personal files intact. The <a href="/docs/updates/#what-has-been-tried">earlier rollback test</a> used a development image.</li><li><strong>Test the release on hardware.</strong> Check Secure Boot and the installer on a reference machine, then verify the checksum and signature of the exact image offered here.</li></ul>
-<p>Follow <a href="https://github.com/alderlinux/alder/issues/998">First Boot</a> for the installation tests and <a href="https://github.com/alderlinux/alder/issues/158">release media</a> for the public ISO. In the meantime, <a href="/docs/status/">see what runs today</a>.</p>
+<p class="summary">There’s no public ISO yet. Our latest offline installation failed after the installer set up encrypted storage.</p>
+<p>Alder is <strong>pre-alpha</strong>, with no release date yet. When a release is ready, this page will have the ISO, its checksum and signature, and instructions for verifying them.</p>
+<h2 id="where-the-installation-stopped">Where the installation stopped <a class="anchor" href="#where-the-installation-stopped" aria-label="Link to this section">#</a></h2>
+<p>On 15 December 2026, we started a private ISO in a virtual machine with no network adapter. We gave it two disposable disks so we could check what happened to the one we didn’t choose.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Test</th><th scope="col">What happened</th></tr></thead><tbody><tr><td data-label="Test">Cancel at review</td><td data-label="What happened">We chose <strong>Reboot</strong> before committing. Both disks were unchanged.</td></tr><tr><td data-label="Test">Install on a fresh disk</td><td data-label="What happened">The installer set up encrypted storage, then reported a critical error while installing the system.</td></tr><tr><td data-label="Test">Check the other disk</td><td data-label="What happened">Its contents were unchanged and it still booted on its own.</td></tr><tr><td data-label="Test">Remove the ISO and the other disk</td><td data-label="What happened">With fresh firmware settings, the computer found nothing to boot on the target disk. We never reached sign-in.</td></tr></tbody></table></div>
+<p>The installer said it couldn’t <strong>report</strong> the error without a network connection. That doesn’t tell us why installation failed. See the <a href="https://github.com/alderlinux/alder/blob/6b590d415ace0220722aee0eb16d1d20955f9fd2/docs/evidence/first-boot/rehearsal.md">test record</a> and the <a href="https://github.com/alderlinux/alder/issues/1065">investigation</a>.</p>
+<h2 id="what-well-test-next">What we’ll test next <a class="anchor" href="#what-well-test-next" aria-label="Link to this section">#</a></h2>
+<ul><li><strong><a href="https://github.com/alderlinux/alder/issues/1104">Install from scratch</a>.</strong> Check the new image and repeat the cancellation test. Install offline on a blank disk, remove the installer, unlock the disk and sign in twice across a restart. Check the other disk independently each time.</li><li><strong><a href="https://github.com/alderlinux/alder/issues/1105">Use the desktop</a>.</strong> Open apps, edit a file, run a command, lock the screen and reboot. For each bug, repeat the failing steps on a fresh installation of the fix.</li><li><strong><a href="/docs/updates/#what-has-been-tried">Update and roll back</a>.</strong> On the installed system, verify a signed update, reject an untrusted one and roll back without losing the file. The earlier development test is separate.</li><li><strong><a href="https://github.com/alderlinux/alder/issues/158">Qualify the release</a>.</strong> Check Secure Boot, test the exact candidate on reference hardware and verify its checksum and signature before publication.</li></ul>
+<p>Follow <a href="https://github.com/alderlinux/alder/issues/998">First Boot</a> or see <a href="/docs/status/">what runs today</a>.</p>
 <nav class="pager" aria-label="Pages"><a class="prev" href="/docs/" rel="prev"><span>Previous</span>Alder Linux documentation</a><a class="next" href="/docs/status/" rel="next"><span>Next</span>Status</a></nav>
 <p class="meta"><a href="https://github.com/alderlinux/alderlinux.github.io/edit/main/content/docs/download.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
 </main>
