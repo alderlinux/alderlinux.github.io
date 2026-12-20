@@ -1,10 +1,71 @@
 ---
 title: Download Alder Linux
 nav: ISO download status
-summary: There’s no public ISO yet. In our latest test, we installed Alder offline on a 6 GiB virtual machine and signed in twice.
+summary: There’s no public ISO yet. This page says what the first pre-alpha download will be, what is known to be wrong and how to verify it. A virtual machine test installed Alder offline on 6 GiB.
 ---
 
-Alder is **pre-alpha**, with no release date yet. When a release is ready, this page will have the ISO, its checksum and signature, and instructions for verifying them.
+Alder is **pre-alpha**. The first ISO will be built for the author’s own hardware and use. Anyone is welcome to try it, help themselves and [report issues]({{issues}}), but nothing is promised: no supported hardware list, no support and no release date.
+
+## The download
+
+| | |
+| --- | --- |
+| Status | **Coming soon. Not published.** No ISO exists at a public address yet. |
+| Download | Not available. The link will appear here only after the file has been downloaded and checked from outside the project. It will be served from `download.alderlinux.dev`. |
+| Version, architecture, size | To be announced with the ISO. |
+| SHA-256 | To be announced with the ISO. |
+
+Nothing on this page is a live download, and any file offered elsewhere under Alder’s name is not from this project.
+
+> **The installer erases the disk you choose at the review step.** Detach or back up anything you can’t lose. A second disk attached during the install is left alone in our tests, but don’t rely on that with data you can’t replace.
+
+## Known issues
+
+- **Plasma is preselected the first time you sign in** ([#1111]({{issues}}/1111)). Open the session menu on the login screen and choose Alder. The choice is remembered.
+- **NVIDIA and Broadcom `wl` drivers need Secure Boot turned off** ([#1147]({{issues}}/1147), deferred). Secure Boot isn’t qualified for this ISO.
+- **Disk compression isn’t active, and one startup service fails** ([#1110]({{issues}}/1110)). The installed system works, but it doesn’t use the compression we asked for.
+- **Updates follow a testing channel.** The installed system updates from `ghcr.io/alderlinux/alder:testing`. An update is undone from the boot menu or with `bootc rollback`. We haven’t measured how large the first update is.
+- **Hardware.** Only the author’s machine is a target. We haven’t tested this installer on a physical computer yet.
+
+## Installing
+
+- **It installs offline and encrypts the disk.** The ISO carries the whole system, so you don’t need a network during installation. You create a local account and a disk passphrase at install time.
+- **Memory.** In our test, 6 GiB of memory worked in a virtual machine, and that’s the smallest we measured. It’s a test result, not a promise for other hardware.
+- **Firmware.** Our tests used plain UEFI with Secure Boot off.
+
+## Verifying the download
+
+Do both checks. The checksum shows your copy matches ours. The signature shows who built what is inside it.
+
+**1. SHA-256.** The page will show the checksum beside the download link. Compare it with your copy:
+
+```sh
+sha256sum alder-<version>-<architecture>.iso
+```
+
+**2. The signed image.** Alder’s images are signed with cosign’s keyless mode. The certificate belongs to the publish workflow’s GitHub identity and is recorded in the public Rekor log. There is no key to fetch. Pin both values exactly:
+
+| | |
+| --- | --- |
+| Certificate identity | `https://github.com/alderlinux/alder/.github/workflows/publish.yml@refs/heads/main` |
+| OIDC issuer | `https://token.actions.githubusercontent.com` |
+
+```sh
+cosign verify \
+  --certificate-identity https://github.com/alderlinux/alder/.github/workflows/publish.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  ghcr.io/alderlinux/alder@sha256:<digest>
+```
+
+Verify the digest, not a tag. The release notes will give the digest of the image inside the ISO. The build provenance is checked the same way:
+
+```sh
+gh attestation verify oci://ghcr.io/alderlinux/alder@sha256:<digest> --repo alderlinux/alder \
+  --signer-workflow alderlinux/alder/.github/workflows/publish.yml \
+  --predicate-type https://slsa.dev/provenance/v1
+```
+
+The signed checksum file for the ISO itself will be listed here with the download. The placeholders `<version>`, `<architecture>` and `<digest>` are filled in only when a release exists.
 
 ## From a blank disk to the desktop
 
@@ -37,8 +98,8 @@ In the earlier 32 GiB test, a file in the home folder survived a restart. We ope
 - **[Update and roll back](/docs/updates/#what-has-been-tried).** On the installed system, verify a signed update, reject an untrusted one and roll back without losing the file. The earlier development test is separate.
 - **[Qualify the release]({{issues}}/158).** Check Secure Boot, test the exact candidate on reference hardware and verify its checksum and signature before publication.
 
-## When a download appears here
+## When the download appears
 
-We’ll link to the full installer, its checksum, its signature and the steps for checking both. The checksum tells you whether your copy matches. The signature lets you check who signed it. We’ll [test that download]({{issues}}/1120) without a project account, using the same instructions you’ll see here.
+The download row above becomes a link with its size and checksum. Before that, we’ll [test that download]({{issues}}/1120) without a project account, using the same instructions you’ll see here.
 
 Follow [First Boot]({{issues}}/998) or see [what runs today](/docs/status/).
