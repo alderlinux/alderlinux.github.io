@@ -3,7 +3,7 @@ title: Status
 summary: What exists today, what is only a plan, and where each piece is tracked. Alder is pre-alpha and in Phase 0.
 ---
 
-Alder is **pre-alpha**, in **Phase 0**. There is no public image to install. A [private offline installation](/download/) reached the Alder desktop twice without the installer attached. The other disk stayed intact. We tried Welcome, the launcher, Calculator and Quick Settings. The same ISO failed with less memory, and we found problems with storage and the default login session. The development builds below are separate tests.
+Alder is **pre-alpha**, in **Phase 0**. There is no public image to install. In our [latest offline test](/download/), a virtual machine with 6 GiB of memory reached the Alder desktop twice without the installer attached. The other disk stayed intact. We still need to fix the first login, check storage and make Welcome remember when you turn it off. The development builds below are separate tests.
 
 ## Running apps
 

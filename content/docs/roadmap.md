@@ -41,7 +41,7 @@ In the virtual machine, gate 1 passed with KWin 6.8.4 and no `plasmashell`, and 
 
 ### And the image
 
-A development image passed an [update and rollback drill](/docs/updates/#what-has-been-tried) in a virtual machine. The release test still needs a signed image, verification in CI and a rollback on a system installed from the ISO. A [private offline installation](/download/) booted twice without the installer. Next we need to fix the storage and login problems, understand why installation failed with less memory and repeat the desktop checks on fresh disks.
+A development image passed an [update and rollback drill](/docs/updates/#what-has-been-tried) in a virtual machine. The release test still needs a signed image, verification in CI and a rollback on a system installed from the ISO. After we changed how the installer uses temporary space, a [private offline installation](/download/) on a 6 GiB virtual machine booted twice without the installer. Next we need to fix the storage and login problems and repeat the desktop checks on fresh disks.
 
 ## M1: alpha
 
