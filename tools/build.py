@@ -190,7 +190,7 @@ def subst(text: str) -> str:
 # ---------------------------------------------------------------- pages
 
 def page(title: str, description: str, path: str, current: str, main: str, *, robots: str = "") -> str:
-    full = title if title.startswith("Alder") else f"{title} · Alder Linux"
+    full = title if title.startswith("Alder") else f"{title} | Alder Linux"
     url = BASE + path
     links = "\n      ".join(
         f'<a href="{href}"{" aria-current=\'page\'" if key == current else ""}>{label}</a>' for href, label, key in NAV)
@@ -235,7 +235,7 @@ def page(title: str, description: str, path: str, current: str, main: str, *, ro
 {main}
 </main>
 <footer class="wrap">
-  <p><a href="/download/">Download</a> · <a href="/contribute/">Contribute</a> · <a href="{REPO}">Source</a> · <a href="{REPO}/issues">Issues</a> · <a href="{REPO}/security/policy">Security</a></p>
+  <p class="links"><a href="/download/">Download</a> <a href="/contribute/">Contribute</a> <a href="{REPO}">Source</a> <a href="{REPO}/issues">Issues</a> <a href="{REPO}/security/policy">Security</a></p>
   <p>Free software under GPL-3.0-only. An independent project, not affiliated with or endorsed by Fedora, Red Hat, KDE, GNOME, Google or Microsoft; their names are their trademarks. This site has no trackers and no cookies.</p>
 </footer>
 {scripts}</body>
@@ -255,7 +255,7 @@ def build_all() -> dict[str, str]:
     sliders = load_sliders()
     home = subst((CONTENT / "home.html").read_text(encoding="utf-8"))
     home = re.sub(r"\{\{slider (\w+)\}\}", lambda m: slider(sliders[m.group(1)], "Screenshots"), home)
-    files = {"index.html": page("Alder Linux: one desktop, many groves", DESCRIPTION, "/", "home", home)}
+    files = {"index.html": page("Alder Linux, a desktop with a separate Linux for each project", DESCRIPTION, "/", "home", home)}
     urls = ["/"]
     for path in sorted((CONTENT / "pages").glob("*.md")):
         meta, src = parse_front(path.read_text(encoding="utf-8"))

@@ -1,12 +1,11 @@
 ---
 title: Editor
-summary: A simple place for notes and code.
+summary: The text editor in Alder, for notes and code.
 slider: editor
 ---
 
-- **Markdown, live.** Write on the left, read on the right, jump around by heading.
-- **Code.** Syntax highlighting, an outline of functions and types, find and replace.
-- **Focus mode.** F11 leaves only you and the text.
-- **Careful with your files.** It never saves over a file that changed on disk behind your back.
+Markdown files get a live preview beside the text, and a list of headings to jump between.
 
-Editor is the default for text files in Alder. For a full development setup, open the project in VS Code inside a grove.
+Code files get syntax highlighting and an outline of their functions and types. You can find and replace across the open file.
+
+F11 hides everything except the text. If a file changes on disk while you have it open, Editor will not save over it.

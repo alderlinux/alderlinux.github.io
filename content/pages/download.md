@@ -1,24 +1,24 @@
 ---
 title: Download
-summary: The first pre-alpha installer is on its way.
+summary: The first pre-alpha installer is not published yet.
 ---
 
 ## Get the ISO
 
-**Not up yet.** The first public ISO (64-bit x86, UEFI) is about to be published at `download.alderlinux.dev`. The link and its SHA-256 will appear here.
+The first public ISO, for 64-bit x86 computers with UEFI, is about to be published at `download.alderlinux.dev`. The link and its SHA-256 will appear here.
 
 ## Before you install
 
 > **The installer erases the disk you pick.** Back up or unplug anything you cannot lose.
 
-- This is **pre-alpha**, made for its maintainer’s own computer. It may not work on yours, and there is no support.
+- This is pre-alpha, made for its maintainer’s own computer. It may not work on yours, and there is no support.
 - It installs without a network and encrypts the disk.
 - Unplug any drive labelled `OEMDRV`: the installer follows instructions found on it.
 - Turn Secure Boot off if your machine needs the NVIDIA or Broadcom `wl` drivers.
-- At the first sign-in, choose **Alder** in the session menu. Plasma is preselected once.
+- At the first sign-in, choose Alder in the session menu. Plasma is preselected once.
 - Disk compression is not active yet, and one startup service (`systemd-remount-fs`) reports a failure.
 - There is no firewall yet, so anything you share is visible on the networks you join.
-- Updates come from a testing channel; see [updates and rollback](/updates/). The first one may be large.
+- Updates come from a testing channel ([how updates work](/updates/)). The first one may be large.
 
 Found a problem? [Open an issue]({{issues}}). For security problems, use the [private report form]({{repo}}/security/advisories/new).
 

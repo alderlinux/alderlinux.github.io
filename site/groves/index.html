@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Groves · Alder Linux</title>
-<meta name="description" content="A separate Linux for each project, without touching your system.">
+<title>Groves | Alder Linux</title>
+<meta name="description" content="A separate Linux for each project.">
 <link rel="canonical" href="https://alderlinux.dev/groves/">
-<meta property="og:title" content="Groves · Alder Linux">
-<meta property="og:description" content="A separate Linux for each project, without touching your system.">
+<meta property="og:title" content="Groves | Alder Linux">
+<meta property="og:description" content="A separate Linux for each project.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alderlinux.dev/groves/">
 <meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
@@ -39,7 +39,7 @@
 <main id="main" tabindex="-1">
 <article class="wrap page">
 <h1>Groves</h1>
-<p class="summary">A separate Linux for each project, without touching your system.</p>
+<p class="summary">A separate Linux for each project.</p>
 <section class="slider" data-slider aria-roledescription="carousel" aria-label="Groves screenshots"><div class="slides" data-slides tabindex="0" role="group" aria-label="Screenshots: scroll sideways or use the arrow keys"><figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5"><a href="/assets/shots/groves-overview-1440.webp"><img src="/assets/shots/groves-overview-1440.webp" srcset="/assets/shots/groves-overview-720.webp 720w, /assets/shots/groves-overview-1440.webp 1440w" sizes="(min-width: 1000px) 960px, 96vw" width="1440" height="840" alt="The Groves app with cards for three groves, each with its Linux distribution, resource use and buttons to open a terminal or VS Code." decoding="async" fetchpriority="high"></a><figcaption>Each grove is a card.</figcaption></figure>
 <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5"><a href="/assets/shots/groves-new-1440.webp"><img src="/assets/shots/groves-new-1440.webp" srcset="/assets/shots/groves-new-720.webp 720w, /assets/shots/groves-new-1440.webp 1440w" sizes="(min-width: 1000px) 960px, 96vw" width="1440" height="840" alt="The New grove dialog with a choice of Ubuntu, Fedora, Arch, Debian, openSUSE and Alpine, a name field and options." decoding="async" loading="lazy"></a><figcaption>Pick a distribution and a name.</figcaption></figure>
 <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5"><a href="/assets/shots/groves-detail-1440.webp"><img src="/assets/shots/groves-detail-1440.webp" srcset="/assets/shots/groves-detail-720.webp 720w, /assets/shots/groves-detail-1440.webp 1440w" sizes="(min-width: 1000px) 960px, 96vw" width="1440" height="840" alt="The detail page of one grove with disk, processor and memory use, maintenance actions and settings." decoding="async" loading="lazy"></a><figcaption>Inside one grove.</figcaption></figure>
@@ -47,14 +47,15 @@
 <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5"><a href="/assets/shots/groves-dark-1440.webp"><img src="/assets/shots/groves-dark-1440.webp" srcset="/assets/shots/groves-dark-720.webp 720w, /assets/shots/groves-dark-1440.webp 1440w" sizes="(min-width: 1000px) 960px, 96vw" width="1440" height="840" alt="The Groves overview in the dark style." decoding="async" loading="lazy"></a><figcaption>The dark style.</figcaption></figure></div></section>
 <p class="note">Screenshots are development builds with sample data.</p>
 <div class="prose">
-<p>Alder’s system is read-only: you do not install compilers or libraries on it. You make a <strong>grove</strong> instead. It is its own Linux (Ubuntu, Fedora, Arch, Debian or any image) in a rootless Podman container, with its own packages.</p>
-<ul><li><strong>Own home, shared projects.</strong> Each grove keeps its settings in <code>~/Groves/&lt;name&gt;</code>. Your <code>~/Projects</code> folder is the same in all of them.</li><li><strong>One click in.</strong> Open a terminal or VS Code in a grove from its card. Terminal can also open a tab in any grove.</li><li><strong>Easy to look after.</strong> See whether it is running and what it uses, update it, or delete it. Deleting a grove leaves Projects alone.</li><li><strong>Your old boxes.</strong> Existing Distrobox containers show up too.</li></ul>
-<p>A grove is a convenient development environment, not a security sandbox. Creating one needs a network connection. Groves is young, and runs on other Linux distributions with Podman if you <a href="https://github.com/alderlinux/alder/tree/main/apps/groves#readme">build it from source</a>.</p>
+<p>You do not install compilers or libraries on Alder itself, because the system is read-only. You create a grove for them. A grove is a Linux of its own (Ubuntu, Fedora, Arch, Debian or another image) running in a rootless Podman container. If a project needs an old version of Node, it gets a grove with that version and nothing else on your computer changes.</p>
+<p>Each grove keeps its settings in <code>~/Groves/&lt;name&gt;</code>, and all of them see the same <code>~/Projects</code> folder. From a grove's card you can open a terminal or VS Code inside it, update it or delete it. Deleting a grove leaves your projects alone. Containers you already made with Distrobox show up too.</p>
+<p>A grove is there for convenience and does not protect you from the software inside it. Creating one needs a network connection.</p>
+<p>Groves also runs on other Linux distributions with Podman if you <a href="https://github.com/alderlinux/alder/tree/main/apps/groves#readme">build it from source</a>.</p>
 </div>
 </article>
 </main>
 <footer class="wrap">
-  <p><a href="/download/">Download</a> · <a href="/contribute/">Contribute</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+  <p class="links"><a href="/download/">Download</a> <a href="/contribute/">Contribute</a> <a href="https://github.com/alderlinux/alder">Source</a> <a href="https://github.com/alderlinux/alder/issues">Issues</a> <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
   <p>Free software under GPL-3.0-only. An independent project, not affiliated with or endorsed by Fedora, Red Hat, KDE, GNOME, Google or Microsoft; their names are their trademarks. This site has no trackers and no cookies.</p>
 </footer>
 <script src="/assets/site.js" defer></script>

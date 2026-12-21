@@ -1,15 +1,15 @@
 ---
 title: Contribute
-summary: Report what breaks, suggest what is missing, or send a patch.
+summary: How to report a problem or send a change.
 ---
 
-- **Something broken?** [File a bug]({{repo}}/issues/new?template=bug_report.yml).
-- **An idea?** [Propose it]({{repo}}/issues/new?template=feature_request.yml) before writing much code.
-- **A patch?** Start with [CONTRIBUTING]({{repo}}/blob/main/CONTRIBUTING.md). Small fixes can go straight to a pull request.
-- **A security problem?** Report it [privately]({{repo}}/security/advisories/new), not in a public issue.
-- **This website** lives in [its own repository](https://github.com/alderlinux/alderlinux.github.io).
+If something is broken, [file a bug]({{repo}}/issues/new?template=bug_report.yml). If you have an idea, [propose it]({{repo}}/issues/new?template=feature_request.yml) before writing much code.
 
-Alder is one person’s opinionated distribution, so not every request will be taken. Reports from other hardware are still useful.
+For patches, start with [CONTRIBUTING]({{repo}}/blob/main/CONTRIBUTING.md). Small fixes can go straight to a pull request. This website has [its own repository](https://github.com/alderlinux/alderlinux.github.io).
+
+Report security problems [privately]({{repo}}/security/advisories/new), not in a public issue.
+
+Alder follows its maintainer's taste, so not every request will be taken. Bug reports from other hardware are still useful.
 
 ## Licences
 
