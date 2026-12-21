@@ -3,8 +3,7 @@
 
     python3 tools/sync-design.py ../alder
 
-The tokens are the single source of the site's colours, radii and type, and the
-mockups are the approved pictures of design v3, optimised by make-images.py. The
+The tokens are the single source of the site's colours, radii and type. The
 site follows the visitor's light or dark preference (and a switch that can
 override it), so the generated `.theme-dark` block is repeated for both.
 The commit the files came from is recorded in site/assets/DESIGN_COMMIT.
@@ -36,13 +35,6 @@ def main() -> int:
         target = assets / dst
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / src, target)
-
-    # The pictures: content/shots.json lists them; make-images.py optimises them.
-    subprocess.run(
-        [sys.executable, str(pathlib.Path(__file__).resolve().parent / "make-images.py"),
-         str(source / "design" / "mockups"), "--all"],
-        check=True,
-    )
 
     subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "make-fonts.py")], check=True)
 
