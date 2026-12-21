@@ -1,11 +1,16 @@
 ---
 title: Download
-summary: The first pre-alpha installer is not published yet.
+summary: The first pre-alpha installer, for 64-bit x86 computers with UEFI.
 ---
 
 ## Get the ISO
 
-The first public ISO, for 64-bit x86 computers with UEFI, is about to be published at `download.alderlinux.dev`. The link and its SHA-256 will appear here.
+The first pre-alpha build, for 64-bit x86 computers with UEFI (4.6 GB):
+
+- [alder-testing-04ba7cc9f4b4-x86_64.iso](https://download.alderlinux.dev/iso/testing-04ba7cc9f4b4/alder-testing-04ba7cc9f4b4-x86_64.iso)
+- [SHA256SUMS](https://download.alderlinux.dev/iso/testing-04ba7cc9f4b4/SHA256SUMS) and its [signature](https://download.alderlinux.dev/iso/testing-04ba7cc9f4b4/SHA256SUMS.sigstore.json)
+
+SHA-256: `57040895958c51a2e6e466499d3be93fddfa1e789cf04e25f5619d188370688a`
 
 ## Before you install
 
@@ -24,7 +29,7 @@ Found a problem? [Open an issue]({{issues}}). For security problems, use the [pr
 
 ## Verify your download
 
-Fetch `SHA256SUMS` and `SHA256SUMS.sigstore.json` from the same place as the ISO, then check who signed the checksum and that your file matches it. You need [cosign](https://docs.sigstore.dev/cosign/system_config/installation/).
+Put `SHA256SUMS` and `SHA256SUMS.sigstore.json` next to the ISO, then check who signed the checksum and that your file matches it. You need [cosign](https://docs.sigstore.dev/cosign/system_config/installation/).
 
 ```sh
 cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
