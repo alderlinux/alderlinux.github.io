@@ -3,7 +3,7 @@ title: Contributing
 summary: Where to report, propose and help. Issues are the only intake channel, and RFCs record the decisions that are costly to reverse.
 ---
 
-This page is the way in. The how-to is [CONTRIBUTING.md]({{repo}}/blob/main/CONTRIBUTING.md), and who decides what is in [GOVERNANCE.md]({{repo}}/blob/main/GOVERNANCE.md).
+Alder is a personal, opinionated distribution, built for its maintainer’s hardware and use. You are welcome to use it and to report what you find, but there is no hardware support list and no promise that a request will be taken. This page is the way in. The how-to is [CONTRIBUTING.md]({{repo}}/blob/main/CONTRIBUTING.md), and who decides what is in [GOVERNANCE.md]({{repo}}/blob/main/GOVERNANCE.md).
 
 > **Suspected vulnerability?** Report it privately by following the [security policy]({{repo}}/security/policy). Do not put security details in a public issue.
 

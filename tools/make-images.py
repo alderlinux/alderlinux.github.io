@@ -76,6 +76,8 @@ def main() -> int:
             src["groves-native"] = pathlib.Path(a.split("=", 1)[1])
         elif a.startswith("--evidence="):
             src["evidence"] = pathlib.Path(a.split("=", 1)[1])
+        elif a.startswith("--iso2="):
+            src["iso2"] = pathlib.Path(a.split("=", 1)[1])
         elif a.startswith("--apps="):
             src["apps"] = pathlib.Path(a.split("=", 1)[1])
         elif a.startswith("--shell="):

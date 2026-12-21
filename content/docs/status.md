@@ -1,17 +1,37 @@
 ---
 title: Status
-summary: What exists today, what is only a plan, and where each piece is tracked. Alder is pre-alpha and in Phase 0.
+summary: What exists today, what is only a plan, and where each piece is tracked. Alder is pre-alpha and in Phase 0, with no public ISO yet.
 ---
 
-Alder is **pre-alpha**, in **Phase 0**. There is no public image to install. In our [latest offline test](/download/), a virtual machine with 6 GiB of memory reached the Alder desktop twice without the installer attached. The other disk stayed intact. We still need to fix the first login, check storage and make Welcome remember when you turn it off. The development builds below are separate tests.
+Alder is **pre-alpha**, in **Phase 0**. There is no public image or ISO to install yet; the candidate ([#158]({{issues}}/158)) and the public release ([#1120]({{issues}}/1120)) are still pending. Alder is built for its maintainer’s own hardware and use. You are welcome to try it and [report issues]({{issues}}), but it has no hardware support list.
+
+On 20 December, a private ISO build installed offline in a virtual machine and reached the Alder desktop, with [Files, Terminal and Editor pinned to the taskbar](#in-the-image). The [installer test](/download/) and the walk through that desktop ([ISO 2 gate]({{docsrc}}/evidence/first-boot/iso2-gate.md)) found problems, which are listed on the download page. Nothing has run on real hardware.
+
+{{gallery iso2-desktop iso2-files-trash iso2-editor-files}}
+
+## In the image
+
+These are in the image that the private ISO installs. They have been merged and tested in virtual machines and in CI, not on a laptop.
+
+| Piece | State |
+| --- | --- |
+| [Files](/docs/files/) | The image’s file manager, and the default for folders. Copy, move, rename and Trash run as jobs that you can undo, with a Trash page, bookmarks in the sidebar and a Groves section. |
+| [Terminal](/docs/terminal/) | The desk’s terminal. **F12** opens a quick terminal, and Ctrl+Shift+C and Ctrl+Shift+V copy and paste. |
+| [Editor](/docs/editor/) | The default for text files. It opens and saves real files and never saves over a file that changed on disk. |
+| [Groves](/docs/groves/) | Preinstalled. In the installed VM it launches; creating a grove needs a network, which that test did not have, so a grove was never created there. |
+| Taskbar | Its default pins are Files, Terminal, Editor and Settings. Settings still opens KDE’s System Settings; Alder’s own Settings is [designs only](/docs/settings/). |
+| Branding | The installer, the boot entry and `os-release` say Alder Linux, and no Fedora logo appeared from power-on to the desktop. The installer’s success screen now links to Alder’s issue tracker. There is no boot splash yet. |
+| Signed images | CI pushes the image to `ghcr.io/alderlinux/alder:testing`, signed with cosign twice (a release key, and keyless) with an SBOM and build provenance attached. [How to verify it](/download/#verifying-the-download). |
+| Signature policy | An installed machine accepts an image from that registry only with a signature from the release key. An unsigned image, or one signed by another key, is refused before any layer is fetched. This is checked in CI. It is not yet checked on a machine installed from the ISO. |
+| Installer ISO | CI builds it from a signed image digest, signs its checksum and attaches an SBOM of the installer’s runtime. Nothing is published. |
+| Access defaults | The release image has no development account or key and no autologin, and root is locked. sshd is off, and a check keeps it off. There is no firewall yet ([#1257]({{issues}}/1257)). |
+| Licence | Alder’s code is [GPL-3.0-only](/docs/licences/). |
 
 ## Running apps
 
-[Files](/docs/files/) browses local folders and shows Git status. [Editor](/docs/editor/) supports focus mode, find and replace, a live Markdown preview and a code outline in sample documents. [Terminal](/docs/terminal/) runs host shells in separate panes, searches their output and shows command status when the shell provides it. It [asks before closing]({{repo}}/blob/7cfca89d4a1f700f925eb207fb2a5c56fa8aae83/docs/evidence/apps/terminal/README.md#confirm-before-closing-759) when work might still be running.
+Earlier tests of the apps ran in a headless Wayland session with sample data. [Files](/docs/files/), [Editor](/docs/editor/) and [Terminal](/docs/terminal/) have since been installed in the image, and the [Phase 0 gate evidence]({{docsrc}}/evidence/first-boot/iso2-gate.md) records what was exercised there and what was not. [Monitor](/docs/monitor/) is not in the image yet; it reads processor, memory, network and storage figures on a development machine, and its groves are simulated.
 
-[Monitor](/docs/monitor/) reads processor, memory, network and storage figures on a development machine. Its Apps & groves page can search, sort and expand groups. The new [Processor page](/docs/monitor/#where-the-minute-went) shows how the last minute breaks down by grove, apps and system. The groves in the screenshots are simulated.
-
-The [app screenshots](/docs/apps/) show the running GTK windows with sample data in a headless Wayland session. They do not show an installed desktop. The [capture notes]({{repo}}/tree/784ced6ff1d901d03924437a8763c9ee505c5e93/docs/evidence/apps) explain what was tested separately.
+The [app screenshots](/docs/apps/) of the headless builds do not show an installed desktop. The [capture notes]({{repo}}/tree/main/docs/evidence/apps) explain what was tested separately.
 
 ## What has run, in a virtual machine
 
@@ -38,7 +58,9 @@ The gates and their evidence are tracked in the [gate issues]({{repo}}/issues?q=
 ## What has not been done
 
 - **Reference hardware.** VM captures cannot establish text quality, motion, display scaling or sleep and wake behaviour on a laptop.
-- **App replacement.** The image checks for [Files]({{issues}}/410), [Editor]({{issues}}/394), [Terminal]({{issues}}/377) and [Monitor]({{issues}}/360) are separate from running each app on its own.
+- **A public ISO.** The [release candidate]({{issues}}/158) is not chosen, and the [public download]({{issues}}/1120) has not been tested from outside the project. There are no download links or checksums yet.
+- **An update on an installed machine.** Signing and the signature policy are checked in CI. A signed update, a refused unsigned one and a rollback on a system installed from the ISO are still to be tried.
+- **Monitor and Settings in the image.** [Monitor]({{issues}}/360) and Alder’s own Settings are not installed yet.
 - **Release.** The [Phase 0 gates]({{issues}}/16) still need evidence before Alder moves on.
 
 ## How to follow progress

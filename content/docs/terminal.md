@@ -1,13 +1,13 @@
 ---
 title: Terminal
-summary: Alder Terminal runs shells in tabs and split panes. See search results and command status in a running build.
+summary: Alder Terminal, the terminal in the Alder image: tabs, split panes, an F12 quick terminal, search and command status.
 ---
 
-Split a tab to keep a build, a watcher and a server in view. Press **Ctrl+Shift+F** to search the focused pane. The marks on the edge show where to look, and Enter takes you to the next match.
+Alder Terminal is the desk’s terminal in the Alder image. Press **F12** for a quick terminal that appears over your windows, and **Ctrl+Shift+C** and **Ctrl+Shift+V** to copy and paste. Split a tab to keep a build, a watcher and a server in view. Press **Ctrl+Shift+F** to search the focused pane. The marks on the edge show where to look, and Enter takes you to the next match.
 
 {{gallery terminal-search-light terminal-search-dark}}
 
-These [headless screenshots]({{repo}}/blob/f1af6307a4a6398253bb6f5969b0f11b9cef349f/docs/evidence/apps/terminal/README.md) show the GTK app replaying recorded output in VTE. The search results are real. Separate tests ran Bash in independent panes on the host. The [grove](/docs/groves/) names here are examples; [live grove sessions]({{issues}}/439) are still to come.
+These [headless screenshots]({{repo}}/blob/f1af6307a4a6398253bb6f5969b0f11b9cef349f/docs/evidence/apps/terminal/README.md) show the GTK app replaying recorded output in VTE. The search results are real. Separate tests ran Bash in independent panes on the host. The [grove](/docs/groves/) names here are examples. Terminal has also opened real groves in a development virtual machine, and the [evidence notes]({{repo}}/blob/main/docs/evidence/apps/terminal/README.md) say what was and wasn’t run.
 
 ## See which command failed
 

@@ -4,7 +4,7 @@ nav: ISO download status
 summary: There’s no public ISO yet. This page says what the first pre-alpha download will be, what is known to be wrong and how to verify it. A virtual machine test installed Alder offline on 6 GiB.
 ---
 
-Alder is **pre-alpha**. The first ISO will be built for the author’s own hardware and use. Anyone is welcome to try it, help themselves and [report issues]({{issues}}), but nothing is promised: no supported hardware list, no support and no release date.
+Alder is **pre-alpha**. The first ISO will be built for its maintainer’s own hardware and use. Anyone is welcome to try it, help themselves and [report issues]({{issues}}), but nothing is promised: no supported hardware list, no support and no release date.
 
 ## The download
 
@@ -24,8 +24,9 @@ Nothing on this page is a live download, and any file offered elsewhere under Al
 - **Plasma is preselected the first time you sign in** ([#1111]({{issues}}/1111)). Open the session menu on the login screen and choose Alder. The choice is remembered.
 - **NVIDIA and Broadcom `wl` drivers need Secure Boot turned off** ([#1147]({{issues}}/1147), deferred). Secure Boot isn’t qualified for this ISO.
 - **Disk compression isn’t active, and one startup service fails** ([#1110]({{issues}}/1110)). The installed system works, but it doesn’t use the compression we asked for.
-- **Updates follow a testing channel.** The installed system updates from `ghcr.io/alderlinux/alder:testing`. An update is undone from the boot menu or with `bootc rollback`. We haven’t measured how large the first update is.
-- **Hardware.** Only the author’s machine is a target. We haven’t tested this installer on a physical computer yet.
+- **Updates follow a testing channel.** The installed system updates from `ghcr.io/alderlinux/alder:testing`. It accepts an image from that registry only if it is signed with Alder’s release key, so an unsigned one is refused before anything is downloaded. That policy is checked in CI, but a signed update on a system installed from the ISO is still to be tried, and so is a rollback (`bootc rollback`, or the boot menu). We haven’t measured how large the first update is.
+- **No remote access, and no firewall.** The image doesn’t run sshd, the root account is locked and there is no autologin. There is no firewall yet ([#1257]({{issues}}/1257)), so a folder you share is reachable on every network you join.
+- **Hardware.** Only the maintainer’s machine is a target. We haven’t tested this installer on a physical computer yet.
 
 ## Installing
 
@@ -43,7 +44,7 @@ Do both checks. The checksum shows your copy matches ours. The signature shows w
 sha256sum alder-<version>-<architecture>.iso
 ```
 
-**2. The signed image.** Alder’s images are signed with cosign’s keyless mode. The certificate belongs to the publish workflow’s GitHub identity and is recorded in the public Rekor log. There is no key to fetch. Pin both values exactly:
+**2. The signed image.** Alder’s images are signed with cosign twice: with a release key, which is what an installed machine checks, and in keyless mode, which is for people. The certificate belongs to the publish workflow’s GitHub identity and is recorded in the public Rekor log. There is no key to fetch. Pin both values exactly:
 
 | | |
 | --- | --- |
@@ -65,7 +66,17 @@ gh attestation verify oci://ghcr.io/alderlinux/alder@sha256:<digest> --repo alde
   --predicate-type https://slsa.dev/provenance/v1
 ```
 
-The signed checksum file for the ISO itself will be listed here with the download. The placeholders `<version>`, `<architecture>` and `<digest>` are filled in only when a release exists.
+The image’s SBOM (an SPDX list of its packages) is checked the same way, with the predicate type `https://spdx.dev/Document/v2.3`.
+
+**3. The ISO.** CI builds the installer ISO from a signed image digest. It signs the ISO’s checksum file and attests an SBOM of the installer’s runtime, which is a different list from the image’s. A downloaded ISO is checked against GitHub’s attestation store:
+
+```sh
+gh attestation verify alder-<build>-<architecture>.iso --repo alderlinux/alder \
+  --signer-workflow alderlinux/alder/.github/workflows/iso.yml \
+  --predicate-type https://spdx.dev/Document/v2.3
+```
+
+No ISO has been published, so there is nothing to run this on yet. The signed checksum file for the ISO will be listed here with the download. The placeholders `<version>`, `<build>`, `<architecture>` and `<digest>` are filled in only when a release exists.
 
 ## From a blank disk to the desktop
 
@@ -87,7 +98,9 @@ We split the software into smaller pieces and gave the installer a separate plac
 
 ## What worked after sign-in
 
-In the earlier 32 GiB test, a file in the home folder survived a restart. We opened Calculator from the launcher, used Quick Settings to reach the Bluetooth page and [decoded nine video and audio formats](/docs/out-of-the-box/#video-and-audio) without a network connection. The [app screenshots](/docs/apps/) show separate development builds. This installation didn’t include Alder Terminal, Files or Editor yet.
+In the earlier 32 GiB test, a file in the home folder survived a restart. We opened Calculator from the launcher, used Quick Settings to reach the Bluetooth page and [decoded nine video and audio formats](/docs/out-of-the-box/#video-and-audio) without a network connection. That image didn’t include Alder Terminal, Files or Editor.
+
+A later private build did. In a second virtual machine, the taskbar was pinned to Files, Terminal, Editor and Settings. Files copied, renamed and trashed files and showed the Trash. Editor opened a file from Files and saved it. Terminal drew colours, CJK text and emoji, and asked before closing a tab that was still running. Lock, unlock and logout worked, and the home folder survived a reboot. The login screen now shows Alder’s wallpaper, and the installer and boot say Alder Linux. See the [screenshots](/docs/status/#in-the-image) and the [gate notes]({{docsrc}}/evidence/first-boot/iso2-gate.md). Copy and paste in Terminal and F12 have been fixed since that walk and are not re-tested in an installed VM.
 
 ## What we’ll test next
 
@@ -96,7 +109,7 @@ In the earlier 32 GiB test, a file in the home folder survived a restart. We ope
 - **[Check storage]({{issues}}/1110).** In the earlier test, a service failed at startup and the installed filesystem didn’t use the requested compression. Repeat the [full installation test]({{issues}}/1104) on fresh disks after each fix.
 - **[Use the desktop]({{issues}}/1105).** Open apps, edit a file, run a command, lock the screen and reboot. For each bug, repeat the failing steps on a fresh installation of the fix.
 - **[Update and roll back](/docs/updates/#what-has-been-tried).** On the installed system, verify a signed update, reject an untrusted one and roll back without losing the file. The earlier development test is separate.
-- **[Qualify the release]({{issues}}/158).** Check Secure Boot, test the exact candidate on reference hardware and verify its checksum and signature before publication.
+- **[Qualify the release]({{issues}}/158).** Choose the candidate, check Secure Boot, test the exact candidate on reference hardware and verify its checksum and signature before publication.
 
 ## When the download appears
 
