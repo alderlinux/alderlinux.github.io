@@ -1,15 +1,21 @@
 <div class="wrap">
   <div class="hero">
-    <h1>A Linux desktop with a separate Linux for each project</h1>
-    <p class="lede">Alder is an atomic desktop built on Fedora, with its own apps. Your projects live in groves, which are containers with their own tools, so development never changes the system underneath.</p>
-    <div class="actions">
-      <a class="button" href="/download/">Download Alder</a>
-      <a href="/groves/">What is a grove?</a>
+    <div>
+      <h1>A Linux desktop with <span>a separate Linux for each project</span></h1>
+      <p class="lede">Alder is an atomic desktop built on Fedora, with its own apps. Your projects live in groves, which are containers with their own tools, so development never changes the system underneath.</p>
+      <div class="actions">
+        <a class="button" href="/download/">Download Alder</a>
+        <a class="button outline" href="/groves/">What is a grove?</a>
+      </div>
+      <p class="status">Alder is pre-alpha. It is made for its maintainer’s own computer and use.</p>
     </div>
-    <p class="status">Alder is pre-alpha. It is made for its maintainer’s own computer and use.</p>
+    <img class="retreat" src="/assets/fen-retreat.webp" width="1444" height="836" fetchpriority="high"
+         srcset="/assets/fen-retreat-small.webp 760w, /assets/fen-retreat.webp 1444w"
+         sizes="(max-width: 860px) min(94vw, 640px), (min-width: 1200px) 640px, 54vw"
+         alt="A painting of a boat gliding towards a lamplit house among the trees, with the sun rising over the mountains behind it.">
   </div>
 
-  <section aria-labelledby="tour-title">
+  <section class="tour" aria-labelledby="tour-title">
     <h2 id="tour-title" class="sr">The desktop</h2>
     {{slider desktop}}
   </section>
@@ -22,37 +28,39 @@
       <p>You are welcome to use it and to <a href="{{issues}}">report what breaks</a>. There is no hardware support list and no support promise.</p>
     </div>
   </section>
+</div>
 
-  <section class="band" aria-labelledby="groves-title">
-    <h2 id="groves-title">Groves</h2>
+<section class="fen theme-dark" aria-labelledby="groves-title">
+  <div class="wrap">
     <div>
+      <h2 id="groves-title">Groves</h2>
       <p>A grove is its own Linux, such as Ubuntu or Arch, running in a container with its own packages. You might keep one for a Rust project and another for a website that needs older tools. They share your Projects folder.</p>
       <p><a href="/groves/">How groves work</a></p>
     </div>
-  </section>
+    <img src="/assets/shots/groves-dark-1440.webp" width="1440" height="840" loading="lazy" alt="The Groves app in the dark style, with a card for each grove.">
+  </div>
+</section>
 
+<div class="wrap">
   <section class="apps" id="apps" aria-labelledby="apps-title">
     <h2 id="apps-title">The apps</h2>
     <ul>
-      <li><a href="/files/"><img src="/assets/shots/files-project-720.webp" width="720" height="459" alt="" loading="lazy"><h3>Files</h3><p>Manage files, undo mistakes and see what changed in a project.</p></a></li>
-      <li><a href="/terminal/"><img src="/assets/shots/terminal-splits-720.webp" width="720" height="472" alt="" loading="lazy"><h3>Terminal</h3><p>Split panes, an F12 drop-down and a tab for any grove.</p></a></li>
-      <li><a href="/editor/"><img src="/assets/shots/editor-preview-720.webp" width="720" height="459" alt="" loading="lazy"><h3>Editor</h3><p>Write notes with a live preview, or edit code.</p></a></li>
-      <li><a href="/groves/"><img src="/assets/shots/groves-overview-720.webp" width="720" height="420" alt="" loading="lazy"><h3>Groves</h3><p>Create, update and delete groves.</p></a></li>
+      <li><a href="/files/"><span class="stage"><img src="/assets/shots/files-project-720.webp" width="720" height="459" alt="" loading="lazy"></span><h3>Files</h3><p>Manage files, undo mistakes and see what changed in a project.</p></a></li>
+      <li><a href="/terminal/"><span class="stage"><img src="/assets/shots/terminal-splits-720.webp" width="720" height="472" alt="" loading="lazy"></span><h3>Terminal</h3><p>Split panes, an F12 drop-down and a tab for any grove.</p></a></li>
+      <li><a href="/editor/"><span class="stage"><img src="/assets/shots/editor-preview-720.webp" width="720" height="459" alt="" loading="lazy"></span><h3>Editor</h3><p>Write notes with a live preview, or edit code.</p></a></li>
+      <li><a href="/groves/"><span class="stage"><img src="/assets/shots/groves-overview-720.webp" width="720" height="420" alt="" loading="lazy"></span><h3>Groves</h3><p>Create, update and delete groves.</p></a></li>
     </ul>
   </section>
 
-  <section class="band" aria-labelledby="updates-title">
-    <h2 id="updates-title">Updates you can undo</h2>
-    <div>
+  <div class="pair">
+    <section aria-labelledby="updates-title">
+      <h2 id="updates-title">Updates you can undo</h2>
       <p>Alder updates as one signed image and keeps the previous one. If an update causes trouble, you can boot the version you had before.</p>
       <p><a href="/updates/">How updates work</a></p>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="free-title">
-    <h2 id="free-title">Free software</h2>
-    <div>
+    </section>
+    <section aria-labelledby="free-title">
+      <h2 id="free-title">Free software</h2>
       <p>Alder’s code is GPL-3.0-only and <a href="{{repo}}">published on GitHub</a>. You can <a href="/contribute/">report bugs or send patches</a>.</p>
-    </div>
-  </section>
+    </section>
+  </div>
 </div>

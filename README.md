@@ -26,6 +26,7 @@ python3 tools/sync-design.py ../alder            # after the design changes (nee
 Keep it short and plain: tell visitors what they need to know. Evidence, progress and test records belong in `alderlinux/alder`, not here. Say only what is true today.
 
 - No trackers or third-party requests. The site works without JavaScript.
+- `fen-retreat.webp` and its small size are the original homepage painting (CC BY-SA 4.0); keep both in step. The wallpapers behind the pictures are Alder's own.
 - Colours, radii and type come from `tokens.css`.
 - `alderlinux.dev` is set in the repository's Pages settings; a `CNAME` file would be ignored.
 

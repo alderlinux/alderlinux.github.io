@@ -20,7 +20,7 @@ from urllib.parse import unquote, urlparse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 PAGE_BUDGET = 40_000       # bytes of gzipped HTML + CSS + JS the homepage loads, excluding images and fonts
-HOME_IMAGE_BUDGET = 400_000  # bytes of the first slide's image as the browser would pick it at 1440 px
+HOME_IMAGE_BUDGET = 400_000  # bytes of each large homepage image as the browser would pick it at 1440 px
 
 
 class Page(HTMLParser):
@@ -106,9 +106,10 @@ def main() -> int:
     weight = gz("index.html", "assets/site.css", "assets/tokens.css", "assets/site.js", "assets/slider.js")
     if weight > PAGE_BUDGET:
         problems.append(f"homepage HTML+CSS+JS is {weight} bytes gzipped, over {PAGE_BUDGET}")
-    first = (SITE / "assets/shots/desktop-files-1280.webp").stat().st_size
-    if first > HOME_IMAGE_BUDGET:
-        problems.append(f"first slide is {first} bytes, over {HOME_IMAGE_BUDGET}")
+    for name in ("assets/fen-retreat.webp", "assets/shots/desktop-welcome-1280.webp"):
+        size = (SITE / name).stat().st_size
+        if size > HOME_IMAGE_BUDGET:
+            problems.append(f"{name} is {size} bytes, over {HOME_IMAGE_BUDGET}")
     for img in (SITE / "assets/shots").glob("*"):
         if img.stat().st_size > 400_000:
             problems.append(f"{img.name} is over 400 kB")
