@@ -2,10 +2,10 @@
   "_comment": "Real screenshots from alderlinux/alder. 'src' is relative to its docs/evidence/. tools/make-images.py turns them into site/assets/shots/. Each slider lists its pictures in order.",
   "sliders": {
     "desktop": [
-      {"id": "desktop-files", "src": "first-boot/rc/files-home-1270.png", "caption": "Files on the Alder desktop.", "alt": "The Alder desktop with a taskbar along the bottom and the Files window showing the folders in the home folder."},
       {"id": "desktop-welcome", "src": "first-boot/rc/desktop-welcome.png", "caption": "Welcome, on the first sign-in.", "alt": "The Welcome window over a dusk wallpaper, listing the apps being installed and places to start."},
-      {"id": "desktop-launcher", "src": "first-boot/iso2/launcher.png", "caption": "The launcher.", "alt": "The launcher panel in the middle of the screen with a search field and the pinned apps Files, Terminal, Editor and Settings."},
-      {"id": "desktop-lock", "src": "first-boot/iso2/lock-screen.png", "caption": "The lock screen.", "alt": "The lock screen: a large clock and a password field over a wallpaper of hills at dawn."}
+      {"id": "desktop-lock", "src": "first-boot/iso2/lock-screen.png", "caption": "The lock screen.", "alt": "The lock screen: a large clock and a password field over a wallpaper of hills at dawn."},
+      {"id": "desktop-files", "src": "first-boot/rc/files-home-1270.png", "caption": "Files on the Alder desktop.", "alt": "The Alder desktop with a taskbar along the bottom and the Files window showing the folders in the home folder."},
+      {"id": "desktop-launcher", "src": "first-boot/iso2/launcher.png", "caption": "The launcher.", "alt": "The launcher panel in the middle of the screen with a search field and the pinned apps Files, Terminal, Editor and Settings."}
     ],
     "files": [
       {"id": "files-home", "src": "apps/files/home-no-groves-light.png", "caption": "Your home folder.", "alt": "Files showing a home folder as a grid of folders and documents, with a sidebar of places and devices."},

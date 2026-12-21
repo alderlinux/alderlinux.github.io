@@ -234,6 +234,7 @@ def page(title: str, description: str, path: str, current: str, main: str, *, ro
 <main id="main" tabindex="-1">
 {main}
 </main>
+<div class="horizon" aria-hidden="true"></div>
 <footer class="wrap">
   <p class="links"><a href="/download/">Download</a> <a href="/contribute/">Contribute</a> <a href="{REPO}">Source</a> <a href="{REPO}/issues">Issues</a> <a href="{REPO}/security/policy">Security</a></p>
   <p>Free software under GPL-3.0-only. An independent project, not affiliated with or endorsed by Fedora, Red Hat, KDE, GNOME, Google or Microsoft; their names are their trademarks. This site has no trackers and no cookies.</p>
