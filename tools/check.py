@@ -78,8 +78,6 @@ def main() -> int:
             if u.scheme in ("http", "https"):
                 if u.netloc == "alderlinux.dev":
                     u = u._replace(scheme="", netloc="")
-                elif path.suffix == ".html" and ref.startswith("http") and False:
-                    pass
                 else:
                     continue
             elif u.scheme:
@@ -105,10 +103,10 @@ def main() -> int:
     # budgets
     def gz(*names):
         return sum(len(gzip.compress((SITE / n).read_bytes(), 9)) for n in names)
-    weight = gz("index.html", "assets/site.css", "assets/tokens.css", "assets/site.js", "assets/slider.js", "assets/gallery.js")
+    weight = gz("index.html", "assets/site.css", "assets/tokens.css", "assets/site.js", "assets/slider.js")
     if weight > PAGE_BUDGET:
         problems.append(f"homepage HTML+CSS+JS is {weight} bytes gzipped, over {PAGE_BUDGET}")
-    first = (SITE / "assets/shots/02-desk-1440.avif").stat().st_size
+    first = (SITE / "assets/shots/desktop-files-1280.webp").stat().st_size
     if first > HOME_IMAGE_BUDGET:
         problems.append(f"first slide is {first} bytes, over {HOME_IMAGE_BUDGET}")
     for img in (SITE / "assets/shots").glob("*"):

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Alder Linux · Alder Linux</title>
-<meta name="description" content="There’s no public ISO yet. This page says what the first pre-alpha download will be, what is known to be wrong and how to verify it. A virtual machine test installed Alder offline on 6 GiB.">
+<title>Download · Alder Linux</title>
+<meta name="description" content="The first pre-alpha installer is on its way.">
 <link rel="canonical" href="https://alderlinux.dev/download/">
-<meta property="og:title" content="Download Alder Linux · Alder Linux">
-<meta property="og:description" content="There’s no public ISO yet. This page says what the first pre-alpha download will be, what is known to be wrong and how to verify it. A virtual machine test installed Alder offline on 6 GiB.">
-<meta property="og:type" content="article">
+<meta property="og:title" content="Download · Alder Linux">
+<meta property="og:description" content="The first pre-alpha installer is on its way.">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://alderlinux.dev/download/">
 <meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,116 +20,49 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<div class="wrap">
-  <header class="top">
-    <a class="name" href="/">
-      <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
-      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
-      Alder Linux
-    </a>
-    <nav aria-label="Site">
-      <a href="/docs/">Docs</a>
-      <a class="opt" href="/docs/apps/">Apps</a>
-      <a class="opt" href="/docs/roadmap/">Roadmap</a>
-      <a class="opt" href="/docs/design/">Design</a>
-      <a class="opt" href="/download/" aria-current="page">ISO status</a>
-      <a href="https://github.com/alderlinux/alder">GitHub<span class="sr"> (opens the repository)</span></a>
+<header class="wrap top">
+  <a class="name" href="/">
+    <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
+    <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
+    Alder Linux
+  </a>
+  <nav aria-label="Site">
+      <a href="/#apps">Apps</a>
+      <a href="/groves/">Groves</a>
+      <a href="/updates/">Updates</a>
+      <a href="/download/" aria-current='page'>Download</a>
+      <a href="/contribute/">Contribute</a>
+      <a href="https://github.com/alderlinux/alder">GitHub</a>
       <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
-    </nav>
-  </header>
-</div>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+<article class="wrap page">
+<h1>Download</h1>
+<p class="summary">The first pre-alpha installer is on its way.</p>
 
-<div class="wrap docs">
-<input type="checkbox" id="menu" class="menu-check" aria-label="Show the docs menu">
-<label for="menu" class="menu-button" aria-hidden="true">Docs menu</label>
-<aside class="sidebar">
-<form class="search" role="search" data-search hidden><label class="sr" for="q">Search the docs</label><input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false"><ul class="results" data-results hidden></ul></form>
-<nav class="side" id="docnav" aria-label="Documentation">
-<details class="side-group" open><summary class="side-title">Alder</summary><ul>
-<li><a href="/docs/">Overview</a></li>
-<li><a href="/download/" aria-current="page">ISO download status</a></li>
-<li><a href="/docs/status/">Status</a></li>
-<li><a href="/docs/roadmap/">Roadmap</a></li>
-<li><a href="/docs/faq/">FAQ</a></li>
-<li><a href="/docs/out-of-the-box/">Out-of-the-box support plan</a></li>
-<li><a href="/docs/architecture/">Architecture</a></li>
-<li><a href="/docs/updates/">Updates and rollback</a></li>
-</ul></details>
-<details class="side-group" open><summary class="side-title">App suite</summary><ul>
-<li><a href="/docs/apps/">App suite</a><ul class="sub"><li><a href="/docs/groves/">Groves</a></li><li><a href="/docs/files/">Files</a></li><li><a href="/docs/terminal/">Terminal</a></li><li><a href="/docs/editor/">Editor</a></li><li><a href="/docs/monitor/">Monitor</a></li></ul></li>
-</ul></details>
-<details class="side-group" open><summary class="side-title">Desktop</summary><ul>
-<li><a href="/docs/desktop/">Desktop</a><ul class="sub"><li><a href="/docs/taskbar/">Taskbar</a></li><li><a href="/docs/launcher/">Launcher</a></li><li><a href="/docs/quick-settings/">Quick settings</a></li><li><a href="/docs/notifications/">Notifications</a></li><li><a href="/docs/settings/">Settings</a></li><li><a href="/docs/lock-and-login/">Lock and login</a></li><li><a href="/docs/appearance/">Wallpaper and appearance</a></li></ul></li>
-<li><a href="/docs/configuration/">Configuration reference</a></li>
-</ul></details>
-<details class="side-group" open><summary class="side-title">Project</summary><ul>
-<li><a href="/docs/design/">Design language</a></li>
-<li><a href="/docs/contributing/">Contributing</a></li>
-<li><a href="/docs/licences/">Licences and trademarks</a></li>
-</ul></details>
-</nav>
-</aside>
-<main id="main" class="doc" tabindex="-1">
-<p class="crumbs"><a href="/docs/">Docs</a> / Alder</p>
-<h1>Download Alder Linux</h1>
-<p class="summary">There’s no public ISO yet. This page says what the first pre-alpha download will be, what is known to be wrong and how to verify it. A virtual machine test installed Alder offline on 6 GiB.</p>
-<p>Alder is <strong>pre-alpha</strong>. The first ISO will be built for its maintainer’s own hardware and use. Anyone is welcome to try it, help themselves and <a href="https://github.com/alderlinux/alder/issues">report issues</a>, but nothing is promised: no supported hardware list, no support and no release date.</p>
-<h2 id="the-download">The download <a class="anchor" href="#the-download" aria-label="Link to this section">#</a></h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody><tr><td data-label="">Status</td><td data-label=""><strong>Coming soon. Not published.</strong> No ISO exists at a public address yet.</td></tr><tr><td data-label="">Download</td><td data-label="">Not available. The link will appear here only after the file has been downloaded and checked from outside the project. It will be served from <code>download.alderlinux.dev</code>.</td></tr><tr><td data-label="">Version, architecture, size</td><td data-label="">To be announced with the ISO.</td></tr><tr><td data-label="">SHA-256</td><td data-label="">To be announced with the ISO.</td></tr></tbody></table></div>
-<p>Nothing on this page is a live download, and any file offered elsewhere under Alder’s name is not from this project.</p>
-<aside class="callout"><p><strong>The installer erases the disk you choose at the review step.</strong> Detach or back up anything you can’t lose. A second disk attached during the install is left alone in our tests, but don’t rely on that with data you can’t replace.</p></aside>
-<h2 id="known-issues">Known issues <a class="anchor" href="#known-issues" aria-label="Link to this section">#</a></h2>
-<ul><li><strong>Plasma is preselected the first time you sign in</strong> (<a href="https://github.com/alderlinux/alder/issues/1111">#1111</a>). Open the session menu on the login screen and choose Alder. The choice is remembered.</li><li><strong>NVIDIA and Broadcom <code>wl</code> drivers need Secure Boot turned off</strong> (<a href="https://github.com/alderlinux/alder/issues/1147">#1147</a>, deferred). Secure Boot isn’t qualified for this ISO.</li><li><strong>Disk compression isn’t active, and one startup service fails</strong> (<a href="https://github.com/alderlinux/alder/issues/1110">#1110</a>). The installed system works, but it doesn’t use the compression we asked for.</li><li><strong>Updates follow a testing channel.</strong> The installed system updates from <code>ghcr.io/alderlinux/alder:testing</code>. It accepts an image from that registry only if it is signed with Alder’s release key, so an unsigned one is refused before anything is downloaded. That policy is checked in CI, but a signed update on a system installed from the ISO is still to be tried, and so is a rollback (<code>bootc rollback</code>, or the boot menu). We haven’t measured how large the first update is.</li><li><strong>No remote access, and no firewall.</strong> The image doesn’t run sshd, the root account is locked and there is no autologin. There is no firewall yet (<a href="https://github.com/alderlinux/alder/issues/1257">#1257</a>), so a folder you share is reachable on every network you join.</li><li><strong>Hardware.</strong> Only the maintainer’s machine is a target. We haven’t tested this installer on a physical computer yet.</li></ul>
-<h2 id="installing">Installing <a class="anchor" href="#installing" aria-label="Link to this section">#</a></h2>
-<ul><li><strong>It installs offline and encrypts the disk.</strong> The ISO carries the whole system, so you don’t need a network during installation. You create a local account and a disk passphrase at install time.</li><li><strong>Memory.</strong> In our test, 6 GiB of memory worked in a virtual machine, and that’s the smallest we measured. It’s a test result, not a promise for other hardware.</li><li><strong>Firmware.</strong> Our tests used plain UEFI with Secure Boot off.</li></ul>
-<h2 id="verifying-the-download">Verifying the download <a class="anchor" href="#verifying-the-download" aria-label="Link to this section">#</a></h2>
-<p>Do both checks. The checksum shows your copy matches ours. The signature shows who built what is inside it.</p>
-<p><strong>1. SHA-256.</strong> The page will show the checksum beside the download link. Compare it with your copy:</p>
-<pre tabindex="0"><code class="language-sh">sha256sum alder-&lt;version&gt;-&lt;architecture&gt;.iso</code></pre>
-<p><strong>2. The signed image.</strong> Alder’s images are signed with cosign twice: with a release key, which is what an installed machine checks, and in keyless mode, which is for people. The certificate belongs to the publish workflow’s GitHub identity and is recorded in the public Rekor log. There is no key to fetch. Pin both values exactly:</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody><tr><td data-label="">Certificate identity</td><td data-label=""><code>https://github.com/alderlinux/alder/.github/workflows/publish.yml@refs/heads/main</code></td></tr><tr><td data-label="">OIDC issuer</td><td data-label=""><code>https://token.actions.githubusercontent.com</code></td></tr></tbody></table></div>
-<pre tabindex="0"><code class="language-sh">cosign verify \
-  --certificate-identity https://github.com/alderlinux/alder/.github/workflows/publish.yml@refs/heads/main \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  ghcr.io/alderlinux/alder@sha256:&lt;digest&gt;</code></pre>
-<p>Verify the digest, not a tag. The release notes will give the digest of the image inside the ISO. The build provenance is checked the same way:</p>
-<pre tabindex="0"><code class="language-sh">gh attestation verify oci://ghcr.io/alderlinux/alder@sha256:&lt;digest&gt; --repo alderlinux/alder \
-  --signer-workflow alderlinux/alder/.github/workflows/publish.yml \
-  --predicate-type https://slsa.dev/provenance/v1</code></pre>
-<p>The image’s SBOM (an SPDX list of its packages) is checked the same way, with the predicate type <code>https://spdx.dev/Document/v2.3</code>.</p>
-<p><strong>3. The ISO.</strong> CI builds the installer ISO from a signed image digest. It signs the ISO’s checksum file and attests an SBOM of the installer’s runtime, which is a different list from the image’s. A downloaded ISO is checked against GitHub’s attestation store:</p>
-<pre tabindex="0"><code class="language-sh">gh attestation verify alder-&lt;build&gt;-&lt;architecture&gt;.iso --repo alderlinux/alder \
-  --signer-workflow alderlinux/alder/.github/workflows/iso.yml \
-  --predicate-type https://spdx.dev/Document/v2.3</code></pre>
-<p>No ISO has been published, so there is nothing to run this on yet. The signed checksum file for the ISO will be listed here with the download. The placeholders <code>&lt;version&gt;</code>, <code>&lt;build&gt;</code>, <code>&lt;architecture&gt;</code> and <code>&lt;digest&gt;</code> are filled in only when a release exists.</p>
-<h2 id="from-a-blank-disk-to-the-desktop">From a blank disk to the desktop <a class="anchor" href="#from-a-blank-disk-to-the-desktop" aria-label="Link to this section">#</a></h2>
-<p>On 20 December 2026, we <a href="https://github.com/alderlinux/alder/blob/cd3df2fab3fd342c8ada36c2072706eb69cadaa5/docs/evidence/first-boot/scratch.md">tested a private ISO</a> in a virtual machine with no network adapter. We gave it two disposable disks. One was blank. The other already had files and could boot on its own.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Test</th><th scope="col">What happened</th></tr></thead><tbody><tr><td data-label="Test">Cancel at review</td><td data-label="What happened">We chose <strong>Reboot</strong> before committing. Both disks were unchanged.</td></tr><tr><td data-label="Test">Start over on fresh disks</td><td data-label="What happened">We encrypted the target, created a local account and finished the installation offline.</td></tr><tr><td data-label="Test">Check the other disk</td><td data-label="What happened">Every byte matched and it still booted on its own.</td></tr><tr><td data-label="Test">Remove the ISO and the other disk</td><td data-label="What happened">We unlocked the target, chose Alder at login and reached the desktop. Lock, unlock and logout worked.</td></tr><tr><td data-label="Test">Shut down and start again</td><td data-label="What happened">We unlocked the disk again. The login screen remembered Alder, and we reached the desktop a second time.</td></tr></tbody></table></div>
-<h2 id="what-changed-in-the-installer">What changed in the installer <a class="anchor" href="#what-changed-in-the-installer" aria-label="Link to this section">#</a></h2>
-<p>Our <a href="https://github.com/alderlinux/alder/blob/ad793fe5243eec4f7ed1520ab3743684c057abe9/docs/evidence/first-boot/deployment.md">earlier ISO</a> worked with 32 GiB of memory but failed with 6 GiB. We <a href="https://github.com/alderlinux/alder/issues/1065">traced a failure</a> to temporary storage. The installer needed space to unpack the software, even though the destination disk had plenty of room.</p>
-<p>We split the software into smaller pieces and gave the installer a separate place to unpack them. We kept the drivers, firmware and codecs. Installation then worked with 6 GiB in this virtual machine. <strong>That’s a test result, not a minimum memory requirement.</strong> We haven’t tested this installer on a physical computer.</p>
-<h2 id="what-worked-after-sign-in">What worked after sign-in <a class="anchor" href="#what-worked-after-sign-in" aria-label="Link to this section">#</a></h2>
-<p>In the earlier 32 GiB test, a file in the home folder survived a restart. We opened Calculator from the launcher, used Quick Settings to reach the Bluetooth page and <a href="/docs/out-of-the-box/#video-and-audio">decoded nine video and audio formats</a> without a network connection. That image didn’t include Alder Terminal, Files or Editor.</p>
-<p>A later private build did. In a second virtual machine, the taskbar was pinned to Files, Terminal, Editor and Settings. Files copied, renamed and trashed files and showed the Trash. Editor opened a file from Files and saved it. Terminal drew colours, CJK text and emoji, and asked before closing a tab that was still running. Lock, unlock and logout worked, and the home folder survived a reboot. The login screen now shows Alder’s wallpaper, and the installer and boot say Alder Linux. See the <a href="/docs/status/#in-the-image">screenshots</a> and the <a href="https://github.com/alderlinux/alder/blob/main/docs/evidence/first-boot/iso2-gate.md">gate notes</a>. Copy and paste in Terminal and F12 have been fixed since that walk and are not re-tested in an installed VM.</p>
-<h2 id="what-well-test-next">What we’ll test next <a class="anchor" href="#what-well-test-next" aria-label="Link to this section">#</a></h2>
-<ul><li><strong><a href="https://github.com/alderlinux/alder/issues/1111">Fix the first login</a>.</strong> The login screen offered Plasma first. You had to choose Alder yourself.</li><li><strong><a href="https://github.com/alderlinux/alder/issues/1143">Remember your choice</a>.</strong> We turned off “Show Welcome when I sign in”. It turned itself back on at the next login.</li><li><strong><a href="https://github.com/alderlinux/alder/issues/1110">Check storage</a>.</strong> In the earlier test, a service failed at startup and the installed filesystem didn’t use the requested compression. Repeat the <a href="https://github.com/alderlinux/alder/issues/1104">full installation test</a> on fresh disks after each fix.</li><li><strong><a href="https://github.com/alderlinux/alder/issues/1105">Use the desktop</a>.</strong> Open apps, edit a file, run a command, lock the screen and reboot. For each bug, repeat the failing steps on a fresh installation of the fix.</li><li><strong><a href="/docs/updates/#what-has-been-tried">Update and roll back</a>.</strong> On the installed system, verify a signed update, reject an untrusted one and roll back without losing the file. The earlier development test is separate.</li><li><strong><a href="https://github.com/alderlinux/alder/issues/158">Qualify the release</a>.</strong> Choose the candidate, check Secure Boot, test the exact candidate on reference hardware and verify its checksum and signature before publication.</li></ul>
-<h2 id="when-the-download-appears">When the download appears <a class="anchor" href="#when-the-download-appears" aria-label="Link to this section">#</a></h2>
-<p>The download row above becomes a link with its size and checksum. Before that, we’ll <a href="https://github.com/alderlinux/alder/issues/1120">test that download</a> without a project account, using the same instructions you’ll see here.</p>
-<p>Follow <a href="https://github.com/alderlinux/alder/issues/998">First Boot</a> or see <a href="/docs/status/">what runs today</a>.</p>
-<nav class="pager" aria-label="Pages"><a class="prev" href="/docs/" rel="prev"><span>Previous</span>Alder Linux documentation</a><a class="next" href="/docs/status/" rel="next"><span>Next</span>Status</a></nav>
-<p class="meta"><a href="https://github.com/alderlinux/alderlinux.github.io/edit/main/content/docs/download.md">Edit this page on GitHub</a> · <a href="https://github.com/alderlinux/alder/issues/new/choose">Report a problem</a></p>
+
+<div class="prose">
+<h2 id="get-the-iso">Get the ISO</h2>
+<p><strong>Not up yet.</strong> The first public ISO (64-bit x86, UEFI) is about to be published at <code>download.alderlinux.dev</code>. The link and its SHA-256 will appear here.</p>
+<h2 id="before-you-install">Before you install</h2>
+<aside class="callout"><p><strong>The installer erases the disk you pick.</strong> Back up or unplug anything you cannot lose.</p></aside>
+<ul><li>This is <strong>pre-alpha</strong>, made for its maintainer’s own computer. It may not work on yours, and there is no support.</li><li>It installs without a network and encrypts the disk.</li><li>Unplug any drive labelled <code>OEMDRV</code>: the installer follows instructions found on it.</li><li>Turn Secure Boot off if your machine needs the NVIDIA or Broadcom <code>wl</code> drivers.</li><li>At the first sign-in, choose <strong>Alder</strong> in the session menu. Plasma is preselected once.</li><li>Disk compression is not active yet, and one startup service (<code>systemd-remount-fs</code>) reports a failure.</li><li>There is no firewall yet, so anything you share is visible on the networks you join.</li><li>Updates come from a testing channel; see <a href="/updates/">updates and rollback</a>. The first one may be large.</li></ul>
+<p>Found a problem? <a href="https://github.com/alderlinux/alder/issues">Open an issue</a>. For security problems, use the <a href="https://github.com/alderlinux/alder/security/advisories/new">private report form</a>.</p>
+<h2 id="verify-your-download">Verify your download</h2>
+<p>Fetch <code>SHA256SUMS</code> and <code>SHA256SUMS.sigstore.json</code> from the same place as the ISO, then check who signed the checksum and that your file matches it. You need <a href="https://docs.sigstore.dev/cosign/system_config/installation/">cosign</a>.</p>
+<pre tabindex="0"><code class="language-sh">cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
+  --certificate-identity https://github.com/alderlinux/alder/.github/workflows/iso.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+sha256sum -c SHA256SUMS</code></pre>
+<p>You should see <code>Verified OK</code> and then <code>OK</code>. If not, do not install it.</p>
+</div>
+</article>
 </main>
-<nav class="toc" aria-label="On this page"><h2 class="side-title">On this page</h2><ul><li class="l2"><a href="#the-download">The download</a></li><li class="l2"><a href="#known-issues">Known issues</a></li><li class="l2"><a href="#installing">Installing</a></li><li class="l2"><a href="#verifying-the-download">Verifying the download</a></li><li class="l2"><a href="#from-a-blank-disk-to-the-desktop">From a blank disk to the desktop</a></li><li class="l2"><a href="#what-changed-in-the-installer">What changed in the installer</a></li><li class="l2"><a href="#what-worked-after-sign-in">What worked after sign-in</a></li><li class="l2"><a href="#what-well-test-next">What we’ll test next</a></li><li class="l2"><a href="#when-the-download-appears">When the download appears</a></li></ul></nav>
-</div>
-<div class="wrap">
-  <footer>
-    <p class="links"><a href="/docs/">Docs</a> · <a href="/download/">ISO status</a> · <a href="/docs/faq/">FAQ</a> · <a href="/docs/roadmap/">Roadmap</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
-    <p>Alder Linux is free software. The code is GPL-3.0-only, the design tokens are MIT and the artwork is CC BY-SA 4.0. <a href="/docs/licences/">Licences and trademarks</a></p>
-    <p>Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners.</p>
-  </footer>
-</div>
+<footer class="wrap">
+  <p><a href="/download/">Download</a> · <a href="/contribute/">Contribute</a> · <a href="https://github.com/alderlinux/alder">Source</a> · <a href="https://github.com/alderlinux/alder/issues">Issues</a> · <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
+  <p>Free software under GPL-3.0-only. An independent project, not affiliated with or endorsed by Fedora, Red Hat, KDE, GNOME, Google or Microsoft; their names are their trademarks. This site has no trackers and no cookies.</p>
+</footer>
 <script src="/assets/site.js" defer></script>
-<script src="/assets/search.js" defer></script>
-
 </body>
 </html>

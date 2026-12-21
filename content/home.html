@@ -1,50 +1,65 @@
-<div class="wrap front">
+<div class="wrap">
   <div class="hero">
     <div>
       <h1>One desktop.<br><em>Many groves.</em></h1>
-      <p class="lede">We’re building a Linux desktop where each project gets its own grove. Try Ubuntu for one project and Arch for another, without changing your everyday setup.</p>
+      <p class="lede">Alder Linux is a calm desktop on an atomic Fedora base, with its own apps and a separate Linux environment for each of your projects.</p>
       <div class="actions">
-        <a class="button" href="#tour">Tour the desktop <span aria-hidden="true">↓</span></a>
-        <a class="button outline" href="/docs/groves/">Explore Groves <span aria-hidden="true">→</span></a>
+        <a class="button" href="/download/">Get Alder</a>
+        <a class="button outline" href="/groves/">What is a grove?</a>
       </div>
-      <p class="status">Pre-alpha · No public ISO yet · A personal distro, built for its maintainer’s hardware. <a href="/download/">How the offline install went →</a></p>
+      <p class="status">Pre-alpha. A personal distribution, built for its maintainer’s hardware and use.</p>
     </div>
     <img class="retreat" src="/assets/fen-retreat.webp" width="1444" height="836"
          srcset="/assets/fen-retreat-small.webp 760w, /assets/fen-retreat.webp 1444w"
-         sizes="(max-width: 820px) min(94vw, 610px), (min-width: 1200px) 670px, 56vw"
+         sizes="(max-width: 820px) min(94vw, 610px), 540px"
          alt="A boat glides towards a lamplit house among the trees. Behind it, the sun rises over the mountains.">
   </div>
 
-  <div id="tour">
-    <h2 class="sr">Desktop design tour</h2>
-    {{slider}}
-    <p class="tour-links"><a href="/docs/design/">Explore the design language →</a></p>
-  </div>
-  <section class="spread" id="apps" aria-labelledby="apps-title">
-    <div>
-      <p class="eyebrow">Early builds</p>
-      <h2 id="apps-title">Inside the apps.</h2>
-      <p>See what’s keeping a build busy in <a href="/docs/monitor/">Monitor</a>. Switch projects in <a href="/docs/files/">Files</a>, find a note in <a href="/docs/editor/">Editor</a> or follow an error in <a href="/docs/terminal/">Terminal</a>. The apps in these pictures are development builds running with sample data; Files, Terminal and Editor are also in the image that the private test ISO installs.</p>
-      <a href="/docs/apps/">Meet the apps →</a>
-    </div>
-    {{gallery monitor-build-light files-tabs-light editor-quick-light terminal-path-light monitor-cpu-dark}}
+  <section aria-labelledby="tour-title">
+    <h2 id="tour-title" class="sr">The desktop</h2>
+    {{slider desktop}}
   </section>
-  <section class="principles" aria-labelledby="base-title">
-    <h2 class="eyebrow" id="base-title">Under the desktop</h2>
+
+  <section class="band" aria-labelledby="mission-title">
+    <h2 id="mission-title">Why Alder</h2>
     <div>
-      <h3><a href="/docs/updates/">A way back</a></h3>
-      <p>Alder builds on Fedora bootc. Updates stage a new signed system image and keep the previous one for rollback.</p>
-    </div>
-    <div>
-      <h3><a href="/docs/groves/">Space for tools</a></h3>
-      <p>The plan is to keep development packages in groves. Try a toolchain from Ubuntu or Arch without changing the host.</p>
-    </div>
-    <div>
-      <h3><a href="/docs/roadmap/">Real machines</a></h3>
-      <p>Before release, the desktop has to pass tests on the maintainer’s own hardware, from power use to waking from sleep. There is no support matrix for other machines.</p>
+      <p>A computer should be quiet and dependable, and it should stay that way. Alder aims for one considered desktop, from the boot screen to the terminal, that updates as a whole, can always step back, and keeps the mess of development out of the system you rely on.</p>
+      <p>It borrows what others already do well (Fedora, KWin, GTK) and builds the part you see and touch.</p>
+      <p>Alder is opinionated and made for its maintainer. You are welcome to use it and to <a href="{{issues}}">report what breaks</a>. There is no hardware support list and no support promise.</p>
     </div>
   </section>
-  <nav class="index" aria-label="Explore Alder">
-    <a href="#tour">Desktop</a><a href="#apps">Apps</a><a href="/docs/architecture/">Architecture</a><a href="/docs/roadmap/">Roadmap</a><a href="/docs/contributing/">Contribute</a>
-  </nav>
+
+  <section class="band" aria-labelledby="groves-title">
+    <h2 id="groves-title">Groves</h2>
+    <div>
+      <p>A <strong>grove</strong> is its own Linux, such as Ubuntu, Fedora or Arch, running in a container with its own packages and tools. Keep one for work, one per project, one to break. Your desktop stays clean, and your Projects folder is shared between them.</p>
+      <p><a href="/groves/">More about Groves →</a></p>
+    </div>
+  </section>
+
+  <section class="apps" id="apps" aria-labelledby="apps-title">
+    <h2 id="apps-title">The apps</h2>
+    <ul>
+      <li><a href="/files/"><img src="/assets/shots/files-project-720.webp" width="720" height="459" alt="" loading="lazy"><h3>Files</h3><p>Browse, copy and trash with undo, and see what changed in a project.</p></a></li>
+      <li><a href="/terminal/"><img src="/assets/shots/terminal-splits-720.webp" width="720" height="472" alt="" loading="lazy"><h3>Terminal</h3><p>Tabs, splits, search and an F12 drop-down, with a tab for any grove.</p></a></li>
+      <li><a href="/editor/"><img src="/assets/shots/editor-preview-720.webp" width="720" height="459" alt="" loading="lazy"><h3>Editor</h3><p>Notes and code, with a live Markdown preview and a focus mode.</p></a></li>
+      <li><a href="/groves/"><img src="/assets/shots/groves-overview-720.webp" width="720" height="420" alt="" loading="lazy"><h3>Groves</h3><p>Create and look after your development environments.</p></a></li>
+    </ul>
+  </section>
+
+  <section class="band" aria-labelledby="updates-title">
+    <h2 id="updates-title">Updates you can undo</h2>
+    <div>
+      <p>The whole system is one signed image. An update swaps in the next one and keeps the last, so if something goes wrong you go back to exactly what you had.</p>
+      <p><a href="/updates/">How updates work →</a></p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="free-title">
+    <h2 id="free-title">Free and open</h2>
+    <div>
+      <p>Alder’s code is GPL-3.0-only. Bug reports, ideas and patches are welcome.</p>
+      <p><a href="/download/">Download</a> · <a href="/contribute/">Contribute</a> · <a href="{{repo}}">Source on GitHub</a></p>
+    </div>
+  </section>
 </div>

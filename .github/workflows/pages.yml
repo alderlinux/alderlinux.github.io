@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Require the entry points
-        run: test -f site/index.html && test -f site/404.html && test -f site/docs/index.html && test -f site/assets/tokens.css
+        run: test -f site/index.html && test -f site/404.html && test -f site/download/index.html && test -f site/assets/tokens.css
       - name: Check the site
         run: python3 tools/check.py
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
