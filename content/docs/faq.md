@@ -3,9 +3,13 @@ title: FAQ
 summary: Short answers about what Alder is, what it is built from, and when you can use it.
 ---
 
+## Who is Alder for?
+
+Its maintainer. Alder is a personal, opinionated distribution, built for one person’s hardware and use. You are welcome to try it and [report issues]({{issues}}), but there is no hardware support list, no support promise and no release date.
+
 ## Can I install it?
 
-Not yet. Alder is in pre-alpha. The [ISO download page](/download/) tracks the installation tests and what remains before a public release.
+Not yet. Alder is in pre-alpha and no ISO is public. The [ISO download page](/download/) tracks the installation tests and what remains before a public release.
 
 ## Are the pictures screenshots?
 
@@ -29,11 +33,11 @@ Phase 0 exists to find out. If a KWin session without Plasma's shell, or a GTK t
 
 ## How do I install software?
 
-Apps are Flatpaks from Flathub, and Bazaar is the store. The system is read-only and has no package manager. Compilers and command-line tools live in [groves](/docs/groves/).
+Alder’s own Files, Terminal and Editor come in the image. Other apps are Flatpaks from Flathub, and Bazaar is the store. The system is read-only and has no package manager. Compilers and command-line tools live in [groves](/docs/groves/).
 
 ## What is Groves?
 
-The development-environment app, built into the Alder image. See [Groves](/docs/groves/).
+The development-environment app, preinstalled in the Alder image. See [Groves](/docs/groves/).
 
 ## Will it work with my Distrobox boxes?
 
@@ -41,11 +45,11 @@ Groves shows existing Distrobox boxes as cards and opens, updates and deletes th
 
 ## Which hardware will it support?
 
-No machines are qualified yet. The [roadmap](/docs/roadmap/) calls for testing on named reference machines before making hardware recommendations.
+There is no support matrix. Only the maintainer’s machine is a target, and no installer has run on a physical computer yet. Other hardware may work; we have not tested it.
 
 ## What are the licences?
 
-Alder's code is GPL-3.0-only, design tokens are MIT and artwork is CC BY-SA 4.0. See [licences](/docs/licences/).
+Alder’s code is GPL-3.0-only, design tokens are MIT and artwork is CC BY-SA 4.0. See [licences](/docs/licences/).
 
 ## Where do I ask something else?
 

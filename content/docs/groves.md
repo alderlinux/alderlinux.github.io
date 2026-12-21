@@ -17,7 +17,7 @@ See the keyboard and narrow-window checks for [All groves and first run]({{repo}
 
 ## Try the development build
 
-Groves has run in an [Alder development image]({{docsrc}}/evidence/m2/README.md). There’s no public Alder image or Flathub release to install yet.
+Groves is preinstalled in the Alder image, and it has run in a [development image]({{docsrc}}/evidence/m2/README.md) and in a private installed build. There’s no public Alder image or Flathub release to install yet. Groves is built from the Alder repository; the separate Groves repository has been merged into it.
 
 On another Linux desktop you can build from the [Alder repository]({{repo}}). You’ll need a Rust toolchain, the GTK 4 and libadwaita development files, and rootless Podman with its user socket available. See the [build instructions]({{repo}}/tree/main/apps/groves#readme) for the prerequisites. From the repository root, run `cargo run --locked -p groves` to build and start the app.
 

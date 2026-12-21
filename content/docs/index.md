@@ -6,7 +6,9 @@ summary: What Alder is, how it is built, where the project stands and how to tak
 
 Alder is a desktop operating system for people who build things. It is built on Fedora bootc, KWin and GTK 4. The aim is one signed image that updates in the background and rolls back with one click. Alder has its own shell and a suite of apps, including Groves for development environments.
 
-> **Pre-alpha. No public ISO yet.** Follow the [installer tests](/download/) or see the [app screenshots](/docs/apps/) and [what has run so far](/docs/status/). Captions distinguish running software from design mockups.
+It is a personal, opinionated distribution, built for its maintainer’s hardware and use. Others are welcome to use it and [report issues]({{issues}}), but there is no hardware support list and nothing is promised.
+
+> **Pre-alpha. No public ISO yet.** Follow the [installer tests](/download/), see [what has run so far](/docs/status/) or look at the [app screenshots](/docs/apps/). Captions distinguish running software from design mockups.
 
 ## Where to start
 

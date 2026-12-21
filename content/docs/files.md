@@ -1,13 +1,21 @@
 ---
 title: Files
-summary: Browse local folders and see which files have changed in a Git project.
+summary: Alder’s file manager: browse folders, copy and trash with undo, and see which files have changed in a Git project.
 ---
 
-Files opens your home folder as a grid. Switch to a list to sort by name, size or date without losing your selection. The folder updates when you add, rename or remove a file in another app.
+Files is installed in the Alder image and is the default for folders. It opens your home folder as a grid. Switch to a list to sort by name, size or date without losing your selection. The folder updates when you add, rename or remove a file in another app.
 
 {{gallery files-home-teal-light files-home-teal-dark}}
 
 These [headless screenshots]({{repo}}/blob/f002a617098fe99bd7f8ea2149ed30a1851c1606/docs/evidence/apps/files/README.md) show the GTK app with sample folders, drives and [groves](/docs/groves/). Browsing and opening files have also been tested with real local folders. The Groves section stays hidden without a service; [connecting it to live groves]({{issues}}/440) is separate work.
+
+## Copy, move and Trash
+
+Copying, moving, renaming and sending to Trash run as jobs. A job shows its progress in a popover, asks about a name clash without stopping the rest, and can be undone with **Ctrl+Z**. **F2** renames and **Shift+Delete** deletes for good, after asking. The Trash page says where each item came from, restores it, and clears items after 30 days. The sidebar keeps bookmarks, shared with GTK’s own bookmarks file. New folder and New document are in the menu.
+
+{{gallery iso2-files-trash}}
+
+These are [recorded in a virtual machine]({{repo}}/blob/main/docs/evidence/first-boot/iso2-gate.md) on a private installed build. Files works with local folders there. The mockups below that show networks, phones and sharing are designs.
 
 ## Keep your place
 

@@ -7,7 +7,7 @@ Alder's own code and design are under these licences.
 
 | What | Licence |
 | --- | --- |
-| Alder's code | GPL-3.0-only |
+| Alder's code, including the apps and Groves | GPL-3.0-only |
 | Design tokens | MIT |
 | Artwork: the mark, wallpapers, mockups and this site's text | CC BY-SA 4.0 |
 | This website's HTML, CSS and scripts | MIT |
@@ -18,7 +18,7 @@ The texts are in the [repository]({{repo}}) and in the [website repository](http
 
 ## Trademarks
 
-Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners. Because of Fedora's trademark rules, a derived image removes Fedora's branding.
+Alder is an independent project. It is not affiliated with or endorsed by the Fedora Project, Red Hat, KDE, GNOME, Google or Microsoft. Fedora, KDE, GNOME, Chrome and Visual Studio Code are trademarks of their owners. Because of Fedora's trademark rules, a derived image removes Fedora's branding, and Alder’s image ships its own. The image also carries the licence notices of the software it redistributes.
 
 ## Privacy
 

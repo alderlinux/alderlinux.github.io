@@ -1,13 +1,13 @@
 ---
 title: Editor
-summary: Write in focus mode, preview a Markdown note and follow a Rust function in Alder Editor’s outline.
+summary: Alder Editor, the default for text in the Alder image: focus mode, a live Markdown preview, find and replace, and a code outline.
 ---
 
-Write Markdown in the middle and see the page take shape on the right. Click a heading in the outline to jump to it. As you move through the note, a copper line marks the current section in the preview.
+Editor is installed in the Alder image and is the default for text files. Write Markdown in the middle and see the page take shape on the right. Click a heading in the outline to jump to it. As you move through the note, a copper line marks the current section in the preview.
 
 {{gallery editor-preview-light editor-preview-dark}}
 
-These [headless screenshots]({{repo}}/blob/f1af6307a4a6398253bb6f5969b0f11b9cef349f/docs/evidence/apps/editor/README.md) show a sample note open in the running GTK app. The preview updates as you type. You can hide it, switch tabs and undo edits in each tab separately. [Opening and saving real files]({{issues}}/382) is still in development.
+These [headless screenshots]({{repo}}/blob/f1af6307a4a6398253bb6f5969b0f11b9cef349f/docs/evidence/apps/editor/README.md) show a sample note open in the running GTK app. The preview updates as you type. You can hide it, switch tabs and undo edits in each tab separately. It opens and saves real files, and never saves over a file that has changed on disk.
 
 ## Quick open
 
@@ -15,7 +15,7 @@ Press **Ctrl+P** and type part of a file name. Start with `@` to find a heading 
 
 {{gallery editor-quick-light editor-quick-dark}}
 
-The [running build]({{repo}}/blob/784ced6ff1d901d03924437a8763c9ee505c5e93/docs/evidence/apps/editor/README.md#quick-open-391-partial) can switch to an open tab and jump within it. The files and groves shown here are examples. Opening a new file from disk or splitting the view to show it beside the current tab isn’t available yet.
+The [running build]({{repo}}/blob/784ced6ff1d901d03924437a8763c9ee505c5e93/docs/evidence/apps/editor/README.md#quick-open-391-partial) can switch to an open tab and jump within it. The files and groves shown here are examples. At that capture, quick open only searched the open tabs, and splitting the view to show a file beside the current tab isn’t available yet.
 
 ## Find a function
 
@@ -39,7 +39,7 @@ Press **F11** to hide the tabs, outline and preview. You’re still editing the 
 
 {{gallery editor-focus-light editor-focus-dark}}
 
-In these [headless screenshots]({{repo}}/blob/5a8410f02e3fcbfee7a48af894d11778a507836b/docs/evidence/apps/editor/README.md#focus-mode-390), the cursor is on the Saturday trip to Sintra in **Lisbon in March**. “Saved” is the sample note’s initial status. This build can’t save edits to disk.
+In these [headless screenshots]({{repo}}/blob/5a8410f02e3fcbfee7a48af894d11778a507836b/docs/evidence/apps/editor/README.md#focus-mode-390), the cursor is on the Saturday trip to Sintra in **Lisbon in March**. “Saved” is the sample note’s initial status. This sample note is not a file on disk.
 
 ## The design
 
