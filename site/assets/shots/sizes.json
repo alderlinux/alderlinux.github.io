@@ -1,17 +1,17 @@
 {
- "desktop-files": {
-  "width": 1280,
-  "height": 800
- },
  "desktop-welcome": {
   "width": 1280,
   "height": 800
  },
- "desktop-launcher": {
+ "desktop-lock": {
   "width": 1280,
   "height": 800
  },
- "desktop-lock": {
+ "desktop-files": {
+  "width": 1280,
+  "height": 800
+ },
+ "desktop-launcher": {
   "width": 1280,
   "height": 800
  },
