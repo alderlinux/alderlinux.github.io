@@ -16,6 +16,7 @@ SHA-256: `57040895958c51a2e6e466499d3be93fddfa1e789cf04e25f5619d188370688a`
 
 > **The installer erases the disk you pick.** Back up or unplug anything you cannot lose.
 
+- Reinstalling over Alder keeps home only if you choose **Mount point assignment** and leave **Reformat** off for `/home`; **Use entire disk** erases it. Back up first, and follow [the steps]({{repo}}/blob/main/image/README.md#reinstalling).
 - This is pre-alpha, made for its maintainer’s own computer. It may not work on yours, and there is no support.
 - It installs without a network and encrypts the disk.
 - Unplug any drive labelled `OEMDRV`: the installer follows instructions found on it.
