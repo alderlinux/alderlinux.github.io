@@ -15,6 +15,10 @@
   "width": 1280,
   "height": 800
  },
+ "desktop-quick-settings": {
+  "width": 1280,
+  "height": 800
+ },
  "files-home": {
   "width": 1300,
   "height": 828
