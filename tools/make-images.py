@@ -39,7 +39,7 @@ def main() -> int:
         if old.name not in keep:
             old.unlink()
     card = Image.open(evidence / sliders["desktop"][0]["src"]).convert("RGB")
-    card = card.resize((1200, 750), Image.LANCZOS).crop((0, 60, 1200, 690))
+    card = card.resize((1200, 750), Image.LANCZOS).crop((0, 36, 1200, 666))
     card.save(OUT / "social-card.jpg", quality=86, optimize=True)
     print(f"wrote {len(sizes)} screenshots to {OUT.relative_to(ROOT)}")
     return 0
