@@ -1,17 +1,25 @@
 ---
 title: Updates
-summary: How to update Alder and how to go back.
+summary: How Alder updates itself and how to go back.
 ---
 
-The whole Alder system is a single image. An update downloads the next image, checks that it is signed with Alder's release key and switches to it when you restart. The previous one stays on disk. Your home folder is not touched.
+The whole Alder system is a single image. Updates download in the background, are checked against Alder's release key, and apply at your next restart. Alder never restarts your computer for you. The previous version stays on disk, and your home folder is not touched.
 
-For now you start updates yourself. Automatic background updates are planned.
+Alder looks for an update shortly after you start your computer and every few hours after that. It waits if the connection is metered or the battery is low, and tells you when an update is ready.
+
+To go back to the previous version, pick it in the boot menu for one start, or run this to stay on it until a newer one arrives:
 
 ```sh
-sudo bootc upgrade     # fetch the next version, then restart
-sudo bootc rollback    # go back to the previous one, then restart
+sudo bootc rollback    # then restart
 ```
 
-You can also pick the previous version from the boot menu.
+A few other commands, if you want them:
+
+```sh
+sudo bootc upgrade     # get the next version now
+sudo systemctl disable --now alder-update-stage.timer    # turn automatic updates off
+```
+
+If you installed from the first pre-alpha ISO, run `sudo bootc upgrade` and restart once. Updates are automatic from then on.
 
 Flatpak apps update separately, from Flathub. During pre-alpha, installed systems follow the `testing` channel.
