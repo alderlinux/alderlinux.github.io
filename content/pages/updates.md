@@ -7,7 +7,7 @@ The whole Alder system is a single image. Updates download in the background, ar
 
 Alder looks for an update shortly after you start your computer and every few hours after that. It waits if the connection is metered or the battery is low, and tells you when an update is ready.
 
-To go back to the previous version, pick it in the boot menu for one start, or run this to stay on it until a newer one arrives:
+To go back to the previous version, restart, press the down arrow as soon as the boot menu appears and pick the second line. That lasts for one start; to stay on it until a newer one arrives, run:
 
 ```sh
 sudo bootc rollback    # then restart
