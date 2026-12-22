@@ -20,7 +20,6 @@ SHA-256: `57040895958c51a2e6e466499d3be93fddfa1e789cf04e25f5619d188370688a`
 - It installs without a network and encrypts the disk.
 - Unplug any drive labelled `OEMDRV`: the installer follows instructions found on it.
 - Turn Secure Boot off if your machine needs the NVIDIA or Broadcom `wl` drivers.
-- At the first sign-in, choose Alder in the session menu. Plasma is preselected once.
 - Disk compression is not active yet, and one startup service (`systemd-remount-fs`) reports a failure.
 - This installer has no firewall, so anything you share is visible on the networks you join. A firewall that treats new networks as untrusted is coming as an update.
 - Updates come from a testing channel ([how updates work](/updates/)). The first one may be large.
