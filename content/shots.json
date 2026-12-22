@@ -10,7 +10,7 @@
     "files": [
       {"id": "files-home", "src": "apps/files/home-no-groves-light.png", "caption": "Your home folder.", "alt": "Files showing a home folder as a grid of folders and documents, with a sidebar of places and devices."},
       {"id": "files-project", "src": "apps/files/project-light.png", "caption": "A Git project, with changes marked.", "alt": "Files listing a project folder with its Git branch, and marks beside modified and added files."},
-      {"id": "files-tabs", "src": "apps/files/tabs-light.png", "caption": "Tabs.", "alt": "Files with three tabs open: a project, Downloads and another folder."},
+      {"id": "files-tabs", "src": "apps/files/tabs-light.png", "caption": "Tabs.", "alt": "Files with three tabs open: a project, Documents and Music."},
       {"id": "files-conflict", "src": "apps/files/copy-conflict-light.png", "caption": "Copying asks about a name clash and carries on.", "alt": "A copy in progress in Files, asking whether to keep both, replace or skip a file that already exists."},
       {"id": "files-trash", "src": "apps/files/trash-light.png", "caption": "Trash remembers where things came from.", "alt": "The Trash page in Files, listing deleted items with where each was deleted from and a Restore button."},
       {"id": "files-dark", "src": "apps/files/project-dark.png", "caption": "The dark style.", "alt": "Files in the dark style showing a project folder."}
