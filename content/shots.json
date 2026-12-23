@@ -179,6 +179,18 @@
         "alt": "Monitor’s list of apps and groves, with the rust grove opened to show the programs inside it."
       },
       {
+        "id": "monitor-storage",
+        "src": "apps/monitor/storage-drives-light.png",
+        "caption": "Storage, and who is writing.",
+        "alt": "Monitor’s storage page with a graph of reading and writing and the drives below it."
+      },
+      {
+        "id": "monitor-network",
+        "src": "apps/monitor/network-connected-light.png",
+        "caption": "The network, and who is using it.",
+        "alt": "Monitor’s network page with a graph of the last minute and details of the connection."
+      },
+      {
         "id": "monitor-dark",
         "src": "apps/monitor/overview-building-charcoal.png",
         "caption": "In the dark style.",
@@ -197,6 +209,18 @@
         "src": "apps/settings/live-light.png",
         "caption": "A new accent colour, applied straight away.",
         "alt": "Settings on the Alder desktop with a green accent chosen, and the same green in the calculator beside it."
+      },
+      {
+        "id": "settings-sound",
+        "src": "apps/settings/sound-light.png",
+        "caption": "Speakers, microphone and the volume of each app.",
+        "alt": "The Sound page in Settings, with a choice of outputs and inputs, their volume, and the apps playing sound."
+      },
+      {
+        "id": "settings-about",
+        "src": "apps/settings/about-light.png",
+        "caption": "About this computer.",
+        "alt": "The About page in Settings, with the Alder version, the processor, memory and disk."
       },
       {
         "id": "settings-dark",
