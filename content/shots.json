@@ -3,10 +3,10 @@
   "sliders": {
     "desktop": [
       {
-        "id": "desktop-files",
-        "src": "desktop/files.png",
-        "caption": "Files, on Alder’s own wallpaper.",
-        "alt": "The Alder desktop with a taskbar along the bottom and the Files window showing the folders in the home folder.",
+        "id": "desktop-desk",
+        "src": "desktop/desk.png",
+        "caption": "Files and Terminal, on Alder’s own wallpaper.",
+        "alt": "The Alder desktop at dawn, with a Files window and a Terminal window overlapping above the taskbar.",
         "name": "Desktop"
       },
       {
@@ -22,6 +22,13 @@
         "caption": "The switches you reach for most.",
         "alt": "The quick settings panel above the taskbar, with switches for Wi-Fi, Bluetooth, do not disturb, night light, dark style and power, and sliders for brightness and volume.",
         "name": "Quick settings"
+      },
+      {
+        "id": "desktop-lock",
+        "src": "desktop/lock.png",
+        "caption": "The lock screen.",
+        "alt": "The lock screen: a large clock and a password field over a wallpaper of hills at dawn.",
+        "name": "Lock screen"
       },
       {
         "id": "desktop-welcome",
