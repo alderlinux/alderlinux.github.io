@@ -107,6 +107,14 @@
   "width": 1300,
   "height": 828
  },
+ "monitor-storage": {
+  "width": 1300,
+  "height": 828
+ },
+ "monitor-network": {
+  "width": 1300,
+  "height": 828
+ },
  "monitor-dark": {
   "width": 1300,
   "height": 828
@@ -118,6 +126,14 @@
  "settings-live": {
   "width": 1920,
   "height": 1200
+ },
+ "settings-sound": {
+  "width": 2400,
+  "height": 1520
+ },
+ "settings-about": {
+  "width": 2400,
+  "height": 1520
  },
  "settings-dark": {
   "width": 2400,
