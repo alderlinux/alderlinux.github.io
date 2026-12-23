@@ -1,40 +1,243 @@
 {
-  "_comment": "Real screenshots from alderlinux/alder. 'src' is relative to its docs/evidence/. tools/make-images.py turns them into site/assets/shots/. Each slider lists its pictures in order.",
+  "_comment": "Real screenshots from alderlinux/alder. 'src' is relative to its docs/evidence/. tools/make-images.py turns them into site/assets/shots/. Each slider lists its pictures in order. 'apps' lists the home page's taskbar: each app's picture is one of the slider pictures, and 'soon' marks an app the ISO does not carry yet. A slider whose pictures all have a 'name' gets tabs instead of arrows.",
   "sliders": {
     "desktop": [
-      {"id": "desktop-welcome", "src": "desktop/welcome.png", "caption": "Welcome, on signing in.", "alt": "The Welcome window over a morning wallpaper, showing Terminal, VS Code and Google Chrome as ready and places to start."},
-      {"id": "desktop-lock", "src": "desktop/lock.png", "caption": "The lock screen.", "alt": "The lock screen: a large clock and a password field over a wallpaper of hills at dawn."},
-      {"id": "desktop-files", "src": "desktop/files.png", "caption": "Files on the Alder desktop.", "alt": "The Alder desktop with a taskbar along the bottom and the Files window showing the folders in the home folder."},
-      {"id": "desktop-launcher", "src": "desktop/launcher.png", "caption": "The launcher.", "alt": "The launcher panel in the middle of a blurred desktop, with a search field and the pinned apps Files, Terminal, Editor and System Settings."},
-      {"id": "desktop-quick-settings", "src": "desktop/quick-settings.png", "caption": "Quick settings.", "alt": "The quick settings panel above the taskbar, with switches for Wi-Fi, Bluetooth, do not disturb, night light, dark style and power, and sliders for brightness and volume."}
+      {
+        "id": "desktop-files",
+        "src": "desktop/files.png",
+        "caption": "Files, on Alder’s own wallpaper.",
+        "alt": "The Alder desktop with a taskbar along the bottom and the Files window showing the folders in the home folder.",
+        "name": "Desktop"
+      },
+      {
+        "id": "desktop-launcher",
+        "src": "desktop/launcher.png",
+        "caption": "Press Super and type.",
+        "alt": "The launcher panel in the middle of a blurred desktop, with a search field and the pinned apps Files, Terminal, Editor and System Settings.",
+        "name": "Launcher"
+      },
+      {
+        "id": "desktop-quick-settings",
+        "src": "desktop/quick-settings.png",
+        "caption": "The switches you reach for most.",
+        "alt": "The quick settings panel above the taskbar, with switches for Wi-Fi, Bluetooth, do not disturb, night light, dark style and power, and sliders for brightness and volume.",
+        "name": "Quick settings"
+      },
+      {
+        "id": "desktop-welcome",
+        "src": "desktop/welcome.png",
+        "caption": "Welcome helps you settle in.",
+        "alt": "The Welcome window over a morning wallpaper, showing Terminal, VS Code and Google Chrome as ready and places to start.",
+        "name": "Welcome"
+      }
     ],
     "files": [
-      {"id": "files-home", "src": "apps/files/home-no-groves-light.png", "caption": "Your home folder.", "alt": "Files showing a home folder as a grid of folders and documents, with a sidebar of places and devices."},
-      {"id": "files-project", "src": "apps/files/project-light.png", "caption": "A Git project, with changes marked.", "alt": "Files listing a project folder with its Git branch, and marks beside modified and added files."},
-      {"id": "files-tabs", "src": "apps/files/tabs-light.png", "caption": "Tabs.", "alt": "Files with three tabs open: a project, Documents and Music."},
-      {"id": "files-conflict", "src": "apps/files/copy-conflict-light.png", "caption": "Copying asks about a name clash and carries on.", "alt": "A copy in progress in Files, asking whether to keep both, replace or skip a file that already exists."},
-      {"id": "files-trash", "src": "apps/files/trash-light.png", "caption": "Trash remembers where things came from.", "alt": "The Trash page in Files, listing deleted items with where each was deleted from and a Restore button."},
-      {"id": "files-dark", "src": "apps/files/project-dark.png", "caption": "The dark style.", "alt": "Files in the dark style showing a project folder."}
+      {
+        "id": "files-project",
+        "src": "apps/files/project-light.png",
+        "caption": "A Git project, with changes marked.",
+        "alt": "Files listing a project folder with its Git branch, and marks beside modified and added files."
+      },
+      {
+        "id": "files-tabs",
+        "src": "apps/files/tabs-light.png",
+        "caption": "Tabs.",
+        "alt": "Files with three tabs open: a project, Documents and Music."
+      },
+      {
+        "id": "files-conflict",
+        "src": "apps/files/copy-conflict-light.png",
+        "caption": "Copying asks about a name clash and carries on.",
+        "alt": "A copy in progress in Files, asking whether to keep both, replace or skip a file that already exists."
+      },
+      {
+        "id": "files-trash",
+        "src": "apps/files/trash-light.png",
+        "caption": "Trash remembers where things came from.",
+        "alt": "The Trash page in Files, listing deleted items with where each was deleted from and a Restore button."
+      },
+      {
+        "id": "files-dark",
+        "src": "apps/files/project-dark.png",
+        "caption": "The dark style.",
+        "alt": "Files in the dark style showing a project folder."
+      }
     ],
     "terminal": [
-      {"id": "terminal-splits", "src": "apps/terminal/three-splits-light.png", "caption": "Split panes.", "alt": "Terminal split into three panes running a linter, a test watcher and a web server."},
-      {"id": "terminal-status", "src": "apps/terminal/three-tabs-light.png", "caption": "Failed commands are marked.", "alt": "Terminal output with a red bar beside a failed test run and a green bar beside the one that passed."},
-      {"id": "terminal-search", "src": "apps/terminal/search-open-light.png", "caption": "Search.", "alt": "Terminal with a search field open and the matches for the word warning highlighted."},
-      {"id": "terminal-menu", "src": "apps/terminal/new-tab-menu-light.png", "caption": "Open a tab in any grove.", "alt": "The new tab menu in Terminal listing groves running Ubuntu, Debian, Fedora and Arch, and the host system."},
-      {"id": "terminal-dark", "src": "apps/terminal/three-splits-dark.png", "caption": "The dark style.", "alt": "Terminal in the dark style with three split panes."}
+      {
+        "id": "terminal-splits",
+        "src": "apps/terminal/three-splits-light.png",
+        "caption": "Split panes.",
+        "alt": "Terminal split into three panes running a linter, a test watcher and a web server."
+      },
+      {
+        "id": "terminal-status",
+        "src": "apps/terminal/three-tabs-light.png",
+        "caption": "Failed commands are marked.",
+        "alt": "Terminal output with a red bar beside a failed test run and a green bar beside the one that passed."
+      },
+      {
+        "id": "terminal-search",
+        "src": "apps/terminal/search-open-light.png",
+        "caption": "Search.",
+        "alt": "Terminal with a search field open and the matches for the word warning highlighted."
+      },
+      {
+        "id": "terminal-menu",
+        "src": "apps/terminal/new-tab-menu-light.png",
+        "caption": "Open a tab in any grove.",
+        "alt": "The new tab menu in Terminal listing groves running Ubuntu, Debian, Fedora and Arch, and the host system."
+      },
+      {
+        "id": "terminal-dark",
+        "src": "apps/terminal/three-splits-dark.png",
+        "caption": "The dark style.",
+        "alt": "Terminal in the dark style with three split panes."
+      }
     ],
     "editor": [
-      {"id": "editor-preview", "src": "apps/editor/lisbon-preview-light.png", "caption": "Markdown with a live preview.", "alt": "Editor showing a Markdown travel note with a heading outline on the left and the rendered preview on the right."},
-      {"id": "editor-code", "src": "apps/editor/rust-code-light.png", "caption": "Code, with tabs and highlighting.", "alt": "Editor showing Rust code with syntax highlighting across three tabs."},
-      {"id": "editor-focus", "src": "apps/editor/lisbon-focus-light.png", "caption": "Focus mode.", "alt": "Editor in focus mode: only the text, with the current line at full contrast and the rest faded."},
-      {"id": "editor-dark", "src": "apps/editor/lisbon-preview-dark.png", "caption": "The dark style.", "alt": "Editor in the dark style with a Markdown note and its preview."}
+      {
+        "id": "editor-preview",
+        "src": "apps/editor/lisbon-preview-light.png",
+        "caption": "Markdown with a live preview.",
+        "alt": "Editor showing a Markdown travel note with a heading outline on the left and the rendered preview on the right."
+      },
+      {
+        "id": "editor-code",
+        "src": "apps/editor/rust-code-light.png",
+        "caption": "Code, with tabs and highlighting.",
+        "alt": "Editor showing Rust code with syntax highlighting across three tabs."
+      },
+      {
+        "id": "editor-focus",
+        "src": "apps/editor/lisbon-focus-light.png",
+        "caption": "Focus mode.",
+        "alt": "Editor in focus mode: only the text, with the current line at full contrast and the rest faded."
+      },
+      {
+        "id": "editor-dark",
+        "src": "apps/editor/lisbon-preview-dark.png",
+        "caption": "The dark style.",
+        "alt": "Editor in the dark style with a Markdown note and its preview."
+      }
     ],
     "groves": [
-      {"id": "groves-overview", "src": "groves/1047/overview-light.png", "caption": "Each grove is a card.", "alt": "The Groves app with cards for three groves, each with its Linux distribution, resource use and buttons to open a terminal or VS Code."},
-      {"id": "groves-new", "src": "groves/1051/new-light.png", "caption": "Pick a distribution and a name.", "alt": "The New grove dialog with a choice of Ubuntu, Fedora, Arch, Debian, openSUSE and Alpine, a name field and options."},
-      {"id": "groves-detail", "src": "groves/1057/wide.png", "caption": "Inside one grove.", "alt": "The detail page of one grove with disk, processor and memory use, maintenance actions and settings."},
-      {"id": "groves-first", "src": "groves/1047/first-light.png", "caption": "Starting out.", "alt": "Groves before any grove exists, inviting you to create your first one from Ubuntu, Fedora or Arch."},
-      {"id": "groves-dark", "src": "groves/1047/overview-dark.png", "caption": "The dark style.", "alt": "The Groves overview in the dark style."}
+      {
+        "id": "groves-overview",
+        "src": "groves/1047/overview-light.png",
+        "caption": "Each grove is a card.",
+        "alt": "The Groves app with cards for three groves, each with its Linux distribution, resource use and buttons to open a terminal or VS Code."
+      },
+      {
+        "id": "groves-new",
+        "src": "groves/1051/new-light.png",
+        "caption": "Pick a distribution and a name.",
+        "alt": "The New grove dialog with a choice of Ubuntu, Fedora, Arch, Debian, openSUSE and Alpine, a name field and options."
+      },
+      {
+        "id": "groves-detail",
+        "src": "groves/1057/wide.png",
+        "caption": "Inside one grove.",
+        "alt": "The detail page of one grove with disk, processor and memory use, maintenance actions and settings."
+      },
+      {
+        "id": "groves-first",
+        "src": "groves/1047/first-light.png",
+        "caption": "Starting out.",
+        "alt": "Groves before any grove exists, inviting you to create your first one from Ubuntu, Fedora or Arch."
+      },
+      {
+        "id": "groves-dark",
+        "src": "groves/1047/overview-dark.png",
+        "caption": "The dark style.",
+        "alt": "The Groves overview in the dark style."
+      }
+    ],
+    "monitor": [
+      {
+        "id": "monitor-overview",
+        "src": "apps/monitor/overview-building-light.png",
+        "caption": "What is busy, in one sentence.",
+        "alt": "Monitor’s overview, saying that the rust grove is building, with cards for processor, memory, graphics and network and a list of the busiest apps."
+      },
+      {
+        "id": "monitor-processor",
+        "src": "apps/monitor/processor-building-light.png",
+        "caption": "The processor, and which grove is using it.",
+        "alt": "Monitor’s processor page with a graph of the last minute and a small graph for each core."
+      },
+      {
+        "id": "monitor-apps",
+        "src": "apps/monitor/apps-rust-open-light.png",
+        "caption": "What runs inside a grove.",
+        "alt": "Monitor’s list of apps and groves, with the rust grove opened to show the programs inside it."
+      },
+      {
+        "id": "monitor-dark",
+        "src": "apps/monitor/overview-building-charcoal.png",
+        "caption": "In the dark style.",
+        "alt": "Monitor’s overview in the dark style."
+      }
+    ],
+    "settings": [
+      {
+        "id": "settings-appearance",
+        "src": "apps/settings/appearance-light-light.png",
+        "caption": "Light, dark, or following the sun.",
+        "alt": "The Appearance page in Settings, with three style previews, accent colours and the wallpaper."
+      },
+      {
+        "id": "settings-live",
+        "src": "apps/settings/live-light.png",
+        "caption": "A new accent colour, applied straight away.",
+        "alt": "Settings on the Alder desktop with a green accent chosen, and the same green in the calculator beside it."
+      },
+      {
+        "id": "settings-dark",
+        "src": "apps/settings/appearance-dark-charcoal.png",
+        "caption": "In the dark style.",
+        "alt": "The Appearance page in the dark style."
+      }
     ]
-  }
+  },
+  "apps": [
+    {
+      "id": "files",
+      "title": "Files",
+      "shot": "files-project",
+      "text": "Your folders, with an undo for mistakes and your Git changes marked."
+    },
+    {
+      "id": "terminal",
+      "title": "Terminal",
+      "shot": "terminal-splits",
+      "text": "Split it, open a tab inside any grove, or drop it down with F12."
+    },
+    {
+      "id": "editor",
+      "title": "Editor",
+      "shot": "editor-preview",
+      "text": "Notes with a live preview, code with an outline, and nothing else in the way."
+    },
+    {
+      "id": "groves",
+      "title": "Groves",
+      "shot": "groves-overview",
+      "text": "Make a separate Linux for a project, and throw it away when you are done."
+    },
+    {
+      "id": "monitor",
+      "title": "Monitor",
+      "shot": "monitor-overview",
+      "text": "What your computer is busy with, down to the grove that is doing it.",
+      "soon": true
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "shot": "settings-appearance",
+      "text": "Make the desktop yours, and keep your choices as plain text files.",
+      "soon": true
+    }
+  ]
 }
