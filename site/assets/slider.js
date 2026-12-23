@@ -1,21 +1,40 @@
-/* The screenshots scroll sideways without this script. It adds previous and next buttons and arrow keys. */
+/* The screenshots scroll sideways without this script. It adds named tabs, or previous and next buttons, and arrow keys. */
 document.querySelectorAll('[data-slider]').forEach(function (slider) {
   const track = slider.querySelector('[data-slides]');
   const slides = Array.from(track.children);
   if (slides.length < 2) return;
+  const named = slides.every(function (slide) { return slide.dataset.name; });
   const bar = document.createElement('div');
-  bar.className = 'slider-bar';
-  bar.innerHTML = '<button type="button" aria-label="Previous screenshot">←</button>' +
-    '<span class="counter" aria-live="polite"></span>' +
-    '<button type="button" aria-label="Next screenshot">→</button>';
-  const [prev, counter, next] = bar.children;
-  slider.append(bar);
+  let tabs = [], counter;
+  if (named) {
+    // The tour: one button for each picture, by name.
+    bar.className = 'slider-tabs';
+    tabs = slides.map(function (slide, i) {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.textContent = slide.dataset.name;
+      tab.onclick = () => go(i);
+      bar.append(tab);
+      return tab;
+    });
+    slider.prepend(bar);
+  } else {
+    bar.className = 'slider-bar';
+    bar.innerHTML = '<button type="button" aria-label="Previous screenshot">←</button>' +
+      '<span class="counter" aria-live="polite"></span>' +
+      '<button type="button" aria-label="Next screenshot">→</button>';
+    counter = bar.children[1];
+    bar.children[0].onclick = () => go(current - 1);
+    bar.children[2].onclick = () => go(current + 1);
+    slider.append(bar);
+  }
 
   let current = -1;
   function select(i) {
     if (current === i) return;
     current = i;
-    counter.textContent = (i + 1) + ' / ' + slides.length;
+    if (counter) counter.textContent = (i + 1) + ' / ' + slides.length;
+    tabs.forEach((tab, j) => tab.setAttribute('aria-pressed', i === j));
     slides.forEach(function (slide, j) {
       slide.querySelector('a').tabIndex = i === j ? 0 : -1;
     });
@@ -31,8 +50,6 @@ document.querySelectorAll('[data-slider]').forEach(function (slider) {
       slides[current].querySelector('a').focus({preventScroll: true});
     }
   }
-  prev.onclick = () => go(current - 1);
-  next.onclick = () => go(current + 1);
   track.addEventListener('keydown', function (event) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     switch (event.key) {

@@ -1,12 +1,4 @@
 {
- "desktop-welcome": {
-  "width": 1280,
-  "height": 800
- },
- "desktop-lock": {
-  "width": 1280,
-  "height": 800
- },
  "desktop-files": {
   "width": 1280,
   "height": 800
@@ -19,9 +11,9 @@
   "width": 1280,
   "height": 800
  },
- "files-home": {
-  "width": 1300,
-  "height": 828
+ "desktop-welcome": {
+  "width": 1280,
+  "height": 800
  },
  "files-project": {
   "width": 1300,
@@ -98,5 +90,33 @@
  "groves-dark": {
   "width": 1440,
   "height": 840
+ },
+ "monitor-overview": {
+  "width": 1300,
+  "height": 828
+ },
+ "monitor-processor": {
+  "width": 1300,
+  "height": 828
+ },
+ "monitor-apps": {
+  "width": 1300,
+  "height": 828
+ },
+ "monitor-dark": {
+  "width": 1300,
+  "height": 828
+ },
+ "settings-appearance": {
+  "width": 2400,
+  "height": 1520
+ },
+ "settings-live": {
+  "width": 1920,
+  "height": 1200
+ },
+ "settings-dark": {
+  "width": 2400,
+  "height": 1520
  }
 }

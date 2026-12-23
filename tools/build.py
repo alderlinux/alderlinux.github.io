@@ -49,12 +49,15 @@ def load_sliders() -> dict[str, list[dict]]:
 
 def slider(shots: list[dict], label: str) -> str:
     """A scrollable strip of screenshots. slider.js adds the previous and next buttons."""
+    def name(s: dict) -> str:  # named slides get tabs with these names, the others get arrows
+        return f' data-name="{attr(s["name"])}"' if "name" in s else ""
+
     slides = []
     for i, s in enumerate(shots):
         full = f'/assets/shots/{s["id"]}-{s["width"]}.webp'
         loading = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
         slides.append(
-            f'<figure class="slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(shots)}">'
+            f'<figure class="slide" role="group"{name(s)} aria-roledescription="slide" aria-label="{i + 1} of {len(shots)}">'
             f'<a href="{full}"><img src="{full}" srcset="/assets/shots/{s["id"]}-720.webp 720w, {full} {s["width"]}w" '
             f'sizes="(min-width: 1000px) 960px, 96vw" width="{s["width"]}" height="{s["height"]}" '
             f'alt="{attr(s["alt"])}" decoding="async" {loading}></a>'
@@ -63,6 +66,30 @@ def slider(shots: list[dict], label: str) -> str:
     return (f'<section class="slider" data-slider aria-roledescription="carousel" aria-label="{attr(label)}">'
             '<div class="slides" data-slides tabindex="0" role="group" aria-label="Screenshots: scroll sideways or use the arrow keys">'
             + "\n".join(slides) + "</div></section>")
+
+
+SOON = "Not in the ISO yet"
+
+
+def app_desk(sliders: dict[str, list[dict]]) -> str:
+    """The apps on a small Alder desktop: the taskbar's radio buttons choose the open window. No script."""
+    apps = json.loads((CONTENT / "shots.json").read_text(encoding="utf-8"))["apps"]
+    shots = {s["id"]: s for group in sliders.values() for s in group}
+    icons, windows = [], []
+    for i, a in enumerate(apps):
+        s = shots[a["shot"]]
+        full = f'/assets/shots/{s["id"]}-{s["width"]}.webp'
+        soon = f' <span class="soon">{SOON}</span>' if a.get("soon") else ""
+        icons.append(
+            f'<label title="{attr(a["title"])}"><input type="radio" name="app" value="{a["id"]}"{" checked" if i == 0 else ""}>'
+            f'<img src="/assets/icons/{a["id"]}.svg" width="48" height="48" alt="{attr(a["title"])}"></label>')
+        windows.append(
+            f'<article class="app app-{a["id"]}"><div class="app-words"><h3>{esc(a["title"])}{soon}</h3>'
+            f'<p>{esc(a["text"])} <a href="/{a["id"]}/">More about {esc(a["title"])}</a></p></div>'
+            f'<div class="app-window"><img src="{full}" srcset="/assets/shots/{s["id"]}-720.webp 720w, {full} {s["width"]}w" '
+            f'sizes="(min-width: 1200px) 980px, 90vw" width="{s["width"]}" height="{s["height"]}" alt="{attr(s["alt"])}" loading="lazy" decoding="async"></div></article>')
+    return ('<div class="desk">' + "\n".join(windows)
+            + '<fieldset class="taskbar"><legend class="sr">Choose an app</legend>' + "".join(icons) + "</fieldset></div>")
 
 
 # ---------------------------------------------------------------- markdown
@@ -256,14 +283,18 @@ def build_all() -> dict[str, str]:
     sliders = load_sliders()
     home = subst((CONTENT / "home.html").read_text(encoding="utf-8"))
     home = re.sub(r"\{\{slider (\w+)\}\}", lambda m: slider(sliders[m.group(1)], "Screenshots"), home)
-    files = {"index.html": page("Alder Linux, a desktop with a separate Linux for each project", DESCRIPTION, "/", "home", home)}
+    home = home.replace("{{apps}}", app_desk(sliders))
+    files = {"index.html": page("Alder Linux: one desktop, many groves", DESCRIPTION, "/", "home", home)}
     urls = ["/"]
     for path in sorted((CONTENT / "pages").glob("*.md")):
         meta, src = parse_front(path.read_text(encoding="utf-8"))
         slug, title = path.stem, meta["title"]
         top = slider(sliders[meta["slider"]], f"{title} screenshots") if "slider" in meta else ""
+        icon = f'<img src="/assets/icons/{slug}.svg" width="84" height="84" alt="">' if (SITE / f"assets/icons/{slug}.svg").exists() else ""
+        soon = f'<span class="soon">{esc(meta["status"])}</span>' if "status" in meta else ""
+        head = f'<div class="app-head">{icon}<h1>{esc(title)}</h1>{soon}</div>' if icon else f"<h1>{esc(title)}</h1>"
         note = '<p class="note">Screenshots are development builds with sample data.</p>' if top else ""
-        main = (f'<article class="wrap page">\n<h1>{esc(title)}</h1>\n<p class="summary">{esc(meta["summary"])}</p>\n'
+        main = (f'<article class="wrap page">\n{head}\n<p class="summary">{esc(meta["summary"])}</p>\n'
                 f'{top}\n{note}\n<div class="prose">\n{markdown(subst(src))}\n</div>\n</article>')
         files[f"{slug}/index.html"] = page(title, meta["summary"], f"/{slug}/", slug, main)
         urls.append(f"/{slug}/")
