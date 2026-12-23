@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download | Alder Linux</title>
-<meta name="description" content="The first pre-alpha installer, for 64-bit x86 computers with UEFI.">
+<meta name="description" content="The pre-alpha installer, for 64-bit x86 computers with UEFI.">
 <link rel="canonical" href="https://alderlinux.dev/download/">
 <meta property="og:title" content="Download | Alder Linux">
-<meta property="og:description" content="The first pre-alpha installer, for 64-bit x86 computers with UEFI.">
+<meta property="og:description" content="The pre-alpha installer, for 64-bit x86 computers with UEFI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alderlinux.dev/download/">
 <meta property="og:image" content="https://alderlinux.dev/assets/shots/social-card.jpg">
@@ -39,17 +39,17 @@
 <main id="main" tabindex="-1">
 <article class="wrap page">
 <h1>Download</h1>
-<p class="summary">The first pre-alpha installer, for 64-bit x86 computers with UEFI.</p>
+<p class="summary">The pre-alpha installer, for 64-bit x86 computers with UEFI.</p>
 
 
 <div class="prose">
 <h2 id="get-the-iso">Get the ISO</h2>
-<p>The first pre-alpha build, for 64-bit x86 computers with UEFI (4.6 GB):</p>
-<ul><li><a href="https://download.alderlinux.dev/iso/testing-04ba7cc9f4b4/alder-testing-04ba7cc9f4b4-x86_64.iso">alder-testing-04ba7cc9f4b4-x86_64.iso</a></li><li><a href="https://download.alderlinux.dev/iso/testing-04ba7cc9f4b4/SHA256SUMS">SHA256SUMS</a> and its <a href="https://download.alderlinux.dev/iso/testing-04ba7cc9f4b4/SHA256SUMS.sigstore.json">signature</a></li></ul>
-<p>SHA-256: <code>57040895958c51a2e6e466499d3be93fddfa1e789cf04e25f5619d188370688a</code></p>
+<p>The second pre-alpha build, for 64-bit x86 computers with UEFI (4.6 GB):</p>
+<ul><li><a href="https://download.alderlinux.dev/iso/testing-0ffdf5a601c6/alder-testing-0ffdf5a601c6-x86_64.iso">alder-testing-0ffdf5a601c6-x86_64.iso</a></li><li><a href="https://download.alderlinux.dev/iso/testing-0ffdf5a601c6/SHA256SUMS">SHA256SUMS</a> and its <a href="https://download.alderlinux.dev/iso/testing-0ffdf5a601c6/SHA256SUMS.sigstore.json">signature</a></li></ul>
+<p>SHA-256: <code>a3a8d234bdb1326dc89198424817ed2e8768811a6be0f4b00a5b17946cede86c</code></p>
 <h2 id="before-you-install">Before you install</h2>
 <aside class="callout"><p><strong>The installer erases the disk you pick.</strong> Back up or unplug anything you cannot lose.</p></aside>
-<ul><li>Reinstalling over Alder keeps home only if you choose <strong>Mount point assignment</strong> and leave <strong>Reformat</strong> off for <code>/home</code>; <strong>Use entire disk</strong> erases it. Back up first, and follow <a href="https://github.com/alderlinux/alder/blob/main/image/README.md#reinstalling">the steps</a>.</li><li>This is pre-alpha, made for its maintainer’s own computer. It may not work on yours, and there is no support.</li><li>It installs without a network and encrypts the disk.</li><li>Unplug any drive labelled <code>OEMDRV</code>: the installer follows instructions found on it.</li><li>Turn Secure Boot off if your machine needs the NVIDIA or Broadcom <code>wl</code> drivers.</li><li>At the first sign-in, choose Alder in the session menu. Plasma is preselected once.</li><li>Disk compression is not active yet, and one startup service (<code>systemd-remount-fs</code>) reports a failure.</li><li>This installer has no firewall, so anything you share is visible on the networks you join. A firewall that treats new networks as untrusted is coming as an update.</li><li>Updates come from a testing channel (<a href="/updates/">how updates work</a>). The first one may be large.</li></ul>
+<ul><li>Reinstalling over Alder keeps home only if you choose <strong>Mount point assignment</strong> and leave <strong>Reformat</strong> off for <code>/home</code>; <strong>Use entire disk</strong> erases it. Back up first, and follow <a href="https://github.com/alderlinux/alder/blob/main/image/README.md#reinstalling">the steps</a>.</li><li>This is pre-alpha, made for its maintainer’s own computer. It may not work on yours, and there is no support.</li><li>It installs without a network. Disk encryption is not ticked by default, so tick it if you want it.</li><li>Unplug any drive labelled <code>OEMDRV</code>: the installer follows instructions found on it.</li><li>Turn Secure Boot off if your machine needs the NVIDIA or Broadcom <code>wl</code> drivers.</li><li>Disk compression is not active yet, and one startup service (<code>systemd-remount-fs</code>) reports a failure.</li><li>On a very slow disk, the first start can freeze with “Failed to start up manager”. We are working on it.</li><li>On a keyboard layout with dead keys, accents come out as plain letters. <a href="https://github.com/alderlinux/alder/issues/1472">There is a workaround</a>.</li><li>Updates come from a testing channel (<a href="/updates/">how updates work</a>). The first one may be large.</li></ul>
 <p>Found a problem? <a href="https://github.com/alderlinux/alder/issues">Open an issue</a>. For security problems, use the <a href="https://github.com/alderlinux/alder/security/advisories/new">private report form</a>.</p>
 <h2 id="verify-your-download">Verify your download</h2>
 <p>Put <code>SHA256SUMS</code> and <code>SHA256SUMS.sigstore.json</code> next to the ISO, then check who signed the checksum and that your file matches it. You need <a href="https://docs.sigstore.dev/cosign/system_config/installation/">cosign</a>.</p>

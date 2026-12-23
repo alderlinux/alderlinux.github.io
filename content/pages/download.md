@@ -1,16 +1,16 @@
 ---
 title: Download
-summary: The first pre-alpha installer, for 64-bit x86 computers with UEFI.
+summary: The pre-alpha installer, for 64-bit x86 computers with UEFI.
 ---
 
 ## Get the ISO
 
-The first pre-alpha build, for 64-bit x86 computers with UEFI (4.6 GB):
+The second pre-alpha build, for 64-bit x86 computers with UEFI (4.6 GB):
 
-- [alder-testing-04ba7cc9f4b4-x86_64.iso](https://download.alderlinux.dev/iso/testing-04ba7cc9f4b4/alder-testing-04ba7cc9f4b4-x86_64.iso)
-- [SHA256SUMS](https://download.alderlinux.dev/iso/testing-04ba7cc9f4b4/SHA256SUMS) and its [signature](https://download.alderlinux.dev/iso/testing-04ba7cc9f4b4/SHA256SUMS.sigstore.json)
+- [alder-testing-0ffdf5a601c6-x86_64.iso](https://download.alderlinux.dev/iso/testing-0ffdf5a601c6/alder-testing-0ffdf5a601c6-x86_64.iso)
+- [SHA256SUMS](https://download.alderlinux.dev/iso/testing-0ffdf5a601c6/SHA256SUMS) and its [signature](https://download.alderlinux.dev/iso/testing-0ffdf5a601c6/SHA256SUMS.sigstore.json)
 
-SHA-256: `57040895958c51a2e6e466499d3be93fddfa1e789cf04e25f5619d188370688a`
+SHA-256: `a3a8d234bdb1326dc89198424817ed2e8768811a6be0f4b00a5b17946cede86c`
 
 ## Before you install
 
@@ -18,12 +18,12 @@ SHA-256: `57040895958c51a2e6e466499d3be93fddfa1e789cf04e25f5619d188370688a`
 
 - Reinstalling over Alder keeps home only if you choose **Mount point assignment** and leave **Reformat** off for `/home`; **Use entire disk** erases it. Back up first, and follow [the steps]({{repo}}/blob/main/image/README.md#reinstalling).
 - This is pre-alpha, made for its maintainer’s own computer. It may not work on yours, and there is no support.
-- It installs without a network and encrypts the disk.
+- It installs without a network. Disk encryption is not ticked by default, so tick it if you want it.
 - Unplug any drive labelled `OEMDRV`: the installer follows instructions found on it.
 - Turn Secure Boot off if your machine needs the NVIDIA or Broadcom `wl` drivers.
-- At the first sign-in, choose Alder in the session menu. Plasma is preselected once.
 - Disk compression is not active yet, and one startup service (`systemd-remount-fs`) reports a failure.
-- This installer has no firewall, so anything you share is visible on the networks you join. A firewall that treats new networks as untrusted is coming as an update.
+- On a very slow disk, the first start can freeze with “Failed to start up manager”. We are working on it.
+- On a keyboard layout with dead keys, accents come out as plain letters. [There is a workaround]({{issues}}/1472).
 - Updates come from a testing channel ([how updates work](/updates/)). The first one may be large.
 
 Found a problem? [Open an issue]({{issues}}). For security problems, use the [private report form]({{repo}}/security/advisories/new).
