@@ -33,6 +33,12 @@
     ],
     "files": [
       {
+        "id": "files-home",
+        "src": "apps/files/home-no-groves-light.png",
+        "caption": "Your home folder.",
+        "alt": "Files showing a home folder as a grid of folders and documents, with a sidebar of places and devices."
+      },
+      {
         "id": "files-project",
         "src": "apps/files/project-light.png",
         "caption": "A Git project, with changes marked.",
