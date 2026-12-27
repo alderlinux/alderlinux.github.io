@@ -47,8 +47,12 @@ def load_sliders() -> dict[str, list[dict]]:
     return {name: [dict(shot, **sizes[shot["id"]]) for shot in shots] for name, shots in sliders.items()}
 
 
+def load_apps() -> list[dict]:
+    return json.loads((CONTENT / "shots.json").read_text(encoding="utf-8"))["apps"]
+
+
 def slider(shots: list[dict], label: str) -> str:
-    """A scrollable strip of screenshots. slider.js adds the previous and next buttons."""
+    """A scrollable strip of screenshots. slider.js adds tabs/controls and lightbox."""
     def name(s: dict) -> str:  # named slides get tabs with these names, the others get arrows
         return f' data-name="{attr(s["name"])}"' if "name" in s else ""
 
@@ -73,23 +77,43 @@ SOON = "Not in the ISO yet"
 
 def app_desk(sliders: dict[str, list[dict]]) -> str:
     """The apps on a small Alder desktop: the taskbar's radio buttons choose the open window. No script."""
-    apps = json.loads((CONTENT / "shots.json").read_text(encoding="utf-8"))["apps"]
+    apps = load_apps()
     shots = {s["id"]: s for group in sliders.values() for s in group}
     icons, windows = [], []
     for i, a in enumerate(apps):
         s = shots[a["shot"]]
         full = f'/assets/shots/{s["id"]}-{s["width"]}.webp'
         soon = f' <span class="soon">{SOON}</span>' if a.get("soon") else ""
+        loading = "" if i == 0 else ' loading="lazy"'
         icons.append(
             f'<label title="{attr(a["title"])}"><input type="radio" name="app" value="{a["id"]}"{" checked" if i == 0 else ""}>'
-            f'<img src="/assets/icons/{a["id"]}.svg" width="48" height="48" alt="{attr(a["title"])}"></label>')
+            f'<img src="/assets/icons/{a["id"]}.svg" width="44" height="44" alt="">'
+            f'<span>{esc(a["title"])}</span></label>')
         windows.append(
-            f'<article class="app app-{a["id"]}"><div class="app-words"><h3>{esc(a["title"])}{soon}</h3>'
-            f'<p>{esc(a["text"])} <a href="/{a["id"]}/">More about {esc(a["title"])}</a></p></div>'
+            f'<article class="app app-{a["id"]}"><div class="app-words">'
+            f'<div class="app-title-row"><h3>{esc(a["title"])}</h3>{soon}</div>'
+            f'<p>{esc(a["text"])} <a class="link-arrow" href="/{a["id"]}/">More about {esc(a["title"])} <span aria-hidden="true">→</span></a></p></div>'
             f'<div class="app-window"><img src="{full}" srcset="/assets/shots/{s["id"]}-720.webp 720w, {full} {s["width"]}w" '
-            f'sizes="(min-width: 1200px) 980px, 90vw" width="{s["width"]}" height="{s["height"]}" alt="{attr(s["alt"])}" loading="lazy" decoding="async"></div></article>')
+            f'sizes="(min-width: 1200px) 980px, 90vw" width="{s["width"]}" height="{s["height"]}" alt="{attr(s["alt"])}"{loading} decoding="async"></div></article>')
     return ('<div class="desk">' + "\n".join(windows)
             + '<fieldset class="taskbar"><legend class="sr">Choose an app</legend>' + "".join(icons) + "</fieldset></div>")
+
+
+def app_switcher(current_slug: str, apps: list[dict]) -> str:
+    """Sibling app links shown below the prose on each app page."""
+    items = []
+    for a in apps:
+        active = ' aria-current="page"' if a["id"] == current_slug else ""
+        items.append(
+            f'<a href="/{a["id"]}/"{active}>'
+            f'<img src="/assets/icons/{a["id"]}.svg" width="32" height="32" alt="">'
+            f'<span>{esc(a["title"])}</span></a>'
+        )
+    return (
+        '<nav class="app-suite" aria-label="Alder apps">'
+        '<p class="eyebrow">Alder apps</p>'
+        '<div class="app-suite-grid">' + "".join(items) + "</div></nav>"
+    )
 
 
 # ---------------------------------------------------------------- markdown
@@ -126,9 +150,10 @@ def split_row(line: str) -> list[str]:
     return [c.strip() for c in re.split(r"(?<!\\)\|", line)]
 
 
-def markdown(src: str) -> str:
+def markdown(src: str) -> tuple[str, list[tuple[str, str]]]:
     lines = src.split("\n")
     out: list[str] = []
+    headings: list[tuple[str, str]] = []
     used: set[str] = set()
     i = 0
 
@@ -156,7 +181,10 @@ def markdown(src: str) -> str:
             while sid in used:
                 sid, k = f"{base}-{k}", k + 1
             used.add(sid)
-            out.append(f'<h{level} id="{sid}">{inline(text)}</h{level}>')
+            rendered = inline(text)
+            if level == 2:
+                headings.append((sid, re.sub(r"<[^>]+>", "", rendered)))
+            out.append(f'<h{level} id="{sid}">{rendered}</h{level}>')
             i += 1
         elif line.startswith("|") and i + 1 < len(lines) and re.match(r"\|?\s*:?-{3,}", lines[i + 1]):
             head = split_row(line)
@@ -178,7 +206,7 @@ def markdown(src: str) -> str:
             while i < len(lines) and lines[i].startswith(">"):
                 block.append(lines[i][1:].lstrip())
                 i += 1
-            inner = markdown("\n".join(block))
+            inner, _ = markdown("\n".join(block))
             out.append(f'<aside class="callout">{inner}</aside>')
         elif re.match(r"\s*[-*] ", line) or re.match(r"\s*\d+\. ", line):
             ordered = bool(re.match(r"\s*\d+\. ", line))
@@ -207,7 +235,7 @@ def markdown(src: str) -> str:
                 block.append(lines[i].strip())
                 i += 1
             out.append(f"<p>{inline(' '.join(block))}</p>")
-    return "\n".join(out)
+    return "\n".join(out), headings
 
 
 def subst(text: str) -> str:
@@ -219,7 +247,7 @@ def subst(text: str) -> str:
 def page(title: str, description: str, path: str, current: str, main: str, *, robots: str = "") -> str:
     full = title if title.startswith("Alder") else f"{title} | Alder Linux"
     url = BASE + path
-    links = "\n      ".join(
+    links = "\n        ".join(
         f'<a href="{href}"{" aria-current=\'page\'" if key == current else ""}>{label}</a>' for href, label, key in NAV)
     scripts = '<script src="/assets/site.js" defer></script>\n'
     if "data-slider" in main:
@@ -240,31 +268,51 @@ def page(title: str, description: str, path: str, current: str, main: str, *, ro
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Fraunces-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="wrap top">
-  <a class="name" href="/">
-    <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
-    <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
-    Alder Linux
-  </a>
-  <nav aria-label="Site">
-      {links}
-      <a href="{REPO}">GitHub</a>
-      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
-  </nav>
+<header class="site-header" data-site-header>
+  <div class="wrap top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="28" height="28" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="28" height="28" alt="">
+      <span>Alder Linux</span>
+    </a>
+    <nav aria-label="Site">
+        {links}
+        <a href="{REPO}">GitHub</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+  </div>
 </header>
 <main id="main" tabindex="-1">
 {main}
 </main>
 <div class="horizon" aria-hidden="true"></div>
-<footer class="wrap">
-  <p class="links"><a href="/download/">Download</a> <a href="/contribute/">Contribute</a> <a href="{REPO}">Source</a> <a href="{REPO}/issues">Issues</a> <a href="{REPO}/security/policy">Security</a></p>
-  <p>Free software under GPL-3.0-only. An independent project, not affiliated with or endorsed by Fedora, Red Hat, KDE, GNOME, Google or Microsoft; their names are their trademarks. This site has no trackers and no cookies.</p>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="footer-name" href="/">
+        <img class="mark-light" src="/assets/alder-mark.svg" width="22" height="22" alt="">
+        <img class="mark-dark" src="/assets/alder-mark-light.svg" width="22" height="22" alt="">
+        <span>Alder Linux</span>
+      </a>
+      <p>Free software under GPL-3.0-only. An independent project, not affiliated with or endorsed by Fedora, Red Hat, KDE, GNOME, Google or Microsoft; their names are their trademarks. This site has no trackers and no cookies.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/download/">Download</a>
+      <a href="/groves/">Groves</a>
+      <a href="/updates/">Updates</a>
+      <a href="/contribute/">Contribute</a>
+      <a href="{REPO}">Source</a>
+      <a href="{REPO}/issues">Issues</a>
+      <a href="{REPO}/security/policy">Security</a>
+    </nav>
+  </div>
 </footer>
 {scripts}</body>
 </html>
@@ -281,6 +329,8 @@ def parse_front(text: str) -> tuple[dict[str, str], str]:
 
 def build_all() -> dict[str, str]:
     sliders = load_sliders()
+    apps = load_apps()
+    app_slugs = {a["id"] for a in apps}
     home = subst((CONTENT / "home.html").read_text(encoding="utf-8"))
     home = re.sub(r"\{\{slider (\w+)\}\}", lambda m: slider(sliders[m.group(1)], "Screenshots"), home)
     home = home.replace("{{apps}}", app_desk(sliders))
@@ -289,19 +339,35 @@ def build_all() -> dict[str, str]:
     for path in sorted((CONTENT / "pages").glob("*.md")):
         meta, src = parse_front(path.read_text(encoding="utf-8"))
         slug, title = path.stem, meta["title"]
+        is_app = slug in app_slugs
         top = slider(sliders[meta["slider"]], f"{title} screenshots") if "slider" in meta else ""
-        icon = f'<img src="/assets/icons/{slug}.svg" width="84" height="84" alt="">' if (SITE / f"assets/icons/{slug}.svg").exists() else ""
+        icon = f'<img src="/assets/icons/{slug}.svg" width="76" height="76" alt="">' if (SITE / f"assets/icons/{slug}.svg").exists() else ""
         soon = f'<span class="soon">{esc(meta["status"])}</span>' if "status" in meta else ""
-        head = f'<div class="app-head">{icon}<h1>{esc(title)}</h1>{soon}</div>' if icon else f"<h1>{esc(title)}</h1>"
+        head = (
+            f'<div class="app-head">{icon}<div class="app-head-text"><h1>{esc(title)}</h1>{soon}</div></div>'
+            if icon else f"<h1>{esc(title)}</h1>"
+        )
         note = '<p class="note">Screenshots are development builds with sample data.</p>' if top else ""
-        main = (f'<article class="wrap page">\n{head}\n<p class="summary">{esc(meta["summary"])}</p>\n'
-                f'{top}\n{note}\n<div class="prose">\n{markdown(subst(src))}\n</div>\n</article>')
-        files[f"{slug}/index.html"] = page(title, meta["summary"], f"/{slug}/", slug, main)
+        body_html, headings = markdown(subst(src))
+        toc = ""
+        if not top and len(headings) >= 2:
+            toc_links = "".join(f'<a href="#{sid}">{esc(label)}</a>' for sid, label in headings)
+            toc = f'<nav class="page-toc" aria-label="On this page"><span class="toc-label">On this page</span>{toc_links}</nav>\n'
+        suite = f'\n{app_switcher(slug, apps)}' if is_app else ""
+        kind = "page-app" if top else "page-doc"
+        nav_current = "apps" if (is_app and slug != "groves") else slug
+        main = (
+            f'<article class="wrap page {kind}">\n'
+            f'<header class="page-header">\n{head}\n<p class="summary">{esc(meta["summary"])}</p>\n{toc}</header>\n'
+            f'{top}\n{note}\n<div class="prose">\n{body_html}\n</div>{suite}\n</article>'
+        )
+        files[f"{slug}/index.html"] = page(title, meta["summary"], f"/{slug}/", nav_current, main)
         urls.append(f"/{slug}/")
     files["404.html"] = page(
         "Not found", "The page you asked for does not exist.", "/404.html", "",
-        '<article class="wrap page">\n<h1>Nothing lives here.</h1>\n<p class="summary">The page may have moved.</p>\n'
-        '<p><a class="button" href="/">Back to the homepage</a></p>\n</article>',
+        '<article class="wrap page page-doc">\n<header class="page-header">\n<h1>Nothing lives here.</h1>\n'
+        '<p class="summary">The page may have moved.</p>\n</header>\n'
+        '<div class="prose"><p><a class="button" href="/">Back to the homepage</a></p></div>\n</article>',
         robots='<meta name="robots" content="noindex">\n')
     files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                             + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")

@@ -14,32 +14,37 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Fraunces-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="wrap top">
-  <a class="name" href="/">
-    <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
-    <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
-    Alder Linux
-  </a>
-  <nav aria-label="Site">
-      <a href="/#apps">Apps</a>
-      <a href="/groves/">Groves</a>
-      <a href="/updates/" aria-current='page'>Updates</a>
-      <a href="/download/">Download</a>
-      <a href="/contribute/">Contribute</a>
-      <a href="https://github.com/alderlinux/alder">GitHub</a>
-      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
-  </nav>
+<header class="site-header" data-site-header>
+  <div class="wrap top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="28" height="28" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="28" height="28" alt="">
+      <span>Alder Linux</span>
+    </a>
+    <nav aria-label="Site">
+        <a href="/#apps">Apps</a>
+        <a href="/groves/">Groves</a>
+        <a href="/updates/" aria-current='page'>Updates</a>
+        <a href="/download/">Download</a>
+        <a href="/contribute/">Contribute</a>
+        <a href="https://github.com/alderlinux/alder">GitHub</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+  </div>
 </header>
 <main id="main" tabindex="-1">
-<article class="wrap page">
+<article class="wrap page page-doc">
+<header class="page-header">
 <h1>Updates</h1>
 <p class="summary">How Alder updates itself and how to go back.</p>
+</header>
 
 
 <div class="prose">
@@ -56,9 +61,26 @@ sudo systemctl disable --now alder-update-stage.timer    # turn automatic update
 </article>
 </main>
 <div class="horizon" aria-hidden="true"></div>
-<footer class="wrap">
-  <p class="links"><a href="/download/">Download</a> <a href="/contribute/">Contribute</a> <a href="https://github.com/alderlinux/alder">Source</a> <a href="https://github.com/alderlinux/alder/issues">Issues</a> <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
-  <p>Free software under GPL-3.0-only. An independent project, not affiliated with or endorsed by Fedora, Red Hat, KDE, GNOME, Google or Microsoft; their names are their trademarks. This site has no trackers and no cookies.</p>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="footer-name" href="/">
+        <img class="mark-light" src="/assets/alder-mark.svg" width="22" height="22" alt="">
+        <img class="mark-dark" src="/assets/alder-mark-light.svg" width="22" height="22" alt="">
+        <span>Alder Linux</span>
+      </a>
+      <p>Free software under GPL-3.0-only. An independent project, not affiliated with or endorsed by Fedora, Red Hat, KDE, GNOME, Google or Microsoft; their names are their trademarks. This site has no trackers and no cookies.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/download/">Download</a>
+      <a href="/groves/">Groves</a>
+      <a href="/updates/">Updates</a>
+      <a href="/contribute/">Contribute</a>
+      <a href="https://github.com/alderlinux/alder">Source</a>
+      <a href="https://github.com/alderlinux/alder/issues">Issues</a>
+      <a href="https://github.com/alderlinux/alder/security/policy">Security</a>
+    </nav>
+  </div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>

@@ -1,13 +1,14 @@
 <div class="wrap">
   <div class="hero">
     <div class="hero-words">
+      <p class="eyebrow">Fedora-based atomic desktop</p>
       <h1>One desktop. <span>Many groves.</span></h1>
       <p class="lede">Alder is a calm Linux desktop where every project gets its own grove: a separate Linux with its own tools. Try Ubuntu for one and Arch for another. Your system stays as it was.</p>
       <div class="actions">
         <a class="button" href="/download/">Download Alder</a>
         <a class="button outline" href="/groves/">What is a grove?</a>
       </div>
-      <p class="status">Pre-alpha, and made for its maintainer’s own computer.</p>
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Pre-alpha, and made for its maintainer’s own computer.</p>
     </div>
     <img class="retreat" src="/assets/fen-retreat.webp" width="1444" height="836" fetchpriority="high"
          srcset="/assets/fen-retreat-small.webp 760w, /assets/fen-retreat.webp 1444w"
@@ -23,10 +24,17 @@
 
 <section class="fen theme-dark" aria-labelledby="groves-title">
   <div class="wrap">
-    <div>
+    <div class="fen-copy">
+      <p class="eyebrow">Groves</p>
       <h2 id="groves-title">Every project gets its own Linux</h2>
       <p>A grove has its own packages and its own version of everything, but it opens your usual Projects folder. Break one, delete it and make another. The desktop around it never notices.</p>
-      <p><a href="/groves/">How groves work</a></p>
+      <ul class="grove-strip" aria-label="Supported distributions">
+        <li><span class="mono mono-clay" aria-hidden="true">U</span>Ubuntu</li>
+        <li><span class="mono mono-fen" aria-hidden="true">F</span>Fedora</li>
+        <li><span class="mono mono-slate" aria-hidden="true">A</span>Arch</li>
+        <li><span class="mono mono-moss" aria-hidden="true">D</span>Debian</li>
+      </ul>
+      <p class="fen-link"><a class="link-arrow" href="/groves/">How groves work <span aria-hidden="true">→</span></a></p>
     </div>
     <img src="/assets/shots/groves-dark-1440.webp" width="1440" height="840" loading="lazy" alt="The Groves app in the dark style, with a card for each grove.">
   </div>
@@ -34,27 +42,48 @@
 
 <div class="wrap">
   <section class="apps" id="apps" aria-labelledby="apps-title">
-    <h2 id="apps-title">Six apps that belong together</h2>
-    <p class="apps-intro">Each does one job and hands the rest to its neighbour. Pick one from the taskbar.</p>
+    <div class="section-head">
+      <p class="eyebrow">Built for Alder</p>
+      <h2 id="apps-title">Six apps that belong together</h2>
+      <p class="apps-intro">Each does one job and hands the rest to its neighbour. Pick one from the taskbar.</p>
+    </div>
     {{apps}}
   </section>
 
   <section class="why" aria-labelledby="why-title">
-    <h2 id="why-title">A computer you can rely on</h2>
+    <div class="section-head">
+      <p class="eyebrow">Foundations</p>
+      <h2 id="why-title">A computer you can rely on</h2>
+    </div>
     <div class="three">
-      <div>
+      <article class="pillar">
+        <span class="pillar-num" aria-hidden="true">01</span>
         <h3>Updates you can undo</h3>
         <p>Alder updates as one signed image and keeps the one before it. If something breaks, start the old one from the boot menu.</p>
-        <p><a href="/updates/">How updates work</a></p>
-      </div>
-      <div>
+        <p class="pillar-foot"><a class="link-arrow" href="/updates/">How updates work <span aria-hidden="true">→</span></a></p>
+      </article>
+      <article class="pillar">
+        <span class="pillar-num" aria-hidden="true">02</span>
         <h3>Familiar foundations</h3>
         <p>Fedora, KWin and GTK do the heavy lifting. Alder adds the desktop around them and the apps you use every day.</p>
-      </div>
-      <div>
+      </article>
+      <article class="pillar">
+        <span class="pillar-num" aria-hidden="true">03</span>
         <h3>Free software</h3>
         <p>The code is GPL-3.0-only and <a href="{{repo}}">on GitHub</a>. Try it, <a href="{{issues}}">report what breaks</a> or <a href="/contribute/">send a patch</a>. There is no support promise.</p>
-      </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="try-band" aria-labelledby="try-title">
+    <div>
+      <p class="eyebrow">Pre-alpha ISO</p>
+      <h2 id="try-title">Try Alder on a spare disk or VM</h2>
+      <p>The second pre-alpha build for 64-bit x86 UEFI computers, signed with Sigstore. Read the notes before you install.</p>
+    </div>
+    <div class="actions">
+      <a class="button" href="/download/">Get the ISO</a>
+      <a class="button outline" href="/contribute/">How to contribute</a>
     </div>
   </section>
 </div>

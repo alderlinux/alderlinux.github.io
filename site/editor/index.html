@@ -14,32 +14,37 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/alder-mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Fraunces-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem("alder-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="wrap top">
-  <a class="name" href="/">
-    <img class="mark-light" src="/assets/alder-mark.svg" width="30" height="30" alt="">
-    <img class="mark-dark" src="/assets/alder-mark-light.svg" width="30" height="30" alt="">
-    Alder Linux
-  </a>
-  <nav aria-label="Site">
-      <a href="/#apps">Apps</a>
-      <a href="/groves/">Groves</a>
-      <a href="/updates/">Updates</a>
-      <a href="/download/">Download</a>
-      <a href="/contribute/">Contribute</a>
-      <a href="https://github.com/alderlinux/alder">GitHub</a>
-      <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
-  </nav>
+<header class="site-header" data-site-header>
+  <div class="wrap top">
+    <a class="name" href="/">
+      <img class="mark-light" src="/assets/alder-mark.svg" width="28" height="28" alt="">
+      <img class="mark-dark" src="/assets/alder-mark-light.svg" width="28" height="28" alt="">
+      <span>Alder Linux</span>
+    </a>
+    <nav aria-label="Site">
+        <a href="/#apps" aria-current='page'>Apps</a>
+        <a href="/groves/">Groves</a>
+        <a href="/updates/">Updates</a>
+        <a href="/download/">Download</a>
+        <a href="/contribute/">Contribute</a>
+        <a href="https://github.com/alderlinux/alder">GitHub</a>
+    </nav>
+    <button class="theme" type="button" data-theme-toggle hidden aria-label="Colour scheme: follows the system">Auto</button>
+  </div>
 </header>
 <main id="main" tabindex="-1">
-<article class="wrap page">
-<div class="app-head"><img src="/assets/icons/editor.svg" width="84" height="84" alt=""><h1>Editor</h1></div>
+<article class="wrap page page-app">
+<header class="page-header">
+<div class="app-head"><img src="/assets/icons/editor.svg" width="76" height="76" alt=""><div class="app-head-text"><h1>Editor</h1></div></div>
 <p class="summary">The text editor in Alder, for notes and code.</p>
+</header>
 <section class="slider" data-slider aria-roledescription="carousel" aria-label="Editor screenshots"><div class="slides" data-slides tabindex="0" role="group" aria-label="Screenshots: scroll sideways or use the arrow keys"><figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><a href="/assets/shots/editor-preview-1300.webp"><img src="/assets/shots/editor-preview-1300.webp" srcset="/assets/shots/editor-preview-720.webp 720w, /assets/shots/editor-preview-1300.webp 1300w" sizes="(min-width: 1000px) 960px, 96vw" width="1300" height="828" alt="Editor showing a Markdown travel note with a heading outline on the left and the rendered preview on the right." decoding="async" fetchpriority="high"></a><figcaption>Markdown with a live preview.</figcaption></figure>
 <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><a href="/assets/shots/editor-code-1300.webp"><img src="/assets/shots/editor-code-1300.webp" srcset="/assets/shots/editor-code-720.webp 720w, /assets/shots/editor-code-1300.webp 1300w" sizes="(min-width: 1000px) 960px, 96vw" width="1300" height="828" alt="Editor showing Rust code with syntax highlighting across three tabs." decoding="async" loading="lazy"></a><figcaption>Code, with tabs and highlighting.</figcaption></figure>
 <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><a href="/assets/shots/editor-focus-1300.webp"><img src="/assets/shots/editor-focus-1300.webp" srcset="/assets/shots/editor-focus-720.webp 720w, /assets/shots/editor-focus-1300.webp 1300w" sizes="(min-width: 1000px) 960px, 96vw" width="1300" height="828" alt="Editor in focus mode: only the text, with the current line at full contrast and the rest faded." decoding="async" loading="lazy"></a><figcaption>Focus mode.</figcaption></figure>
@@ -50,12 +55,30 @@
 <p>Code files get syntax highlighting and an outline of their functions and types. You can find and replace across the open file.</p>
 <p>F11 hides everything except the text. If a file changes on disk while you have it open, Editor will not save over it.</p>
 </div>
+<nav class="app-suite" aria-label="Alder apps"><p class="eyebrow">Alder apps</p><div class="app-suite-grid"><a href="/files/"><img src="/assets/icons/files.svg" width="32" height="32" alt=""><span>Files</span></a><a href="/terminal/"><img src="/assets/icons/terminal.svg" width="32" height="32" alt=""><span>Terminal</span></a><a href="/editor/" aria-current="page"><img src="/assets/icons/editor.svg" width="32" height="32" alt=""><span>Editor</span></a><a href="/groves/"><img src="/assets/icons/groves.svg" width="32" height="32" alt=""><span>Groves</span></a><a href="/monitor/"><img src="/assets/icons/monitor.svg" width="32" height="32" alt=""><span>Monitor</span></a><a href="/settings/"><img src="/assets/icons/settings.svg" width="32" height="32" alt=""><span>Settings</span></a></div></nav>
 </article>
 </main>
 <div class="horizon" aria-hidden="true"></div>
-<footer class="wrap">
-  <p class="links"><a href="/download/">Download</a> <a href="/contribute/">Contribute</a> <a href="https://github.com/alderlinux/alder">Source</a> <a href="https://github.com/alderlinux/alder/issues">Issues</a> <a href="https://github.com/alderlinux/alder/security/policy">Security</a></p>
-  <p>Free software under GPL-3.0-only. An independent project, not affiliated with or endorsed by Fedora, Red Hat, KDE, GNOME, Google or Microsoft; their names are their trademarks. This site has no trackers and no cookies.</p>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="footer-name" href="/">
+        <img class="mark-light" src="/assets/alder-mark.svg" width="22" height="22" alt="">
+        <img class="mark-dark" src="/assets/alder-mark-light.svg" width="22" height="22" alt="">
+        <span>Alder Linux</span>
+      </a>
+      <p>Free software under GPL-3.0-only. An independent project, not affiliated with or endorsed by Fedora, Red Hat, KDE, GNOME, Google or Microsoft; their names are their trademarks. This site has no trackers and no cookies.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/download/">Download</a>
+      <a href="/groves/">Groves</a>
+      <a href="/updates/">Updates</a>
+      <a href="/contribute/">Contribute</a>
+      <a href="https://github.com/alderlinux/alder">Source</a>
+      <a href="https://github.com/alderlinux/alder/issues">Issues</a>
+      <a href="https://github.com/alderlinux/alder/security/policy">Security</a>
+    </nav>
+  </div>
 </footer>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/slider.js" defer></script>
