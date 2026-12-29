@@ -1,146 +1,154 @@
 {
  "desktop-desk": {
-  "width": 1280,
-  "height": 800
+  "width": 2560,
+  "height": 1600
+ },
+ "desktop-dark": {
+  "width": 2560,
+  "height": 1600
  },
  "desktop-launcher": {
-  "width": 1280,
-  "height": 800
+  "width": 2560,
+  "height": 1600
  },
  "desktop-quick-settings": {
-  "width": 1280,
-  "height": 800
+  "width": 2560,
+  "height": 1600
  },
  "desktop-lock": {
-  "width": 1280,
-  "height": 800
+  "width": 2560,
+  "height": 1600
  },
  "desktop-welcome": {
-  "width": 1280,
-  "height": 800
+  "width": 2560,
+  "height": 1600
  },
  "files-home": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
  "files-project": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
- "files-tabs": {
-  "width": 1300,
-  "height": 880
+ "files-grove": {
+  "width": 2600,
+  "height": 1656
  },
  "files-conflict": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
  "files-trash": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
  "files-dark": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
  "terminal-splits": {
-  "width": 1300,
-  "height": 852
+  "width": 2600,
+  "height": 1704
  },
  "terminal-status": {
-  "width": 1300,
-  "height": 852
+  "width": 2600,
+  "height": 1704
  },
  "terminal-search": {
-  "width": 1300,
-  "height": 852
+  "width": 2600,
+  "height": 1704
  },
  "terminal-menu": {
-  "width": 1300,
-  "height": 852
+  "width": 2600,
+  "height": 1704
  },
  "terminal-dark": {
-  "width": 1300,
-  "height": 852
+  "width": 2600,
+  "height": 1704
  },
  "editor-preview": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
  "editor-code": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
- "editor-focus": {
-  "width": 1300,
-  "height": 828
+ "editor-quick-open": {
+  "width": 2600,
+  "height": 1656
  },
  "editor-dark": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
  "groves-overview": {
-  "width": 1440,
-  "height": 840
- },
- "groves-new": {
-  "width": 1440,
-  "height": 840
+  "width": 2720,
+  "height": 1640
  },
  "groves-detail": {
-  "width": 1440,
-  "height": 840
+  "width": 2720,
+  "height": 1640
+ },
+ "groves-images": {
+  "width": 2720,
+  "height": 1640
  },
  "groves-first": {
-  "width": 1440,
-  "height": 840
+  "width": 2720,
+  "height": 1640
  },
  "groves-dark": {
-  "width": 1440,
-  "height": 840
+  "width": 2720,
+  "height": 1640
  },
  "monitor-overview": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
  "monitor-processor": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
  "monitor-apps": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
  "monitor-storage": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
  "monitor-network": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
  },
  "monitor-dark": {
-  "width": 1300,
-  "height": 828
+  "width": 2600,
+  "height": 1656
+ },
+ "settings-updates": {
+  "width": 2400,
+  "height": 1500
  },
  "settings-appearance": {
   "width": 2400,
-  "height": 1520
+  "height": 1500
  },
- "settings-live": {
-  "width": 1920,
-  "height": 1200
+ "settings-updates-light": {
+  "width": 2400,
+  "height": 1500
  },
  "settings-sound": {
   "width": 2400,
-  "height": 1520
+  "height": 1500
  },
  "settings-about": {
   "width": 2400,
-  "height": 1520
+  "height": 1500
  },
  "settings-dark": {
   "width": 2400,
-  "height": 1520
+  "height": 1500
  }
 }

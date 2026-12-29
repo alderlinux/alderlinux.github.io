@@ -1,40 +1,47 @@
 {
-  "_comment": "Real screenshots from alderlinux/alder. 'src' is relative to its docs/evidence/. tools/make-images.py turns them into site/assets/shots/. Each slider lists its pictures in order. 'apps' lists the home page's taskbar: each app's picture is one of the slider pictures, and 'soon' marks an app the ISO does not carry yet. A slider whose pictures all have a 'name' gets tabs instead of arrows.",
+  "_comment": "Real 2x HiDPI screenshots from alderlinux/alder. 'src' is relative to its docs/evidence/. tools/make-images.py turns them into site/assets/shots/. Each slider lists its pictures in order. 'apps' lists the home page's taskbar: each app's picture is one of the slider pictures, and 'soon' marks an app the ISO does not carry yet. A slider whose pictures all have a 'name' gets tabs instead of arrows.",
   "sliders": {
     "desktop": [
       {
         "id": "desktop-desk",
         "src": "desktop/desk.png",
         "caption": "Files and Terminal, on Alder’s own wallpaper.",
-        "alt": "The Alder desktop at dawn, with a Files window and a Terminal window overlapping above the taskbar.",
+        "alt": "The Alder desktop at dawn at 2x resolution, with Files showing a Git project and Terminal overlapping above the frosted taskbar.",
         "name": "Desktop"
+      },
+      {
+        "id": "desktop-dark",
+        "src": "desktop/desk-dark.png",
+        "caption": "Warm Charcoal, over Fen at dusk.",
+        "alt": "The Alder desktop in the Warm Charcoal dark style over the Fen Dusk wallpaper, with Files and Terminal open above the dark frosted taskbar.",
+        "name": "Dark style"
       },
       {
         "id": "desktop-launcher",
         "src": "desktop/launcher.png",
         "caption": "Press Super and type.",
-        "alt": "The launcher panel in the middle of a blurred desktop, with a search field and the pinned apps Files, Terminal, Editor and System Settings.",
+        "alt": "The frosted launcher panel centred over a blurred desktop, with a search field, filter pills, pinned apps and open windows.",
         "name": "Launcher"
       },
       {
         "id": "desktop-quick-settings",
         "src": "desktop/quick-settings.png",
         "caption": "The switches you reach for most.",
-        "alt": "The quick settings panel above the taskbar, with switches for Wi-Fi, Bluetooth, do not disturb, night light, dark style and power, and sliders for brightness and volume.",
+        "alt": "The frosted quick settings panel above the taskbar, with switches for Wi-Fi, Bluetooth, do not disturb, night light, dark style and power, and sliders for brightness and volume.",
         "name": "Quick settings"
       },
       {
         "id": "desktop-lock",
         "src": "desktop/lock.png",
         "caption": "The lock screen.",
-        "alt": "The lock screen: a large clock and a password field over a wallpaper of hills at dawn.",
+        "alt": "The lock screen: a large serif clock and an opaque password card over Alder’s Fen Dawn wallpaper.",
         "name": "Lock screen"
       },
       {
         "id": "desktop-welcome",
         "src": "desktop/welcome.png",
         "caption": "Welcome helps you settle in.",
-        "alt": "The Welcome window over a morning wallpaper, showing Terminal, VS Code and Google Chrome as ready and places to start.",
+        "alt": "The Welcome window over the Fen Dusk wallpaper, showing Terminal, native VS Code and Google Chrome as ready and places to start.",
         "name": "Welcome"
       }
     ],
@@ -43,19 +50,19 @@
         "id": "files-home",
         "src": "apps/files/home-no-groves-light.png",
         "caption": "Your home folder.",
-        "alt": "Files showing a home folder as a grid of folders and documents, with a sidebar of places and devices."
+        "alt": "Files showing a home folder as a grid of warm linen folders and documents, with a sidebar of places and devices."
       },
       {
         "id": "files-project",
         "src": "apps/files/project-light.png",
         "caption": "A Git project, with changes marked.",
-        "alt": "Files listing a project folder with its Git branch, and marks beside modified and added files."
+        "alt": "Files listing a project folder with its Git branch, Open in Terminal and Open in VS Code actions, and marks beside modified and added files."
       },
       {
-        "id": "files-tabs",
-        "src": "apps/files/tabs-light.png",
-        "caption": "Tabs.",
-        "alt": "Files with three tabs open: a project, Documents and Music."
+        "id": "files-grove",
+        "src": "apps/files/grove-rust-light.png",
+        "caption": "Browsing directly inside a grove.",
+        "alt": "Files opened inside the rust grove, showing the grove indicator in the sidebar and location bar."
       },
       {
         "id": "files-conflict",
@@ -73,7 +80,7 @@
         "id": "files-dark",
         "src": "apps/files/project-dark.png",
         "caption": "The dark style.",
-        "alt": "Files in the dark style showing a project folder."
+        "alt": "Files in the Warm Charcoal dark style showing a Git project folder with a copper selection rail."
       }
     ],
     "terminal": [
@@ -105,65 +112,65 @@
         "id": "terminal-dark",
         "src": "apps/terminal/three-splits-dark.png",
         "caption": "The dark style.",
-        "alt": "Terminal in the dark style with three split panes."
+        "alt": "Terminal in the Warm Charcoal dark style with three split panes across groves."
       }
     ],
     "editor": [
       {
         "id": "editor-preview",
-        "src": "apps/editor/lisbon-preview-light.png",
+        "src": "apps/editor/lisbon-light.png",
         "caption": "Markdown with a live preview.",
-        "alt": "Editor showing a Markdown travel note with a heading outline on the left and the rendered preview on the right."
+        "alt": "Editor showing a Markdown travel note with a heading outline on the left and a rich rendered preview on the right."
       },
       {
         "id": "editor-code",
         "src": "apps/editor/rust-code-light.png",
         "caption": "Code, with tabs and highlighting.",
-        "alt": "Editor showing Rust code with syntax highlighting across three tabs."
+        "alt": "Editor showing Rust code with syntax highlighting across tabs."
       },
       {
-        "id": "editor-focus",
-        "src": "apps/editor/lisbon-focus-light.png",
-        "caption": "Focus mode.",
-        "alt": "Editor in focus mode: only the text, with the current line at full contrast and the rest faded."
+        "id": "editor-quick-open",
+        "src": "apps/editor/quick-open-light.png",
+        "caption": "Jump to any file, heading or command.",
+        "alt": "Editor with the Ctrl+P quick open palette searching files across home and running groves."
       },
       {
         "id": "editor-dark",
-        "src": "apps/editor/lisbon-preview-dark.png",
+        "src": "apps/editor/lisbon-dark.png",
         "caption": "The dark style.",
-        "alt": "Editor in the dark style with a Markdown note and its preview."
+        "alt": "Editor in the Warm Charcoal dark style with a Markdown note, outline and live preview."
       }
     ],
     "groves": [
       {
         "id": "groves-overview",
-        "src": "groves/1047/overview-light.png",
+        "src": "apps/groves/overview-light.png",
         "caption": "Each grove is a card.",
-        "alt": "The Groves app with cards for three groves, each with its Linux distribution, resource use and buttons to open a terminal or VS Code."
-      },
-      {
-        "id": "groves-new",
-        "src": "groves/1051/new-light.png",
-        "caption": "Pick a distribution and a name.",
-        "alt": "The New grove dialog with a choice of Ubuntu, Fedora, Arch, Debian, openSUSE and Alpine, a name field and options."
+        "alt": "The Groves app with cards for four groves, each with its Linux distribution, live CPU sparkline, memory use and buttons to open a terminal or VS Code."
       },
       {
         "id": "groves-detail",
-        "src": "groves/1057/wide.png",
+        "src": "apps/groves/detail-light.png",
         "caption": "Inside one grove.",
         "alt": "The detail page of one grove with disk, processor and memory use, maintenance actions and settings."
       },
       {
+        "id": "groves-images",
+        "src": "apps/groves/images-light.png",
+        "caption": "Ready-made images for Ubuntu, Fedora, Arch and Debian.",
+        "alt": "The Images library page in Groves showing cached base images and sizes."
+      },
+      {
         "id": "groves-first",
-        "src": "groves/1047/first-light.png",
+        "src": "apps/groves/first-light.png",
         "caption": "Starting out.",
         "alt": "Groves before any grove exists, inviting you to create your first one from Ubuntu, Fedora or Arch."
       },
       {
         "id": "groves-dark",
-        "src": "groves/1047/overview-dark.png",
+        "src": "apps/groves/overview-dark.png",
         "caption": "The dark style.",
-        "alt": "The Groves overview in the dark style."
+        "alt": "The Groves overview in the Warm Charcoal dark style with inline CPU sparklines and storage telemetry."
       }
     ],
     "monitor": [
@@ -201,10 +208,16 @@
         "id": "monitor-dark",
         "src": "apps/monitor/overview-building-charcoal.png",
         "caption": "In the dark style.",
-        "alt": "Monitor’s overview in the dark style."
+        "alt": "Monitor’s overview in the Warm Charcoal dark style."
       }
     ],
     "settings": [
+      {
+        "id": "settings-updates",
+        "src": "apps/settings/updates-ready-dark.png",
+        "caption": "System updates staged in the background, ready for your next restart.",
+        "alt": "The System Updates page in Settings in Warm Charcoal dark mode, showing a verified image staged for the next restart, bootc A/B deployment versions, and update preferences."
+      },
       {
         "id": "settings-appearance",
         "src": "apps/settings/appearance-light-light.png",
@@ -212,10 +225,10 @@
         "alt": "The Appearance page in Settings, with three style previews, accent colours and the wallpaper."
       },
       {
-        "id": "settings-live",
-        "src": "apps/settings/live-light.png",
-        "caption": "A new accent colour, applied straight away.",
-        "alt": "Settings on the Alder desktop with a green accent chosen, and the same green in the calculator beside it."
+        "id": "settings-updates-light",
+        "src": "apps/settings/updates-ready-light.png",
+        "caption": "System updates in the light style.",
+        "alt": "The System Updates page in Settings in the light style."
       },
       {
         "id": "settings-sound",
@@ -233,7 +246,7 @@
         "id": "settings-dark",
         "src": "apps/settings/appearance-dark-charcoal.png",
         "caption": "In the dark style.",
-        "alt": "The Appearance page in the dark style."
+        "alt": "The Appearance page in the Warm Charcoal dark style."
       }
     ]
   },
@@ -266,15 +279,13 @@
       "id": "monitor",
       "title": "Monitor",
       "shot": "monitor-overview",
-      "text": "What your computer is busy with, down to the grove that is doing it.",
-      "soon": true
+      "text": "What your computer is busy with, down to the grove that is doing it."
     },
     {
       "id": "settings",
       "title": "Settings",
-      "shot": "settings-appearance",
-      "text": "Make the desktop yours, and keep your choices as plain text files.",
-      "soon": true
+      "shot": "settings-updates",
+      "text": "Make the desktop yours, manage system updates, and keep your choices as plain text files."
     }
   ]
 }

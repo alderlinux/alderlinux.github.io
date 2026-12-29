@@ -880,6 +880,8 @@ main:focus { outline: none; }
   .app-words { grid-template-columns: minmax(0, 1fr); gap: 6px; }
 }
 @media (max-width: 640px) {
+  body { overflow-x: clip; }
+  .retreat { width: 100%; max-width: 100%; margin-left: 0; }
   .wrap { padding-inline: 16px; }
   .site-header .top { gap: 10px 12px; padding-block: 12px; }
   .site-header .theme { margin-left: auto; }

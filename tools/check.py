@@ -10,6 +10,7 @@ custom domain is set in the repository's Pages settings, not here), and a page o
 transfer over its budget.
 """
 import gzip
+import json
 import pathlib
 import re
 import subprocess
@@ -106,7 +107,9 @@ def main() -> int:
     weight = gz("index.html", "assets/site.css", "assets/tokens.css", "assets/site.js", "assets/slider.js")
     if weight > PAGE_BUDGET:
         problems.append(f"homepage HTML+CSS+JS is {weight} bytes gzipped, over {PAGE_BUDGET}")
-    for name in ("assets/fen-retreat.webp", "assets/shots/desktop-welcome-1280.webp"):
+    sizes = json.loads((SITE / "assets/shots/sizes.json").read_text(encoding="utf-8"))
+    welcome_w = sizes["desktop-welcome"]["width"]
+    for name in ("assets/fen-retreat.webp", f"assets/shots/desktop-welcome-{welcome_w}.webp"):
         size = (SITE / name).stat().st_size
         if size > HOME_IMAGE_BUDGET:
             problems.append(f"{name} is {size} bytes, over {HOME_IMAGE_BUDGET}")

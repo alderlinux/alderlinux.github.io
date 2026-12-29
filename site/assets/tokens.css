@@ -6,7 +6,7 @@
   --paper-side: #F1EDE4;
   --ink: #1D2320;
   --ink-2: #565E57;
-  --ink-3: #8B9189;
+  --ink-3: #767D75;
   --hairline: #1D232018;
   --hairline-strong: #1D23202B;
   --fill-1: #1D23200A;
@@ -16,7 +16,10 @@
   --accent-hover: #A45023;
   --accent-ink: #FFFFFF;
   --accent-soft: #B85C2A1F;
+  --accent-border: #B85C2A4D;
   --accent-text: #9A4A1E;
+  --folder-back: #B8AE9A;
+  --folder-front: #D5CCB9;
   --brand: #1F3A2E;
   --brand-2: #3F6B55;
   --brand-soft: #3F6B551F;
@@ -24,7 +27,14 @@
   --warn: #B7801B;
   --danger: #B5443A;
   --info: #3B6E8F;
+  --file-doc: #FFFDF8;
+  --file-copper: #B85C2A;
+  --file-heather: #57448A;
+  --file-fen: #2F6F83;
+  --file-slate: #56636E;
+  --file-grey: #8A857C;
   --info-soft: #3B6E8F1F;
+  --info-text: #2B5875;
   --ok-soft: #3E7D5A1F;
   --ok-text: #2F6548;
   --warn-soft: #B7801B24;
@@ -34,6 +44,7 @@
   --frost-bar: #F8F5EED6;
   --frost-panel: #FBF9F3E0;
   --frost-edge: #FFFFFFA6;
+  --knob: #FFFFFF;
   --solid-bar: #F3F0E8;
   --solid-panel: #FBF9F4;
   --shell-ink: #1D2320;
@@ -42,22 +53,25 @@
 }
 .theme-dark {
   --paper: #201E1C;
-  --paper-raised: #2A2826;
-  --paper-sunken: #181715;
-  --paper-side: #1C1A18;
+  --paper-raised: #2C2A27;
+  --paper-sunken: #131210;
+  --paper-side: #171614;
   --ink: #EFEBE3;
   --ink-2: #ADA79E;
   --ink-3: #7B766E;
   --hairline: #F6EEDF16;
   --hairline-strong: #F6EEDF26;
-  --fill-1: #F6EEDF0B;
+  --fill-1: #F6EEDF12;
   --fill-2: #F6EEDF14;
   --fill-3: #F6EEDF24;
   --accent: #E08A52;
   --accent-hover: #EA9A66;
   --accent-ink: #1F130B;
   --accent-soft: #E08A5229;
+  --accent-border: #E08A5257;
   --accent-text: #EDA06E;
+  --folder-back: #5A5349;
+  --folder-front: #746B5E;
   --brand: #9CC3AC;
   --brand-2: #6FA088;
   --brand-soft: #6FA08829;
@@ -65,16 +79,24 @@
   --warn: #E0B04E;
   --danger: #E0736A;
   --info: #74A9CC;
+  --file-doc: #34322F;
+  --file-copper: #E08A52;
+  --file-heather: #A592D8;
+  --file-fen: #74A9CC;
+  --file-slate: #9AA7B2;
+  --file-grey: #ADA79E;
   --info-soft: #74A9CC29;
+  --info-text: #93C0DE;
   --ok-soft: #6DB58C29;
   --ok-text: #8CCBA6;
   --warn-soft: #E0B04E29;
   --warn-text: #E8C272;
   --danger-soft: #E0736A29;
   --danger-text: #EB958D;
-  --frost-bar: #1C1A18CC;
+  --frost-bar: #1C1A18E0;
   --frost-panel: #262422E0;
   --frost-edge: #FFFFFF1C;
+  --knob: #FFFFFF;
   --solid-bar: #1B1A18;
   --solid-panel: #262422;
   --shell-ink: #EFEBE3;
@@ -97,7 +119,9 @@
   --accent: #8F3F12;
   --accent-hover: #7A340D;
   --accent-soft: #8F3F1233;
+  --accent-border: #8F3F1280;
   --accent-text: #6E2F0A;
+  --info-text: #1E435A;
   --frost-bar: #FFFFFF;
   --frost-panel: #FFFFFF;
 }
@@ -173,13 +197,21 @@
   --terminal-bright-magenta: #B9AAE1;
   --terminal-bright-cyan: #9BCFD5;
 }
-:root {
-  --grove-ochre: #B98728;
-  --grove-fen: #4A7DA0;
-  --grove-slate: #5F6D78;
-  --grove-clay: #B4534A;
-  --grove-moss: #4E8A6A;
-  --grove-heather: #6A569C;
+:root, .theme-light {
+  --grove-ochre: #946514;
+  --grove-fen: #3B6D8F;
+  --grove-slate: #53616C;
+  --grove-clay: #AE483F;
+  --grove-moss: #387253;
+  --grove-heather: #65509A;
+}
+.theme-dark {
+  --grove-ochre: #D4A13B;
+  --grove-fen: #6EA2C6;
+  --grove-slate: #93A2AE;
+  --grove-clay: #DC766D;
+  --grove-moss: #68B088;
+  --grove-heather: #9D89CE;
 }
 :root {
   --r-window: 14px;
@@ -204,18 +236,69 @@
 :root {
   --shell-bar-height: 52px;
   --shell-bar-item: 44px;
+  --shell-bar-grid: 40px;
   --shell-bar-icon: 32px;
   --shell-bar-radius: 0px;
   --shell-panel-gap: 8px;
   --shell-window-gap: 8px;
   --shell-blur: 24px;
+  --shell-grid-icon: 72px;
+  --shell-grid-cell-width: 148px;
+  --shell-grid-cell-height: 164px;
   --shell-preview-card: 216px;
   --shell-toast-width: 372px;
   --shell-panel-width: 392px;
   --shell-launcher-width: 760px;
   --shell-launcher-top: 132px;
+  --shell-qs-section-gap: 14px;
+  --shell-qs-row-gap: 12px;
+  --shell-qs-column-gap: 10px;
+  --shell-qs-label-gap: 6px;
+  --shell-qs-tile-height: 50px;
+  --shell-qs-arrow-width: 34px;
+  --shell-qs-tile-icon: 18px;
+  --shell-qs-chevron: 15px;
+  --shell-qs-slider-height: 34px;
+  --shell-qs-slider-gap: 12px;
+  --shell-qs-slider-icon: 17px;
+  --shell-qs-track: 6px;
+  --shell-qs-knob: 18px;
+  --shell-qs-end: 32px;
+  --shell-qs-end-inset: 6px;
+  --shell-qs-media-art: 48px;
+  --shell-qs-art-radius: 8px;
+  --shell-qs-media-play: 34px;
+  --shell-qs-media-play-icon: 15px;
+  --shell-qs-media-icon: 16px;
+  --shell-qs-foot-height: 50px;
+  --shell-qs-foot-icon: 18px;
+  --shell-qs-tool-icon: 16px;
+  --shell-qs-edit-icon: 15px;
 }
 :root {
+  --app-settings-width: 1200px;
+  --app-settings-height: 760px;
+  --app-settings-sidebar-width: 248px;
+  --app-settings-clamp: 700px;
+  --app-settings-group-gap: 20px;
+  --app-settings-row-height: 54px;
+  --app-settings-row-tight: 44px;
+  --app-settings-slider: 300px;
+  --app-settings-name-width: 168px;
+  --app-settings-value-width: 40px;
+  --app-settings-glyph: 30px;
+  --app-slider-track: 6px;
+  --app-slider-knob: 18px;
+  --app-switch-width: 38px;
+  --app-switch-height: 22px;
+  --app-settings-chevron: 14px;
+  --app-settings-fact-width: 150px;
+  --app-settings-mark: 64px;
+  --app-settings-preview-width: 211px;
+  --app-settings-preview-height: 118px;
+  --app-swatch: 26px;
+  --app-swatch-gap: 9px;
+  --app-radio: 16px;
   --app-sidebar-width: 212px;
   --app-sidebar-pad: 8px;
   --app-row-height: 32px;
@@ -336,6 +419,18 @@
   --app-toast-gap: 12px;
   --app-button-height: 32px;
   --app-button-pad: 14px;
+  --app-file-page-width: 58px;
+  --app-file-page-height: 76px;
+  --app-file-page-lift: 4px;
+  --app-file-page-radius: 4px;
+  --app-file-glyph: 22px;
+  --app-file-glyph-lift: 10px;
+  --app-file-list-glyph: 15px;
+  --app-file-tag-inset: 5px;
+  --app-file-tag-height: 11px;
+  --app-file-tag-pad: 4px;
+  --app-file-tag-radius: 3px;
+  --app-file-tag-font: 7px;
 }
 :root {
   --fs-caption: 11px;
@@ -369,22 +464,25 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #201E1C;
-    --paper-raised: #2A2826;
-    --paper-sunken: #181715;
-    --paper-side: #1C1A18;
+    --paper-raised: #2C2A27;
+    --paper-sunken: #131210;
+    --paper-side: #171614;
     --ink: #EFEBE3;
     --ink-2: #ADA79E;
     --ink-3: #7B766E;
     --hairline: #F6EEDF16;
     --hairline-strong: #F6EEDF26;
-    --fill-1: #F6EEDF0B;
+    --fill-1: #F6EEDF12;
     --fill-2: #F6EEDF14;
     --fill-3: #F6EEDF24;
     --accent: #E08A52;
     --accent-hover: #EA9A66;
     --accent-ink: #1F130B;
     --accent-soft: #E08A5229;
+    --accent-border: #E08A5257;
     --accent-text: #EDA06E;
+    --folder-back: #5A5349;
+    --folder-front: #746B5E;
     --brand: #9CC3AC;
     --brand-2: #6FA088;
     --brand-soft: #6FA08829;
@@ -392,16 +490,24 @@
     --warn: #E0B04E;
     --danger: #E0736A;
     --info: #74A9CC;
+    --file-doc: #34322F;
+    --file-copper: #E08A52;
+    --file-heather: #A592D8;
+    --file-fen: #74A9CC;
+    --file-slate: #9AA7B2;
+    --file-grey: #ADA79E;
     --info-soft: #74A9CC29;
+    --info-text: #93C0DE;
     --ok-soft: #6DB58C29;
     --ok-text: #8CCBA6;
     --warn-soft: #E0B04E29;
     --warn-text: #E8C272;
     --danger-soft: #E0736A29;
     --danger-text: #EB958D;
-    --frost-bar: #1C1A18CC;
+    --frost-bar: #1C1A18E0;
     --frost-panel: #262422E0;
     --frost-edge: #FFFFFF1C;
+    --knob: #FFFFFF;
     --solid-bar: #1B1A18;
     --solid-panel: #262422;
     --shell-ink: #EFEBE3;
@@ -411,22 +517,25 @@
 }
 :root[data-theme="dark"] {
   --paper: #201E1C;
-  --paper-raised: #2A2826;
-  --paper-sunken: #181715;
-  --paper-side: #1C1A18;
+  --paper-raised: #2C2A27;
+  --paper-sunken: #131210;
+  --paper-side: #171614;
   --ink: #EFEBE3;
   --ink-2: #ADA79E;
   --ink-3: #7B766E;
   --hairline: #F6EEDF16;
   --hairline-strong: #F6EEDF26;
-  --fill-1: #F6EEDF0B;
+  --fill-1: #F6EEDF12;
   --fill-2: #F6EEDF14;
   --fill-3: #F6EEDF24;
   --accent: #E08A52;
   --accent-hover: #EA9A66;
   --accent-ink: #1F130B;
   --accent-soft: #E08A5229;
+  --accent-border: #E08A5257;
   --accent-text: #EDA06E;
+  --folder-back: #5A5349;
+  --folder-front: #746B5E;
   --brand: #9CC3AC;
   --brand-2: #6FA088;
   --brand-soft: #6FA08829;
@@ -434,16 +543,24 @@
   --warn: #E0B04E;
   --danger: #E0736A;
   --info: #74A9CC;
+  --file-doc: #34322F;
+  --file-copper: #E08A52;
+  --file-heather: #A592D8;
+  --file-fen: #74A9CC;
+  --file-slate: #9AA7B2;
+  --file-grey: #ADA79E;
   --info-soft: #74A9CC29;
+  --info-text: #93C0DE;
   --ok-soft: #6DB58C29;
   --ok-text: #8CCBA6;
   --warn-soft: #E0B04E29;
   --warn-text: #E8C272;
   --danger-soft: #E0736A29;
   --danger-text: #EB958D;
-  --frost-bar: #1C1A18CC;
+  --frost-bar: #1C1A18E0;
   --frost-panel: #262422E0;
   --frost-edge: #FFFFFF1C;
+  --knob: #FFFFFF;
   --solid-bar: #1B1A18;
   --solid-panel: #262422;
   --shell-ink: #EFEBE3;
