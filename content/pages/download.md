@@ -24,7 +24,7 @@ SHA-256: `a3a8d234bdb1326dc89198424817ed2e8768811a6be0f4b00a5b17946cede86c`
 - Disk compression is not active yet, and one startup service (`systemd-remount-fs`) reports a failure.
 - On a very slow disk, the first start can freeze with “Failed to start up manager”. We are working on it.
 - On a keyboard layout with dead keys, accents come out as plain letters. [There is a workaround]({{issues}}/1472).
-- Updates come from a testing channel ([how updates work](/updates/)). The first one may be large.
+- Updates come from a testing channel ([how updates work](/updates/)). The first one may be large. If you installed from the first pre-alpha ISO, run `sudo bootc upgrade` and restart once to bring in the firewall and automatic background updates.
 
 Found a problem? [Open an issue]({{issues}}). For security problems, use the [private report form]({{repo}}/security/advisories/new).
 

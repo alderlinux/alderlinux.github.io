@@ -43,6 +43,10 @@
   "width": 2600,
   "height": 1656
  },
+ "files-narrow": {
+  "width": 1200,
+  "height": 1560
+ },
  "files-dark": {
   "width": 2600,
   "height": 1656
@@ -67,6 +71,10 @@
   "width": 2600,
   "height": 1704
  },
+ "editor-split": {
+  "width": 2600,
+  "height": 1656
+ },
  "editor-preview": {
   "width": 2600,
   "height": 1656
@@ -76,6 +84,10 @@
   "height": 1656
  },
  "editor-quick-open": {
+  "width": 2600,
+  "height": 1656
+ },
+ "editor-find": {
   "width": 2600,
   "height": 1656
  },
@@ -107,11 +119,31 @@
   "width": 2600,
   "height": 1656
  },
+ "monitor-memory": {
+  "width": 2600,
+  "height": 1656
+ },
+ "monitor-graphics": {
+  "width": 2600,
+  "height": 1656
+ },
+ "monitor-power": {
+  "width": 2600,
+  "height": 1656
+ },
  "monitor-processor": {
   "width": 2600,
   "height": 1656
  },
  "monitor-apps": {
+  "width": 2600,
+  "height": 1656
+ },
+ "monitor-processes": {
+  "width": 2600,
+  "height": 1656
+ },
+ "monitor-startup": {
   "width": 2600,
   "height": 1656
  },
@@ -129,7 +161,11 @@
  },
  "settings-updates": {
   "width": 2400,
-  "height": 1500
+  "height": 1520
+ },
+ "settings-displays": {
+  "width": 2400,
+  "height": 1520
  },
  "settings-appearance": {
   "width": 2400,
@@ -137,7 +173,11 @@
  },
  "settings-updates-light": {
   "width": 2400,
-  "height": 1500
+  "height": 1520
+ },
+ "settings-rollback": {
+  "width": 2400,
+  "height": 1520
  },
  "settings-sound": {
   "width": 2400,

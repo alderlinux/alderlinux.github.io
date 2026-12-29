@@ -77,6 +77,12 @@
         "alt": "The Trash page in Files, listing deleted items with where each was deleted from and a Restore button."
       },
       {
+        "id": "files-narrow",
+        "src": "apps/files/narrow-light.png",
+        "caption": "Adapts below 640 px into one page at a time.",
+        "alt": "Files in its narrow layout below 640 px wide, showing a two-line list of folders and photos with a Places button, parent folder menu, and a compact footer."
+      },
+      {
         "id": "files-dark",
         "src": "apps/files/project-dark.png",
         "caption": "The dark style.",
@@ -117,6 +123,12 @@
     ],
     "editor": [
       {
+        "id": "editor-split",
+        "src": "apps/editor/split-view-dark.png",
+        "caption": "Split view: two files side by side, kept in step.",
+        "alt": "Editor in Warm Charcoal split view showing two Rust files side by side with an outline on the left, a copper line under the focused pane header, and the inactive pane slightly dimmed."
+      },
+      {
         "id": "editor-preview",
         "src": "apps/editor/lisbon-light.png",
         "caption": "Markdown with a live preview.",
@@ -131,8 +143,14 @@
       {
         "id": "editor-quick-open",
         "src": "apps/editor/quick-open-light.png",
-        "caption": "Jump to any file, heading or command.",
-        "alt": "Editor with the Ctrl+P quick open palette searching files across home and running groves."
+        "caption": "Jump to any file, heading or command — or Ctrl+Enter to open beside.",
+        "alt": "Editor with the Ctrl+P quick open palette searching files across home and running groves, offering Enter to open and Ctrl+Enter to open beside."
+      },
+      {
+        "id": "editor-find",
+        "src": "apps/editor/find-open-light.png",
+        "caption": "Find and replace, with ordinary matches distinct from selection.",
+        "alt": "Editor with the find bar open, highlighting the current match and ordinary search matches in distinct tones."
       },
       {
         "id": "editor-dark",
@@ -181,6 +199,24 @@
         "alt": "Monitor’s overview, saying that the rust grove is building, with cards for processor, memory, graphics and network and a list of the busiest apps."
       },
       {
+        "id": "monitor-memory",
+        "src": "apps/monitor/memory-building-light.png",
+        "caption": "Memory split across apps, groves and the system, against each grove’s limit.",
+        "alt": "Monitor’s memory page with a stacked minute chart of Apps, Groves and System, five memory figures, ranked users and groves against their memory limits."
+      },
+      {
+        "id": "monitor-graphics",
+        "src": "apps/monitor/graphics-shared-charcoal.png",
+        "caption": "Graphics use, video memory and the busiest clients.",
+        "alt": "Monitor’s graphics page in Warm Charcoal showing Radeon 890M utilisation, dashed video memory trace, clock speed, temperature, driver and busiest DRM clients."
+      },
+      {
+        "id": "monitor-power",
+        "src": "apps/monitor/power-battery-charcoal.png",
+        "caption": "Measured power draw, battery health and explicit power modes.",
+        "alt": "Monitor’s power page in Warm Charcoal showing live watt draw over the last minute, battery level, time left, health, charge limit, estimated app draw and power mode choice."
+      },
+      {
         "id": "monitor-processor",
         "src": "apps/monitor/processor-building-light.png",
         "caption": "The processor, and which grove is using it.",
@@ -191,6 +227,18 @@
         "src": "apps/monitor/apps-rust-open-light.png",
         "caption": "What runs inside a grove.",
         "alt": "Monitor’s list of apps and groves, with the rust grove opened to show the programs inside it."
+      },
+      {
+        "id": "monitor-processes",
+        "src": "apps/monitor/all-processes-light.png",
+        "caption": "All processes: sortable by processor, memory or disk, with grove chips.",
+        "alt": "Monitor’s All processes table sorted by processor with PID, owner, memory, disk, grove chips and End action."
+      },
+      {
+        "id": "monitor-startup",
+        "src": "apps/monitor/startup-apps-light.png",
+        "caption": "Startup apps with next sign-in switches and measured impact.",
+        "alt": "Monitor’s Startup apps page listing desktop startup entries with switches for next sign-in and measured impact ratings."
       },
       {
         "id": "monitor-storage",
@@ -219,6 +267,12 @@
         "alt": "The System Updates page in Settings in Warm Charcoal dark mode, showing a verified image staged for the next restart, bootc A/B deployment versions, and update preferences."
       },
       {
+        "id": "settings-displays",
+        "src": "apps/settings/displays-light.png",
+        "caption": "Displays and Night light, synced with Quick settings.",
+        "alt": "The Displays page in Settings showing Night light toggle, sunset-to-sunrise/manual/always-on schedule, warmth colour-temperature slider and display arrangement."
+      },
+      {
         "id": "settings-appearance",
         "src": "apps/settings/appearance-light-light.png",
         "caption": "Light, dark, or following the sun.",
@@ -229,6 +283,12 @@
         "src": "apps/settings/updates-ready-light.png",
         "caption": "System updates in the light style.",
         "alt": "The System Updates page in Settings in the light style."
+      },
+      {
+        "id": "settings-rollback",
+        "src": "apps/settings/updates-rollback-light.png",
+        "caption": "Roll back to the previous system image without touching home or apps.",
+        "alt": "The System Updates page in Settings showing a rollback queued for the next restart with Restart now and Cancel actions."
       },
       {
         "id": "settings-sound",
@@ -266,8 +326,8 @@
     {
       "id": "editor",
       "title": "Editor",
-      "shot": "editor-preview",
-      "text": "Notes with a live preview, code with an outline, and nothing else in the way."
+      "shot": "editor-split",
+      "text": "Split view for code, live Markdown preview, quick open across groves, and nothing else in the way."
     },
     {
       "id": "groves",
@@ -278,14 +338,14 @@
     {
       "id": "monitor",
       "title": "Monitor",
-      "shot": "monitor-overview",
-      "text": "What your computer is busy with, down to the grove that is doing it."
+      "shot": "monitor-memory",
+      "text": "Processor, memory, graphics, power and startup apps, down to the grove that is busy."
     },
     {
       "id": "settings",
       "title": "Settings",
-      "shot": "settings-updates",
-      "text": "Make the desktop yours, manage system updates, and keep your choices as plain text files."
+      "shot": "settings-displays",
+      "text": "Night light, appearance, sound and atomic system updates — kept as plain text files."
     }
   ]
 }
